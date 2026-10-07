@@ -1,0 +1,305 @@
+
+
+================================================================
+== Vitis HLS Report for 'compute_stats_Pipeline_VITIS_LOOP_29_2'
+================================================================
+* Date:           Wed Oct  7 16:18:57 2026
+
+* Version:        2025.1 (Build 6135595 on May 21 2025)
+* Project:        proj_softmax
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: versalaicore
+* Target device:  xcvc1902-vsva2197-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  1.925 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |      133|      133|  0.443 us|  0.443 us|  129|  129|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_29_2  |      131|      131|         5|          1|          1|   128|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 5
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 5
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 5, States = { 1 2 3 4 5 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.71>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%sum_sq = alloca i32 1" [src/kernel.cpp:18]   --->   Operation 8 'alloca' 'sum_sq' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%i = alloca i32 1" [src/kernel.cpp:29]   --->   Operation 9 'alloca' 'i' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%mean_write_assign_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mean_write_assign"   --->   Operation 10 'read' 'mean_write_assign_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%mux_case_127406_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_127406_reload"   --->   Operation 11 'read' 'mux_case_127406_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%mux_case_126403_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_126403_reload"   --->   Operation 12 'read' 'mux_case_126403_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%mux_case_125400_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_125400_reload"   --->   Operation 13 'read' 'mux_case_125400_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%mux_case_124397_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_124397_reload"   --->   Operation 14 'read' 'mux_case_124397_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%mux_case_123394_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_123394_reload"   --->   Operation 15 'read' 'mux_case_123394_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%mux_case_122391_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_122391_reload"   --->   Operation 16 'read' 'mux_case_122391_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%mux_case_121388_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_121388_reload"   --->   Operation 17 'read' 'mux_case_121388_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%mux_case_120385_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_120385_reload"   --->   Operation 18 'read' 'mux_case_120385_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%mux_case_119382_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_119382_reload"   --->   Operation 19 'read' 'mux_case_119382_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%mux_case_118379_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_118379_reload"   --->   Operation 20 'read' 'mux_case_118379_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%mux_case_117376_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_117376_reload"   --->   Operation 21 'read' 'mux_case_117376_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%mux_case_116373_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_116373_reload"   --->   Operation 22 'read' 'mux_case_116373_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%mux_case_115370_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_115370_reload"   --->   Operation 23 'read' 'mux_case_115370_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%mux_case_114367_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_114367_reload"   --->   Operation 24 'read' 'mux_case_114367_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%mux_case_113364_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_113364_reload"   --->   Operation 25 'read' 'mux_case_113364_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%mux_case_112361_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_112361_reload"   --->   Operation 26 'read' 'mux_case_112361_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.00ns)   --->   "%mux_case_111358_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_111358_reload"   --->   Operation 27 'read' 'mux_case_111358_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%mux_case_110355_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_110355_reload"   --->   Operation 28 'read' 'mux_case_110355_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%mux_case_109352_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_109352_reload"   --->   Operation 29 'read' 'mux_case_109352_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%mux_case_108349_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_108349_reload"   --->   Operation 30 'read' 'mux_case_108349_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%mux_case_107346_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_107346_reload"   --->   Operation 31 'read' 'mux_case_107346_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%mux_case_106343_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_106343_reload"   --->   Operation 32 'read' 'mux_case_106343_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 33 [1/1] (0.00ns)   --->   "%mux_case_105340_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_105340_reload"   --->   Operation 33 'read' 'mux_case_105340_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 34 [1/1] (0.00ns)   --->   "%mux_case_104337_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_104337_reload"   --->   Operation 34 'read' 'mux_case_104337_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%mux_case_103334_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_103334_reload"   --->   Operation 35 'read' 'mux_case_103334_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.00ns)   --->   "%mux_case_102331_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_102331_reload"   --->   Operation 36 'read' 'mux_case_102331_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 37 [1/1] (0.00ns)   --->   "%mux_case_101328_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_101328_reload"   --->   Operation 37 'read' 'mux_case_101328_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%mux_case_100325_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_100325_reload"   --->   Operation 38 'read' 'mux_case_100325_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.00ns)   --->   "%mux_case_99322_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_99322_reload"   --->   Operation 39 'read' 'mux_case_99322_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 40 [1/1] (0.00ns)   --->   "%mux_case_98319_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_98319_reload"   --->   Operation 40 'read' 'mux_case_98319_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%mux_case_97316_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_97316_reload"   --->   Operation 41 'read' 'mux_case_97316_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%mux_case_96313_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_96313_reload"   --->   Operation 42 'read' 'mux_case_96313_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.00ns)   --->   "%mux_case_95310_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_95310_reload"   --->   Operation 43 'read' 'mux_case_95310_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 44 [1/1] (0.00ns)   --->   "%mux_case_94307_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_94307_reload"   --->   Operation 44 'read' 'mux_case_94307_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 45 [1/1] (0.00ns)   --->   "%mux_case_93304_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_93304_reload"   --->   Operation 45 'read' 'mux_case_93304_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 46 [1/1] (0.00ns)   --->   "%mux_case_92301_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_92301_reload"   --->   Operation 46 'read' 'mux_case_92301_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 47 [1/1] (0.00ns)   --->   "%mux_case_91298_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_91298_reload"   --->   Operation 47 'read' 'mux_case_91298_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 48 [1/1] (0.00ns)   --->   "%mux_case_90295_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_90295_reload"   --->   Operation 48 'read' 'mux_case_90295_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 49 [1/1] (0.00ns)   --->   "%mux_case_89292_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_89292_reload"   --->   Operation 49 'read' 'mux_case_89292_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 50 [1/1] (0.00ns)   --->   "%mux_case_88289_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_88289_reload"   --->   Operation 50 'read' 'mux_case_88289_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 51 [1/1] (0.00ns)   --->   "%mux_case_87286_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_87286_reload"   --->   Operation 51 'read' 'mux_case_87286_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 52 [1/1] (0.00ns)   --->   "%mux_case_86283_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_86283_reload"   --->   Operation 52 'read' 'mux_case_86283_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 53 [1/1] (0.00ns)   --->   "%mux_case_85280_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_85280_reload"   --->   Operation 53 'read' 'mux_case_85280_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 54 [1/1] (0.00ns)   --->   "%mux_case_84277_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_84277_reload"   --->   Operation 54 'read' 'mux_case_84277_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 55 [1/1] (0.00ns)   --->   "%mux_case_83274_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_83274_reload"   --->   Operation 55 'read' 'mux_case_83274_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 56 [1/1] (0.00ns)   --->   "%mux_case_82271_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_82271_reload"   --->   Operation 56 'read' 'mux_case_82271_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 57 [1/1] (0.00ns)   --->   "%mux_case_81268_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_81268_reload"   --->   Operation 57 'read' 'mux_case_81268_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 58 [1/1] (0.00ns)   --->   "%mux_case_80265_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_80265_reload"   --->   Operation 58 'read' 'mux_case_80265_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 59 [1/1] (0.00ns)   --->   "%mux_case_79262_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_79262_reload"   --->   Operation 59 'read' 'mux_case_79262_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 60 [1/1] (0.00ns)   --->   "%mux_case_78259_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_78259_reload"   --->   Operation 60 'read' 'mux_case_78259_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 61 [1/1] (0.00ns)   --->   "%mux_case_77256_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_77256_reload"   --->   Operation 61 'read' 'mux_case_77256_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 62 [1/1] (0.00ns)   --->   "%mux_case_76253_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_76253_reload"   --->   Operation 62 'read' 'mux_case_76253_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 63 [1/1] (0.00ns)   --->   "%mux_case_75250_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_75250_reload"   --->   Operation 63 'read' 'mux_case_75250_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 64 [1/1] (0.00ns)   --->   "%mux_case_74247_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_74247_reload"   --->   Operation 64 'read' 'mux_case_74247_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 65 [1/1] (0.00ns)   --->   "%mux_case_73244_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_73244_reload"   --->   Operation 65 'read' 'mux_case_73244_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 66 [1/1] (0.00ns)   --->   "%mux_case_72241_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_72241_reload"   --->   Operation 66 'read' 'mux_case_72241_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 67 [1/1] (0.00ns)   --->   "%mux_case_71238_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_71238_reload"   --->   Operation 67 'read' 'mux_case_71238_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 68 [1/1] (0.00ns)   --->   "%mux_case_70235_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_70235_reload"   --->   Operation 68 'read' 'mux_case_70235_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 69 [1/1] (0.00ns)   --->   "%mux_case_69232_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_69232_reload"   --->   Operation 69 'read' 'mux_case_69232_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 70 [1/1] (0.00ns)   --->   "%mux_case_68229_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_68229_reload"   --->   Operation 70 'read' 'mux_case_68229_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 71 [1/1] (0.00ns)   --->   "%mux_case_67226_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_67226_reload"   --->   Operation 71 'read' 'mux_case_67226_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 72 [1/1] (0.00ns)   --->   "%mux_case_66223_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_66223_reload"   --->   Operation 72 'read' 'mux_case_66223_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 73 [1/1] (0.00ns)   --->   "%mux_case_65220_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_65220_reload"   --->   Operation 73 'read' 'mux_case_65220_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 74 [1/1] (0.00ns)   --->   "%mux_case_64217_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_64217_reload"   --->   Operation 74 'read' 'mux_case_64217_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 75 [1/1] (0.00ns)   --->   "%mux_case_63214_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_63214_reload"   --->   Operation 75 'read' 'mux_case_63214_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 76 [1/1] (0.00ns)   --->   "%mux_case_62211_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_62211_reload"   --->   Operation 76 'read' 'mux_case_62211_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 77 [1/1] (0.00ns)   --->   "%mux_case_61208_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_61208_reload"   --->   Operation 77 'read' 'mux_case_61208_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 78 [1/1] (0.00ns)   --->   "%mux_case_60205_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_60205_reload"   --->   Operation 78 'read' 'mux_case_60205_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 79 [1/1] (0.00ns)   --->   "%mux_case_59202_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_59202_reload"   --->   Operation 79 'read' 'mux_case_59202_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 80 [1/1] (0.00ns)   --->   "%mux_case_58199_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_58199_reload"   --->   Operation 80 'read' 'mux_case_58199_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 81 [1/1] (0.00ns)   --->   "%mux_case_57196_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_57196_reload"   --->   Operation 81 'read' 'mux_case_57196_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 82 [1/1] (0.00ns)   --->   "%mux_case_56193_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_56193_reload"   --->   Operation 82 'read' 'mux_case_56193_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 83 [1/1] (0.00ns)   --->   "%mux_case_55190_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_55190_reload"   --->   Operation 83 'read' 'mux_case_55190_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 84 [1/1] (0.00ns)   --->   "%mux_case_54187_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_54187_reload"   --->   Operation 84 'read' 'mux_case_54187_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 85 [1/1] (0.00ns)   --->   "%mux_case_53184_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_53184_reload"   --->   Operation 85 'read' 'mux_case_53184_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 86 [1/1] (0.00ns)   --->   "%mux_case_52181_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_52181_reload"   --->   Operation 86 'read' 'mux_case_52181_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 87 [1/1] (0.00ns)   --->   "%mux_case_51178_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_51178_reload"   --->   Operation 87 'read' 'mux_case_51178_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 88 [1/1] (0.00ns)   --->   "%mux_case_50175_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_50175_reload"   --->   Operation 88 'read' 'mux_case_50175_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 89 [1/1] (0.00ns)   --->   "%mux_case_49172_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_49172_reload"   --->   Operation 89 'read' 'mux_case_49172_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 90 [1/1] (0.00ns)   --->   "%mux_case_48169_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_48169_reload"   --->   Operation 90 'read' 'mux_case_48169_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 91 [1/1] (0.00ns)   --->   "%mux_case_47166_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_47166_reload"   --->   Operation 91 'read' 'mux_case_47166_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 92 [1/1] (0.00ns)   --->   "%mux_case_46163_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_46163_reload"   --->   Operation 92 'read' 'mux_case_46163_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 93 [1/1] (0.00ns)   --->   "%mux_case_45160_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_45160_reload"   --->   Operation 93 'read' 'mux_case_45160_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 94 [1/1] (0.00ns)   --->   "%mux_case_44157_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_44157_reload"   --->   Operation 94 'read' 'mux_case_44157_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 95 [1/1] (0.00ns)   --->   "%mux_case_43154_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_43154_reload"   --->   Operation 95 'read' 'mux_case_43154_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 96 [1/1] (0.00ns)   --->   "%mux_case_42151_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_42151_reload"   --->   Operation 96 'read' 'mux_case_42151_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 97 [1/1] (0.00ns)   --->   "%mux_case_41148_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_41148_reload"   --->   Operation 97 'read' 'mux_case_41148_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 98 [1/1] (0.00ns)   --->   "%mux_case_40145_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_40145_reload"   --->   Operation 98 'read' 'mux_case_40145_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 99 [1/1] (0.00ns)   --->   "%mux_case_39142_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_39142_reload"   --->   Operation 99 'read' 'mux_case_39142_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 100 [1/1] (0.00ns)   --->   "%mux_case_38139_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_38139_reload"   --->   Operation 100 'read' 'mux_case_38139_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 101 [1/1] (0.00ns)   --->   "%mux_case_37136_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_37136_reload"   --->   Operation 101 'read' 'mux_case_37136_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 102 [1/1] (0.00ns)   --->   "%mux_case_36133_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_36133_reload"   --->   Operation 102 'read' 'mux_case_36133_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 103 [1/1] (0.00ns)   --->   "%mux_case_35130_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_35130_reload"   --->   Operation 103 'read' 'mux_case_35130_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 104 [1/1] (0.00ns)   --->   "%mux_case_34127_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_34127_reload"   --->   Operation 104 'read' 'mux_case_34127_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 105 [1/1] (0.00ns)   --->   "%mux_case_33124_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_33124_reload"   --->   Operation 105 'read' 'mux_case_33124_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 106 [1/1] (0.00ns)   --->   "%mux_case_32121_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_32121_reload"   --->   Operation 106 'read' 'mux_case_32121_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 107 [1/1] (0.00ns)   --->   "%mux_case_31118_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_31118_reload"   --->   Operation 107 'read' 'mux_case_31118_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 108 [1/1] (0.00ns)   --->   "%mux_case_30115_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_30115_reload"   --->   Operation 108 'read' 'mux_case_30115_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 109 [1/1] (0.00ns)   --->   "%mux_case_29112_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_29112_reload"   --->   Operation 109 'read' 'mux_case_29112_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 110 [1/1] (0.00ns)   --->   "%mux_case_28109_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_28109_reload"   --->   Operation 110 'read' 'mux_case_28109_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 111 [1/1] (0.00ns)   --->   "%mux_case_27106_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_27106_reload"   --->   Operation 111 'read' 'mux_case_27106_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 112 [1/1] (0.00ns)   --->   "%mux_case_26103_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_26103_reload"   --->   Operation 112 'read' 'mux_case_26103_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 113 [1/1] (0.00ns)   --->   "%mux_case_25100_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_25100_reload"   --->   Operation 113 'read' 'mux_case_25100_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 114 [1/1] (0.00ns)   --->   "%mux_case_2497_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_2497_reload"   --->   Operation 114 'read' 'mux_case_2497_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 115 [1/1] (0.00ns)   --->   "%mux_case_2394_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_2394_reload"   --->   Operation 115 'read' 'mux_case_2394_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 116 [1/1] (0.00ns)   --->   "%mux_case_2291_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_2291_reload"   --->   Operation 116 'read' 'mux_case_2291_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 117 [1/1] (0.00ns)   --->   "%mux_case_2188_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_2188_reload"   --->   Operation 117 'read' 'mux_case_2188_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 118 [1/1] (0.00ns)   --->   "%mux_case_2085_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_2085_reload"   --->   Operation 118 'read' 'mux_case_2085_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 119 [1/1] (0.00ns)   --->   "%mux_case_1982_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1982_reload"   --->   Operation 119 'read' 'mux_case_1982_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 120 [1/1] (0.00ns)   --->   "%mux_case_1879_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1879_reload"   --->   Operation 120 'read' 'mux_case_1879_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 121 [1/1] (0.00ns)   --->   "%mux_case_1776_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1776_reload"   --->   Operation 121 'read' 'mux_case_1776_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 122 [1/1] (0.00ns)   --->   "%mux_case_1673_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1673_reload"   --->   Operation 122 'read' 'mux_case_1673_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 123 [1/1] (0.00ns)   --->   "%mux_case_1570_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1570_reload"   --->   Operation 123 'read' 'mux_case_1570_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 124 [1/1] (0.00ns)   --->   "%mux_case_1467_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1467_reload"   --->   Operation 124 'read' 'mux_case_1467_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 125 [1/1] (0.00ns)   --->   "%mux_case_1364_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1364_reload"   --->   Operation 125 'read' 'mux_case_1364_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 126 [1/1] (0.00ns)   --->   "%mux_case_1261_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1261_reload"   --->   Operation 126 'read' 'mux_case_1261_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 127 [1/1] (0.00ns)   --->   "%mux_case_1158_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1158_reload"   --->   Operation 127 'read' 'mux_case_1158_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 128 [1/1] (0.00ns)   --->   "%mux_case_1055_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_1055_reload"   --->   Operation 128 'read' 'mux_case_1055_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 129 [1/1] (0.00ns)   --->   "%mux_case_952_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_952_reload"   --->   Operation 129 'read' 'mux_case_952_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 130 [1/1] (0.00ns)   --->   "%mux_case_849_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_849_reload"   --->   Operation 130 'read' 'mux_case_849_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 131 [1/1] (0.00ns)   --->   "%mux_case_746_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_746_reload"   --->   Operation 131 'read' 'mux_case_746_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 132 [1/1] (0.00ns)   --->   "%mux_case_643_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_643_reload"   --->   Operation 132 'read' 'mux_case_643_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 133 [1/1] (0.00ns)   --->   "%mux_case_540_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_540_reload"   --->   Operation 133 'read' 'mux_case_540_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 134 [1/1] (0.00ns)   --->   "%mux_case_437_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_437_reload"   --->   Operation 134 'read' 'mux_case_437_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 135 [1/1] (0.00ns)   --->   "%mux_case_334_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_334_reload"   --->   Operation 135 'read' 'mux_case_334_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 136 [1/1] (0.00ns)   --->   "%mux_case_231_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_231_reload"   --->   Operation 136 'read' 'mux_case_231_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 137 [1/1] (0.00ns)   --->   "%mux_case_128_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_128_reload"   --->   Operation 137 'read' 'mux_case_128_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 138 [1/1] (0.00ns)   --->   "%mux_case_08_reload_read = read i32 @_ssdm_op_Read.ap_auto.float, i32 %mux_case_08_reload"   --->   Operation 138 'read' 'mux_case_08_reload_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 139 [1/1] (0.36ns)   --->   "%store_ln29 = store i8 0, i8 %i" [src/kernel.cpp:29]   --->   Operation 139 'store' 'store_ln29' <Predicate = true> <Delay = 0.36>
+ST_1 : Operation 140 [1/1] (0.42ns)   --->   "%store_ln18 = store i32 0, i32 %sum_sq" [src/kernel.cpp:18]   --->   Operation 140 'store' 'store_ln18' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 141 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc9"   --->   Operation 141 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 142 [1/1] (0.00ns)   --->   "%i_1 = load i8 %i" [src/kernel.cpp:29]   --->   Operation 142 'load' 'i_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 143 [1/1] (0.67ns)   --->   "%add_ln29 = add i8 %i_1, i8 1" [src/kernel.cpp:29]   --->   Operation 143 'add' 'add_ln29' <Predicate = true> <Delay = 0.67> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 144 [1/1] (0.55ns)   --->   "%icmp_ln29 = icmp_eq  i8 %i_1, i8 128" [src/kernel.cpp:29]   --->   Operation 144 'icmp' 'icmp_ln29' <Predicate = true> <Delay = 0.55> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.55> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 145 [1/1] (0.00ns)   --->   "%br_ln29 = br i1 %icmp_ln29, void %for.inc9.split, void %for.end11.exitStub" [src/kernel.cpp:29]   --->   Operation 145 'br' 'br_ln29' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 146 [1/1] (0.00ns)   --->   "%trunc_ln29 = trunc i8 %i_1" [src/kernel.cpp:29]   --->   Operation 146 'trunc' 'trunc_ln29' <Predicate = (!icmp_ln29)> <Delay = 0.00>
+ST_1 : Operation 147 [1/1] (1.35ns)   --->   "%tmp = sparsemux i32 @_ssdm_op_SparseMux.ap_auto.128float.float.i7, i7 0, i32 %mux_case_08_reload_read, i7 1, i32 %mux_case_128_reload_read, i7 2, i32 %mux_case_231_reload_read, i7 3, i32 %mux_case_334_reload_read, i7 4, i32 %mux_case_437_reload_read, i7 5, i32 %mux_case_540_reload_read, i7 6, i32 %mux_case_643_reload_read, i7 7, i32 %mux_case_746_reload_read, i7 8, i32 %mux_case_849_reload_read, i7 9, i32 %mux_case_952_reload_read, i7 10, i32 %mux_case_1055_reload_read, i7 11, i32 %mux_case_1158_reload_read, i7 12, i32 %mux_case_1261_reload_read, i7 13, i32 %mux_case_1364_reload_read, i7 14, i32 %mux_case_1467_reload_read, i7 15, i32 %mux_case_1570_reload_read, i7 16, i32 %mux_case_1673_reload_read, i7 17, i32 %mux_case_1776_reload_read, i7 18, i32 %mux_case_1879_reload_read, i7 19, i32 %mux_case_1982_reload_read, i7 20, i32 %mux_case_2085_reload_read, i7 21, i32 %mux_case_2188_reload_read, i7 22, i32 %mux_case_2291_reload_read, i7 23, i32 %mux_case_2394_reload_read, i7 24, i32 %mux_case_2497_reload_read, i7 25, i32 %mux_case_25100_reload_read, i7 26, i32 %mux_case_26103_reload_read, i7 27, i32 %mux_case_27106_reload_read, i7 28, i32 %mux_case_28109_reload_read, i7 29, i32 %mux_case_29112_reload_read, i7 30, i32 %mux_case_30115_reload_read, i7 31, i32 %mux_case_31118_reload_read, i7 32, i32 %mux_case_32121_reload_read, i7 33, i32 %mux_case_33124_reload_read, i7 34, i32 %mux_case_34127_reload_read, i7 35, i32 %mux_case_35130_reload_read, i7 36, i32 %mux_case_36133_reload_read, i7 37, i32 %mux_case_37136_reload_read, i7 38, i32 %mux_case_38139_reload_read, i7 39, i32 %mux_case_39142_reload_read, i7 40, i32 %mux_case_40145_reload_read, i7 41, i32 %mux_case_41148_reload_read, i7 42, i32 %mux_case_42151_reload_read, i7 43, i32 %mux_case_43154_reload_read, i7 44, i32 %mux_case_44157_reload_read, i7 45, i32 %mux_case_45160_reload_read, i7 46, i32 %mux_case_46163_reload_read, i7 47, i32 %mux_case_47166_reload_read, i7 48, i32 %mux_case_48169_reload_read, i7 49, i32 %mux_case_49172_reload_read, i7 50, i32 %mux_case_50175_reload_read, i7 51, i32 %mux_case_51178_reload_read, i7 52, i32 %mux_case_52181_reload_read, i7 53, i32 %mux_case_53184_reload_read, i7 54, i32 %mux_case_54187_reload_read, i7 55, i32 %mux_case_55190_reload_read, i7 56, i32 %mux_case_56193_reload_read, i7 57, i32 %mux_case_57196_reload_read, i7 58, i32 %mux_case_58199_reload_read, i7 59, i32 %mux_case_59202_reload_read, i7 60, i32 %mux_case_60205_reload_read, i7 61, i32 %mux_case_61208_reload_read, i7 62, i32 %mux_case_62211_reload_read, i7 63, i32 %mux_case_63214_reload_read, i7 64, i32 %mux_case_64217_reload_read, i7 65, i32 %mux_case_65220_reload_read, i7 66, i32 %mux_case_66223_reload_read, i7 67, i32 %mux_case_67226_reload_read, i7 68, i32 %mux_case_68229_reload_read, i7 69, i32 %mux_case_69232_reload_read, i7 70, i32 %mux_case_70235_reload_read, i7 71, i32 %mux_case_71238_reload_read, i7 72, i32 %mux_case_72241_reload_read, i7 73, i32 %mux_case_73244_reload_read, i7 74, i32 %mux_case_74247_reload_read, i7 75, i32 %mux_case_75250_reload_read, i7 76, i32 %mux_case_76253_reload_read, i7 77, i32 %mux_case_77256_reload_read, i7 78, i32 %mux_case_78259_reload_read, i7 79, i32 %mux_case_79262_reload_read, i7 80, i32 %mux_case_80265_reload_read, i7 81, i32 %mux_case_81268_reload_read, i7 82, i32 %mux_case_82271_reload_read, i7 83, i32 %mux_case_83274_reload_read, i7 84, i32 %mux_case_84277_reload_read, i7 85, i32 %mux_case_85280_reload_read, i7 86, i32 %mux_case_86283_reload_read, i7 87, i32 %mux_case_87286_reload_read, i7 88, i32 %mux_case_88289_reload_read, i7 89, i32 %mux_case_89292_reload_read, i7 90, i32 %mux_case_90295_reload_read, i7 91, i32 %mux_case_91298_reload_read, i7 92, i32 %mux_case_92301_reload_read, i7 93, i32 %mux_case_93304_reload_read, i7 94, i32 %mux_case_94307_reload_read, i7 95, i32 %mux_case_95310_reload_read, i7 96, i32 %mux_case_96313_reload_read, i7 97, i32 %mux_case_97316_reload_read, i7 98, i32 %mux_case_98319_reload_read, i7 99, i32 %mux_case_99322_reload_read, i7 100, i32 %mux_case_100325_reload_read, i7 101, i32 %mux_case_101328_reload_read, i7 102, i32 %mux_case_102331_reload_read, i7 103, i32 %mux_case_103334_reload_read, i7 104, i32 %mux_case_104337_reload_read, i7 105, i32 %mux_case_105340_reload_read, i7 106, i32 %mux_case_106343_reload_read, i7 107, i32 %mux_case_107346_reload_read, i7 108, i32 %mux_case_108349_reload_read, i7 109, i32 %mux_case_109352_reload_read, i7 110, i32 %mux_case_110355_reload_read, i7 111, i32 %mux_case_111358_reload_read, i7 112, i32 %mux_case_112361_reload_read, i7 113, i32 %mux_case_113364_reload_read, i7 114, i32 %mux_case_114367_reload_read, i7 115, i32 %mux_case_115370_reload_read, i7 116, i32 %mux_case_116373_reload_read, i7 117, i32 %mux_case_117376_reload_read, i7 118, i32 %mux_case_118379_reload_read, i7 119, i32 %mux_case_119382_reload_read, i7 120, i32 %mux_case_120385_reload_read, i7 121, i32 %mux_case_121388_reload_read, i7 122, i32 %mux_case_122391_reload_read, i7 123, i32 %mux_case_123394_reload_read, i7 124, i32 %mux_case_124397_reload_read, i7 125, i32 %mux_case_125400_reload_read, i7 126, i32 %mux_case_126403_reload_read, i7 127, i32 %mux_case_127406_reload_read, i32 <undef>, i7 %trunc_ln29" [src/kernel.cpp:31]   --->   Operation 147 'sparsemux' 'tmp' <Predicate = (!icmp_ln29)> <Delay = 1.35> <CoreInst = "BinarySparseMux_DontCare">   --->   Core 150 'BinarySparseMux_DontCare' <Latency = 0> <II = 1> <Delay = 1.35> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 0> <OutPorts = 1>
+ST_1 : Operation 148 [1/1] (0.55ns)   --->   "%icmp_ln32 = icmp_eq  i8 %add_ln29, i8 128" [src/kernel.cpp:32]   --->   Operation 148 'icmp' 'icmp_ln32' <Predicate = (!icmp_ln29)> <Delay = 0.55> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.55> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 149 [1/1] (0.36ns)   --->   "%store_ln29 = store i8 %add_ln29, i8 %i" [src/kernel.cpp:29]   --->   Operation 149 'store' 'store_ln29' <Predicate = (!icmp_ln29)> <Delay = 0.36>
+
+State 2 <SV = 1> <Delay = 1.92>
+ST_2 : Operation 150 [1/1] (0.00ns)   --->   "%muxLogicI0_to_diff = muxlogic i32 %tmp"   --->   Operation 150 'muxlogic' 'muxLogicI0_to_diff' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 151 [1/1] (0.00ns)   --->   "%muxLogicI1_to_diff = muxlogic i32 %mean_write_assign_read"   --->   Operation 151 'muxlogic' 'muxLogicI1_to_diff' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 152 [1/1] (1.92ns)   --->   "%diff = fsub i32 %tmp, i32 %mean_write_assign_read" [src/kernel.cpp:31]   --->   Operation 152 'fsub' 'diff' <Predicate = true> <Delay = 1.92> <CoreInst = "FAddSub_primitivedsp">   --->   Core 13 'FAddSub_primitivedsp' <Latency = 0> <II = 1> <Delay = 1.92> <FuncUnit> <Opcode : 'fadd' 'fsub'> <InPorts = 2> <OutPorts = 1>
+
+State 3 <SV = 2> <Delay = 1.31>
+ST_3 : Operation 153 [3/3] (1.31ns)   --->   "%sum_sq_1 = fmacc i32 @_ssdm_op_FMACC, i32 %diff, i32 %diff, i1 %icmp_ln32" [src/kernel.cpp:32]   --->   Operation 153 'fmacc' 'sum_sq_1' <Predicate = true> <Delay = 1.31> <CoreInst = "FMac_primitivedsp">   --->   Core 12 'FMac_primitivedsp' <Latency = 2> <II = 1> <Delay = 1.75> <FuncUnit> <Opcode : 'fmacc'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 1.75>
+ST_4 : Operation 154 [2/3] (1.75ns)   --->   "%sum_sq_1 = fmacc i32 @_ssdm_op_FMACC, i32 %diff, i32 %diff, i1 %icmp_ln32" [src/kernel.cpp:32]   --->   Operation 154 'fmacc' 'sum_sq_1' <Predicate = true> <Delay = 1.75> <CoreInst = "FMac_primitivedsp">   --->   Core 12 'FMac_primitivedsp' <Latency = 2> <II = 1> <Delay = 1.75> <FuncUnit> <Opcode : 'fmacc'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 161 [1/1] (0.00ns)   --->   "%sum_sq_load = load i32 %sum_sq"   --->   Operation 161 'load' 'sum_sq_load' <Predicate = (icmp_ln29)> <Delay = 0.00>
+ST_4 : Operation 162 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.floatP0A, i32 %sum_sq_out, i32 %sum_sq_load"   --->   Operation 162 'write' 'write_ln0' <Predicate = (icmp_ln29)> <Delay = 0.00>
+ST_4 : Operation 163 [1/1] (0.28ns)   --->   "%ret_ln0 = ret"   --->   Operation 163 'ret' 'ret_ln0' <Predicate = (icmp_ln29)> <Delay = 0.28>
+
+State 5 <SV = 4> <Delay = 0.69>
+ST_5 : Operation 155 [1/1] (0.00ns)   --->   "%specpipeline_ln30 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_1" [src/kernel.cpp:30]   --->   Operation 155 'specpipeline' 'specpipeline_ln30' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 156 [1/1] (0.00ns)   --->   "%speclooptripcount_ln18 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 128, i64 128, i64 128" [src/kernel.cpp:18]   --->   Operation 156 'speclooptripcount' 'speclooptripcount_ln18' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 157 [1/1] (0.00ns)   --->   "%specloopname_ln29 = specloopname void @_ssdm_op_SpecLoopName, void @empty_10" [src/kernel.cpp:29]   --->   Operation 157 'specloopname' 'specloopname_ln29' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 158 [1/3] (0.27ns)   --->   "%sum_sq_1 = fmacc i32 @_ssdm_op_FMACC, i32 %diff, i32 %diff, i1 %icmp_ln32" [src/kernel.cpp:32]   --->   Operation 158 'fmacc' 'sum_sq_1' <Predicate = true> <Delay = 0.27> <CoreInst = "FMac_primitivedsp">   --->   Core 12 'FMac_primitivedsp' <Latency = 2> <II = 1> <Delay = 1.75> <FuncUnit> <Opcode : 'fmacc'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 159 [1/1] (0.42ns)   --->   "%store_ln18 = store i32 %sum_sq_1, i32 %sum_sq" [src/kernel.cpp:18]   --->   Operation 159 'store' 'store_ln18' <Predicate = true> <Delay = 0.42>
+ST_5 : Operation 160 [1/1] (0.00ns)   --->   "%br_ln29 = br void %for.inc9" [src/kernel.cpp:29]   --->   Operation 160 'br' 'br_ln29' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+
+ <State 1>: 1.710ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln29', src/kernel.cpp:29) of constant 0 on local variable 'i', src/kernel.cpp:29 [262]  (0.360 ns)
+	'load' operation 8 bit ('i', src/kernel.cpp:29) on local variable 'i', src/kernel.cpp:29 [266]  (0.000 ns)
+	'sparsemux' operation 32 bit ('tmp', src/kernel.cpp:31) [275]  (1.350 ns)
+
+ <State 2>: 1.925ns
+The critical path consists of the following:
+	'muxlogic' operation 32 bit ('muxLogicI0_to_diff') [276]  (0.000 ns)
+	'fsub' operation 32 bit ('diff', src/kernel.cpp:31) [278]  (1.925 ns)
+
+ <State 3>: 1.310ns
+The critical path consists of the following:
+	'fmacc' operation 32 bit ('sum_sq', src/kernel.cpp:32) [280]  (1.310 ns)
+
+ <State 4>: 1.759ns
+The critical path consists of the following:
+	'fmacc' operation 32 bit ('sum_sq', src/kernel.cpp:32) [280]  (1.759 ns)
+
+ <State 5>: 0.697ns
+The critical path consists of the following:
+	'fmacc' operation 32 bit ('sum_sq', src/kernel.cpp:32) [280]  (0.276 ns)
+	'store' operation 0 bit ('store_ln18', src/kernel.cpp:18) of variable 'sum_sq', src/kernel.cpp:32 on local variable 'sum_sq', src/kernel.cpp:18 [282]  (0.421 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

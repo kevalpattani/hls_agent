@@ -1,0 +1,270 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'compute_stats_Pipeline_VITIS_LOOP_29_2'" level="0">
+<item name = "Date">Wed Oct  7 16:19:04 2026
+</item>
+<item name = "Version">2025.1 (Build 6135595 on May 21 2025)</item>
+<item name = "Project">proj_softmax</item>
+<item name = "Solution">solution1 (Vitis Kernel Flow Target)</item>
+<item name = "Product family">versalaicore</item>
+<item name = "Target device">xcvc1902-vsva2197-2MP-e-S</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">3.33 ns, 1.925 ns, 0.90 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">133, 133, 0.443 us, 0.443 us, 129, 129, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_29_2">131, 131, 5, 1, 1, 128, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 16, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, 2, 6, 1379, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 115, -</column>
+<column name="Register">-, -, 119, 4, -</column>
+<specialColumn name="Available">1934, 1968, 1799680, 899840, 463</specialColumn>
+<specialColumn name="Utilization (%)">0, ~0, ~0, ~0, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1_U140">fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1, 0, 1, 6, 3, 0</column>
+<column name="fsub_32ns_32ns_32_1_primitive_dsp_1_U138">fsub_32ns_32ns_32_1_primitive_dsp_1, 0, 1, 0, 0, 0</column>
+<column name="sparsemux_257_7_32_1_1_U139">sparsemux_257_7_32_1_1, 0, 0, 0, 1376, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="add_ln29_fu_1356_p2">+, 0, 0, 8, 8, 1</column>
+<column name="icmp_ln29_fu_1362_p2">icmp, 0, 0, 3, 8, 9</column>
+<column name="icmp_ln32_fu_1892_p2">icmp, 0, 0, 3, 8, 9</column>
+<column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_done_int">1, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter1">1, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_i_1">8, 2, 8, 16</column>
+<column name="grp_fu_1909_p1">32, 2, 32, 64</column>
+<column name="grp_fu_1909_p2">32, 2, 32, 64</column>
+<column name="grp_fu_1909_p3">1, 2, 1, 2</column>
+<column name="i_fu_554">8, 2, 8, 16</column>
+<column name="sum_sq_fu_550">32, 2, 32, 64</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter4">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
+<column name="diff_reg_1960">32, 0, 32, 0</column>
+<column name="i_fu_554">8, 0, 8, 0</column>
+<column name="icmp_ln29_reg_1945">1, 0, 1, 0</column>
+<column name="icmp_ln32_reg_1955">1, 0, 1, 0</column>
+<column name="sum_sq_fu_550">32, 0, 32, 0</column>
+<column name="tmp_reg_1949">32, 0, 32, 0</column>
+<column name="icmp_ln29_reg_1945">4, 2, 1, 0</column>
+<column name="icmp_ln32_reg_1955">0, 2, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, compute_stats_Pipeline_VITIS_LOOP_29_2, return value</column>
+<column name="mux_case_08_reload">in, 32, ap_none, mux_case_08_reload, scalar</column>
+<column name="mux_case_128_reload">in, 32, ap_none, mux_case_128_reload, scalar</column>
+<column name="mux_case_231_reload">in, 32, ap_none, mux_case_231_reload, scalar</column>
+<column name="mux_case_334_reload">in, 32, ap_none, mux_case_334_reload, scalar</column>
+<column name="mux_case_437_reload">in, 32, ap_none, mux_case_437_reload, scalar</column>
+<column name="mux_case_540_reload">in, 32, ap_none, mux_case_540_reload, scalar</column>
+<column name="mux_case_643_reload">in, 32, ap_none, mux_case_643_reload, scalar</column>
+<column name="mux_case_746_reload">in, 32, ap_none, mux_case_746_reload, scalar</column>
+<column name="mux_case_849_reload">in, 32, ap_none, mux_case_849_reload, scalar</column>
+<column name="mux_case_952_reload">in, 32, ap_none, mux_case_952_reload, scalar</column>
+<column name="mux_case_1055_reload">in, 32, ap_none, mux_case_1055_reload, scalar</column>
+<column name="mux_case_1158_reload">in, 32, ap_none, mux_case_1158_reload, scalar</column>
+<column name="mux_case_1261_reload">in, 32, ap_none, mux_case_1261_reload, scalar</column>
+<column name="mux_case_1364_reload">in, 32, ap_none, mux_case_1364_reload, scalar</column>
+<column name="mux_case_1467_reload">in, 32, ap_none, mux_case_1467_reload, scalar</column>
+<column name="mux_case_1570_reload">in, 32, ap_none, mux_case_1570_reload, scalar</column>
+<column name="mux_case_1673_reload">in, 32, ap_none, mux_case_1673_reload, scalar</column>
+<column name="mux_case_1776_reload">in, 32, ap_none, mux_case_1776_reload, scalar</column>
+<column name="mux_case_1879_reload">in, 32, ap_none, mux_case_1879_reload, scalar</column>
+<column name="mux_case_1982_reload">in, 32, ap_none, mux_case_1982_reload, scalar</column>
+<column name="mux_case_2085_reload">in, 32, ap_none, mux_case_2085_reload, scalar</column>
+<column name="mux_case_2188_reload">in, 32, ap_none, mux_case_2188_reload, scalar</column>
+<column name="mux_case_2291_reload">in, 32, ap_none, mux_case_2291_reload, scalar</column>
+<column name="mux_case_2394_reload">in, 32, ap_none, mux_case_2394_reload, scalar</column>
+<column name="mux_case_2497_reload">in, 32, ap_none, mux_case_2497_reload, scalar</column>
+<column name="mux_case_25100_reload">in, 32, ap_none, mux_case_25100_reload, scalar</column>
+<column name="mux_case_26103_reload">in, 32, ap_none, mux_case_26103_reload, scalar</column>
+<column name="mux_case_27106_reload">in, 32, ap_none, mux_case_27106_reload, scalar</column>
+<column name="mux_case_28109_reload">in, 32, ap_none, mux_case_28109_reload, scalar</column>
+<column name="mux_case_29112_reload">in, 32, ap_none, mux_case_29112_reload, scalar</column>
+<column name="mux_case_30115_reload">in, 32, ap_none, mux_case_30115_reload, scalar</column>
+<column name="mux_case_31118_reload">in, 32, ap_none, mux_case_31118_reload, scalar</column>
+<column name="mux_case_32121_reload">in, 32, ap_none, mux_case_32121_reload, scalar</column>
+<column name="mux_case_33124_reload">in, 32, ap_none, mux_case_33124_reload, scalar</column>
+<column name="mux_case_34127_reload">in, 32, ap_none, mux_case_34127_reload, scalar</column>
+<column name="mux_case_35130_reload">in, 32, ap_none, mux_case_35130_reload, scalar</column>
+<column name="mux_case_36133_reload">in, 32, ap_none, mux_case_36133_reload, scalar</column>
+<column name="mux_case_37136_reload">in, 32, ap_none, mux_case_37136_reload, scalar</column>
+<column name="mux_case_38139_reload">in, 32, ap_none, mux_case_38139_reload, scalar</column>
+<column name="mux_case_39142_reload">in, 32, ap_none, mux_case_39142_reload, scalar</column>
+<column name="mux_case_40145_reload">in, 32, ap_none, mux_case_40145_reload, scalar</column>
+<column name="mux_case_41148_reload">in, 32, ap_none, mux_case_41148_reload, scalar</column>
+<column name="mux_case_42151_reload">in, 32, ap_none, mux_case_42151_reload, scalar</column>
+<column name="mux_case_43154_reload">in, 32, ap_none, mux_case_43154_reload, scalar</column>
+<column name="mux_case_44157_reload">in, 32, ap_none, mux_case_44157_reload, scalar</column>
+<column name="mux_case_45160_reload">in, 32, ap_none, mux_case_45160_reload, scalar</column>
+<column name="mux_case_46163_reload">in, 32, ap_none, mux_case_46163_reload, scalar</column>
+<column name="mux_case_47166_reload">in, 32, ap_none, mux_case_47166_reload, scalar</column>
+<column name="mux_case_48169_reload">in, 32, ap_none, mux_case_48169_reload, scalar</column>
+<column name="mux_case_49172_reload">in, 32, ap_none, mux_case_49172_reload, scalar</column>
+<column name="mux_case_50175_reload">in, 32, ap_none, mux_case_50175_reload, scalar</column>
+<column name="mux_case_51178_reload">in, 32, ap_none, mux_case_51178_reload, scalar</column>
+<column name="mux_case_52181_reload">in, 32, ap_none, mux_case_52181_reload, scalar</column>
+<column name="mux_case_53184_reload">in, 32, ap_none, mux_case_53184_reload, scalar</column>
+<column name="mux_case_54187_reload">in, 32, ap_none, mux_case_54187_reload, scalar</column>
+<column name="mux_case_55190_reload">in, 32, ap_none, mux_case_55190_reload, scalar</column>
+<column name="mux_case_56193_reload">in, 32, ap_none, mux_case_56193_reload, scalar</column>
+<column name="mux_case_57196_reload">in, 32, ap_none, mux_case_57196_reload, scalar</column>
+<column name="mux_case_58199_reload">in, 32, ap_none, mux_case_58199_reload, scalar</column>
+<column name="mux_case_59202_reload">in, 32, ap_none, mux_case_59202_reload, scalar</column>
+<column name="mux_case_60205_reload">in, 32, ap_none, mux_case_60205_reload, scalar</column>
+<column name="mux_case_61208_reload">in, 32, ap_none, mux_case_61208_reload, scalar</column>
+<column name="mux_case_62211_reload">in, 32, ap_none, mux_case_62211_reload, scalar</column>
+<column name="mux_case_63214_reload">in, 32, ap_none, mux_case_63214_reload, scalar</column>
+<column name="mux_case_64217_reload">in, 32, ap_none, mux_case_64217_reload, scalar</column>
+<column name="mux_case_65220_reload">in, 32, ap_none, mux_case_65220_reload, scalar</column>
+<column name="mux_case_66223_reload">in, 32, ap_none, mux_case_66223_reload, scalar</column>
+<column name="mux_case_67226_reload">in, 32, ap_none, mux_case_67226_reload, scalar</column>
+<column name="mux_case_68229_reload">in, 32, ap_none, mux_case_68229_reload, scalar</column>
+<column name="mux_case_69232_reload">in, 32, ap_none, mux_case_69232_reload, scalar</column>
+<column name="mux_case_70235_reload">in, 32, ap_none, mux_case_70235_reload, scalar</column>
+<column name="mux_case_71238_reload">in, 32, ap_none, mux_case_71238_reload, scalar</column>
+<column name="mux_case_72241_reload">in, 32, ap_none, mux_case_72241_reload, scalar</column>
+<column name="mux_case_73244_reload">in, 32, ap_none, mux_case_73244_reload, scalar</column>
+<column name="mux_case_74247_reload">in, 32, ap_none, mux_case_74247_reload, scalar</column>
+<column name="mux_case_75250_reload">in, 32, ap_none, mux_case_75250_reload, scalar</column>
+<column name="mux_case_76253_reload">in, 32, ap_none, mux_case_76253_reload, scalar</column>
+<column name="mux_case_77256_reload">in, 32, ap_none, mux_case_77256_reload, scalar</column>
+<column name="mux_case_78259_reload">in, 32, ap_none, mux_case_78259_reload, scalar</column>
+<column name="mux_case_79262_reload">in, 32, ap_none, mux_case_79262_reload, scalar</column>
+<column name="mux_case_80265_reload">in, 32, ap_none, mux_case_80265_reload, scalar</column>
+<column name="mux_case_81268_reload">in, 32, ap_none, mux_case_81268_reload, scalar</column>
+<column name="mux_case_82271_reload">in, 32, ap_none, mux_case_82271_reload, scalar</column>
+<column name="mux_case_83274_reload">in, 32, ap_none, mux_case_83274_reload, scalar</column>
+<column name="mux_case_84277_reload">in, 32, ap_none, mux_case_84277_reload, scalar</column>
+<column name="mux_case_85280_reload">in, 32, ap_none, mux_case_85280_reload, scalar</column>
+<column name="mux_case_86283_reload">in, 32, ap_none, mux_case_86283_reload, scalar</column>
+<column name="mux_case_87286_reload">in, 32, ap_none, mux_case_87286_reload, scalar</column>
+<column name="mux_case_88289_reload">in, 32, ap_none, mux_case_88289_reload, scalar</column>
+<column name="mux_case_89292_reload">in, 32, ap_none, mux_case_89292_reload, scalar</column>
+<column name="mux_case_90295_reload">in, 32, ap_none, mux_case_90295_reload, scalar</column>
+<column name="mux_case_91298_reload">in, 32, ap_none, mux_case_91298_reload, scalar</column>
+<column name="mux_case_92301_reload">in, 32, ap_none, mux_case_92301_reload, scalar</column>
+<column name="mux_case_93304_reload">in, 32, ap_none, mux_case_93304_reload, scalar</column>
+<column name="mux_case_94307_reload">in, 32, ap_none, mux_case_94307_reload, scalar</column>
+<column name="mux_case_95310_reload">in, 32, ap_none, mux_case_95310_reload, scalar</column>
+<column name="mux_case_96313_reload">in, 32, ap_none, mux_case_96313_reload, scalar</column>
+<column name="mux_case_97316_reload">in, 32, ap_none, mux_case_97316_reload, scalar</column>
+<column name="mux_case_98319_reload">in, 32, ap_none, mux_case_98319_reload, scalar</column>
+<column name="mux_case_99322_reload">in, 32, ap_none, mux_case_99322_reload, scalar</column>
+<column name="mux_case_100325_reload">in, 32, ap_none, mux_case_100325_reload, scalar</column>
+<column name="mux_case_101328_reload">in, 32, ap_none, mux_case_101328_reload, scalar</column>
+<column name="mux_case_102331_reload">in, 32, ap_none, mux_case_102331_reload, scalar</column>
+<column name="mux_case_103334_reload">in, 32, ap_none, mux_case_103334_reload, scalar</column>
+<column name="mux_case_104337_reload">in, 32, ap_none, mux_case_104337_reload, scalar</column>
+<column name="mux_case_105340_reload">in, 32, ap_none, mux_case_105340_reload, scalar</column>
+<column name="mux_case_106343_reload">in, 32, ap_none, mux_case_106343_reload, scalar</column>
+<column name="mux_case_107346_reload">in, 32, ap_none, mux_case_107346_reload, scalar</column>
+<column name="mux_case_108349_reload">in, 32, ap_none, mux_case_108349_reload, scalar</column>
+<column name="mux_case_109352_reload">in, 32, ap_none, mux_case_109352_reload, scalar</column>
+<column name="mux_case_110355_reload">in, 32, ap_none, mux_case_110355_reload, scalar</column>
+<column name="mux_case_111358_reload">in, 32, ap_none, mux_case_111358_reload, scalar</column>
+<column name="mux_case_112361_reload">in, 32, ap_none, mux_case_112361_reload, scalar</column>
+<column name="mux_case_113364_reload">in, 32, ap_none, mux_case_113364_reload, scalar</column>
+<column name="mux_case_114367_reload">in, 32, ap_none, mux_case_114367_reload, scalar</column>
+<column name="mux_case_115370_reload">in, 32, ap_none, mux_case_115370_reload, scalar</column>
+<column name="mux_case_116373_reload">in, 32, ap_none, mux_case_116373_reload, scalar</column>
+<column name="mux_case_117376_reload">in, 32, ap_none, mux_case_117376_reload, scalar</column>
+<column name="mux_case_118379_reload">in, 32, ap_none, mux_case_118379_reload, scalar</column>
+<column name="mux_case_119382_reload">in, 32, ap_none, mux_case_119382_reload, scalar</column>
+<column name="mux_case_120385_reload">in, 32, ap_none, mux_case_120385_reload, scalar</column>
+<column name="mux_case_121388_reload">in, 32, ap_none, mux_case_121388_reload, scalar</column>
+<column name="mux_case_122391_reload">in, 32, ap_none, mux_case_122391_reload, scalar</column>
+<column name="mux_case_123394_reload">in, 32, ap_none, mux_case_123394_reload, scalar</column>
+<column name="mux_case_124397_reload">in, 32, ap_none, mux_case_124397_reload, scalar</column>
+<column name="mux_case_125400_reload">in, 32, ap_none, mux_case_125400_reload, scalar</column>
+<column name="mux_case_126403_reload">in, 32, ap_none, mux_case_126403_reload, scalar</column>
+<column name="mux_case_127406_reload">in, 32, ap_none, mux_case_127406_reload, scalar</column>
+<column name="mean_write_assign">in, 32, ap_none, mean_write_assign, scalar</column>
+<column name="sum_sq_out">out, 32, ap_vld, sum_sq_out, pointer</column>
+<column name="sum_sq_out_ap_vld">out, 1, ap_vld, sum_sq_out, pointer</column>
+</table>
+</item>
+</section>
+</profile>

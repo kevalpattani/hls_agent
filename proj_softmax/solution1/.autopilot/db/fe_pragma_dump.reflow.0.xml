@@ -1,0 +1,12 @@
+<pragmas>
+<pragma file="src/kernel.cpp" line="20" pragmaType="pipeline" parentfunction="compute_stats" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/kernel.cpp" line="15" pragmaType="array_partition" parentfunction="compute_stats" dim="1" factor="0" mode="complete" dynamic="0" variable="local_in"/>
+<pragma file="src/kernel.cpp" line="33" pragmaType="pipeline" parentfunction="normalize_and_store" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/kernel.cpp" line="30" pragmaType="array_partition" parentfunction="normalize_and_store" dim="1" factor="0" mode="complete" dynamic="0" variable="local_in"/>
+<pragma file="src/kernel.cpp" line="9" pragmaType="pipeline" parentfunction="load_input" off="0" ii="1" rewind="0" style=""/>
+<pragma file="src/kernel.cpp" line="48" pragmaType="dataflow" parentfunction="softmax" disable_start_propagation="0"/>
+<pragma file="src/kernel.cpp" line="39" pragmaType="interface" parentfunction="softmax" mode="m_axi" port="in" bundle="gmem0" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/kernel.cpp" line="40" pragmaType="interface" parentfunction="softmax" mode="m_axi" port="out" bundle="gmem0" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/kernel.cpp" line="41" pragmaType="interface" parentfunction="softmax" mode="s_axilite" port="" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/kernel.cpp" line="44" pragmaType="array_partition" parentfunction="softmax" dim="1" factor="0" mode="complete" dynamic="0" variable="local_in"/>
+</pragmas>

@@ -1,0 +1,336 @@
+
+
+================================================================
+== Vitis HLS Report for 'normalize_and_store_Pipeline_VITIS_LOOP_32_1'
+================================================================
+* Date:           Wed Oct  7 16:20:28 2026
+
+* Version:        2025.1 (Build 6135595 on May 21 2025)
+* Project:        proj_softmax
+* Solution:       solution1 (Vitis Kernel Flow Target)
+* Product family: versalaicore
+* Target device:  xcvc1902-vsva2197-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.346 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |      132|      132|  0.440 us|  0.440 us|  128|  128|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_32_1  |      130|      130|         4|          1|          1|   128|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+---------+--------+-----+
+|       Name      | BRAM_18K|  DSP |    FF   |   LUT  | URAM|
++-----------------+---------+------+---------+--------+-----+
+|DSP              |        -|     -|        -|       -|    -|
+|Expression       |        -|     -|        0|     494|    -|
+|FIFO             |        -|     -|        -|       -|    -|
+|Instance         |        -|     2|        0|    1376|    -|
+|Memory           |        -|     -|        -|       -|    -|
+|Multiplexer      |        -|     -|        0|     137|    -|
+|Register         |        -|     -|      564|       2|    -|
++-----------------+---------+------+---------+--------+-----+
+|Total            |        0|     2|      564|    2009|    0|
++-----------------+---------+------+---------+--------+-----+
+|Available        |     1934|  1968|  1799680|  899840|  463|
++-----------------+---------+------+---------+--------+-----+
+|Utilization (%)  |        0|    ~0|       ~0|      ~0|    0|
++-----------------+---------+------+---------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------+-------------------------------------+---------+----+---+------+-----+
+    |                 Instance                 |                Module               | BRAM_18K| DSP| FF|  LUT | URAM|
+    +------------------------------------------+-------------------------------------+---------+----+---+------+-----+
+    |fmul_32ns_32ns_32_2_primitive_dsp_1_U402  |fmul_32ns_32ns_32_2_primitive_dsp_1  |        0|   1|  0|     0|    0|
+    |fsub_32ns_32ns_32_1_primitive_dsp_1_U401  |fsub_32ns_32ns_32_1_primitive_dsp_1  |        0|   1|  0|     0|    0|
+    |sparsemux_257_7_32_1_1_U403               |sparsemux_257_7_32_1_1               |        0|   0|  0|  1376|    0|
+    +------------------------------------------+-------------------------------------+---------+----+---+------+-----+
+    |Total                                     |                                     |        0|   2|  0|  1376|    0|
+    +------------------------------------------+-------------------------------------+---------+----+---+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------+----------+----+---+-----+------------+------------+
+    |       Variable Name       | Operation| DSP| FF| LUT | Bitwidth P0| Bitwidth P1|
+    +---------------------------+----------+----+---+-----+------------+------------+
+    |i_fu_1406_p2               |         +|   0|  0|    8|           7|           1|
+    |ap_block_pp0_stage0_11001  |       and|   0|  0|    2|           1|           1|
+    |ap_block_state4_io_grp1    |       and|   0|  0|    2|           1|           1|
+    |icmp_ln32_fu_1942_p2       |      icmp|   0|  0|    3|           7|           2|
+    |icmp_ln34_fu_1936_p2       |      icmp|   0|  0|    2|           4|           2|
+    |select_ln34_fu_2010_p3     |    select|   0|  0|  475|           1|           1|
+    |ap_enable_pp0              |       xor|   0|  0|    2|           1|           2|
+    +---------------------------+----------+----+---+-----+------------+------------+
+    |Total                      |          |   0|  0|  494|          22|          10|
+    +---------------------------+----------+----+---+-----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------------------+-----+-----------+-----+-----------+
+    |               Name               | LUT | Input Size| Bits| Total Bits|
+    +----------------------------------+-----+-----------+-----+-----------+
+    |ap_done_int                       |    1|          2|    1|          2|
+    |ap_loop_exit_ready_pp0_iter3_reg  |    1|          2|    1|          2|
+    |ap_sig_allocacmp_i1_load          |    8|          2|    7|         14|
+    |gmem0_blk_n_W                     |    1|          2|    1|          2|
+    |i1_fu_576                         |    8|          2|    7|         14|
+    |phi_ln342_fu_580                  |  118|          2|  480|        960|
+    +----------------------------------+-----+-----------+-----+-----------+
+    |Total                             |  137|         12|  497|        994|
+    +----------------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+-----+----+-----+-----------+
+    |               Name               |  FF | LUT| Bits| Const Bits|
+    +----------------------------------+-----+----+-----+-----------+
+    |ap_CS_fsm                         |    1|   0|    1|          0|
+    |ap_done_reg                       |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |    1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3           |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |    1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg  |    1|   0|    1|          0|
+    |i1_fu_576                         |    7|   0|    7|          0|
+    |icmp_ln34_reg_2059                |    1|   0|    1|          0|
+    |phi_ln342_fu_580                  |  480|   0|  480|          0|
+    |sub_i_reg_2068                    |   32|   0|   32|          0|
+    |tmp_1_reg_2053                    |   32|   0|   32|          0|
+    |icmp_ln34_reg_2059                |    4|   2|    1|          0|
+    +----------------------------------+-----+----+-----+-----------+
+    |Total                             |  564|   2|  561|          0|
+    +----------------------------------+-----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+----------------------------------------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |                 Source Object                |    C Type    |
++------------------------+-----+-----+------------+----------------------------------------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  normalize_and_store_Pipeline_VITIS_LOOP_32_1|  return value|
+|m_axi_gmem0_0_AWVALID   |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWREADY   |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWADDR    |  out|   64|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWID      |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWLEN     |  out|   32|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWSIZE    |  out|    3|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWBURST   |  out|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWLOCK    |  out|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWCACHE   |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWPROT    |  out|    3|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWQOS     |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWREGION  |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_AWUSER    |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WVALID    |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WREADY    |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WDATA     |  out|  512|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WSTRB     |  out|   64|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WLAST     |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WID       |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_WUSER     |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARVALID   |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARREADY   |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARADDR    |  out|   64|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARID      |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARLEN     |  out|   32|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARSIZE    |  out|    3|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARBURST   |  out|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARLOCK    |  out|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARCACHE   |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARPROT    |  out|    3|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARQOS     |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARREGION  |  out|    4|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_ARUSER    |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RVALID    |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RREADY    |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RDATA     |   in|  512|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RLAST     |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RID       |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RFIFONUM  |   in|    9|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RUSER     |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_RRESP     |   in|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_BVALID    |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_BREADY    |  out|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_BRESP     |   in|    2|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_BID       |   in|    1|       m_axi|                                         gmem0|       pointer|
+|m_axi_gmem0_0_BUSER     |   in|    1|       m_axi|                                         gmem0|       pointer|
+|sext_ln32               |   in|   58|     ap_none|                                     sext_ln32|        scalar|
+|local_in_0_load         |   in|   32|     ap_none|                               local_in_0_load|        scalar|
+|local_in_1_load         |   in|   32|     ap_none|                               local_in_1_load|        scalar|
+|local_in_2_load         |   in|   32|     ap_none|                               local_in_2_load|        scalar|
+|local_in_3_load         |   in|   32|     ap_none|                               local_in_3_load|        scalar|
+|local_in_4_load         |   in|   32|     ap_none|                               local_in_4_load|        scalar|
+|local_in_5_load         |   in|   32|     ap_none|                               local_in_5_load|        scalar|
+|local_in_6_load         |   in|   32|     ap_none|                               local_in_6_load|        scalar|
+|local_in_7_load         |   in|   32|     ap_none|                               local_in_7_load|        scalar|
+|local_in_8_load         |   in|   32|     ap_none|                               local_in_8_load|        scalar|
+|local_in_9_load         |   in|   32|     ap_none|                               local_in_9_load|        scalar|
+|local_in_10_load        |   in|   32|     ap_none|                              local_in_10_load|        scalar|
+|local_in_11_load        |   in|   32|     ap_none|                              local_in_11_load|        scalar|
+|local_in_12_load        |   in|   32|     ap_none|                              local_in_12_load|        scalar|
+|local_in_13_load        |   in|   32|     ap_none|                              local_in_13_load|        scalar|
+|local_in_14_load        |   in|   32|     ap_none|                              local_in_14_load|        scalar|
+|local_in_15_load        |   in|   32|     ap_none|                              local_in_15_load|        scalar|
+|local_in_16_load        |   in|   32|     ap_none|                              local_in_16_load|        scalar|
+|local_in_17_load        |   in|   32|     ap_none|                              local_in_17_load|        scalar|
+|local_in_18_load        |   in|   32|     ap_none|                              local_in_18_load|        scalar|
+|local_in_19_load        |   in|   32|     ap_none|                              local_in_19_load|        scalar|
+|local_in_20_load        |   in|   32|     ap_none|                              local_in_20_load|        scalar|
+|local_in_21_load        |   in|   32|     ap_none|                              local_in_21_load|        scalar|
+|local_in_22_load        |   in|   32|     ap_none|                              local_in_22_load|        scalar|
+|local_in_23_load        |   in|   32|     ap_none|                              local_in_23_load|        scalar|
+|local_in_24_load        |   in|   32|     ap_none|                              local_in_24_load|        scalar|
+|local_in_25_load        |   in|   32|     ap_none|                              local_in_25_load|        scalar|
+|local_in_26_load        |   in|   32|     ap_none|                              local_in_26_load|        scalar|
+|local_in_27_load        |   in|   32|     ap_none|                              local_in_27_load|        scalar|
+|local_in_28_load        |   in|   32|     ap_none|                              local_in_28_load|        scalar|
+|local_in_29_load        |   in|   32|     ap_none|                              local_in_29_load|        scalar|
+|local_in_30_load        |   in|   32|     ap_none|                              local_in_30_load|        scalar|
+|local_in_31_load        |   in|   32|     ap_none|                              local_in_31_load|        scalar|
+|local_in_32_load        |   in|   32|     ap_none|                              local_in_32_load|        scalar|
+|local_in_33_load        |   in|   32|     ap_none|                              local_in_33_load|        scalar|
+|local_in_34_load        |   in|   32|     ap_none|                              local_in_34_load|        scalar|
+|local_in_35_load        |   in|   32|     ap_none|                              local_in_35_load|        scalar|
+|local_in_36_load        |   in|   32|     ap_none|                              local_in_36_load|        scalar|
+|local_in_37_load        |   in|   32|     ap_none|                              local_in_37_load|        scalar|
+|local_in_38_load        |   in|   32|     ap_none|                              local_in_38_load|        scalar|
+|local_in_39_load        |   in|   32|     ap_none|                              local_in_39_load|        scalar|
+|local_in_40_load        |   in|   32|     ap_none|                              local_in_40_load|        scalar|
+|local_in_41_load        |   in|   32|     ap_none|                              local_in_41_load|        scalar|
+|local_in_42_load        |   in|   32|     ap_none|                              local_in_42_load|        scalar|
+|local_in_43_load        |   in|   32|     ap_none|                              local_in_43_load|        scalar|
+|local_in_44_load        |   in|   32|     ap_none|                              local_in_44_load|        scalar|
+|local_in_45_load        |   in|   32|     ap_none|                              local_in_45_load|        scalar|
+|local_in_46_load        |   in|   32|     ap_none|                              local_in_46_load|        scalar|
+|local_in_47_load        |   in|   32|     ap_none|                              local_in_47_load|        scalar|
+|local_in_48_load        |   in|   32|     ap_none|                              local_in_48_load|        scalar|
+|local_in_49_load        |   in|   32|     ap_none|                              local_in_49_load|        scalar|
+|local_in_50_load        |   in|   32|     ap_none|                              local_in_50_load|        scalar|
+|local_in_51_load        |   in|   32|     ap_none|                              local_in_51_load|        scalar|
+|local_in_52_load        |   in|   32|     ap_none|                              local_in_52_load|        scalar|
+|local_in_53_load        |   in|   32|     ap_none|                              local_in_53_load|        scalar|
+|local_in_54_load        |   in|   32|     ap_none|                              local_in_54_load|        scalar|
+|local_in_55_load        |   in|   32|     ap_none|                              local_in_55_load|        scalar|
+|local_in_56_load        |   in|   32|     ap_none|                              local_in_56_load|        scalar|
+|local_in_57_load        |   in|   32|     ap_none|                              local_in_57_load|        scalar|
+|local_in_58_load        |   in|   32|     ap_none|                              local_in_58_load|        scalar|
+|local_in_59_load        |   in|   32|     ap_none|                              local_in_59_load|        scalar|
+|local_in_60_load        |   in|   32|     ap_none|                              local_in_60_load|        scalar|
+|local_in_61_load        |   in|   32|     ap_none|                              local_in_61_load|        scalar|
+|local_in_62_load        |   in|   32|     ap_none|                              local_in_62_load|        scalar|
+|local_in_63_load        |   in|   32|     ap_none|                              local_in_63_load|        scalar|
+|local_in_64_load        |   in|   32|     ap_none|                              local_in_64_load|        scalar|
+|local_in_65_load        |   in|   32|     ap_none|                              local_in_65_load|        scalar|
+|local_in_66_load        |   in|   32|     ap_none|                              local_in_66_load|        scalar|
+|local_in_67_load        |   in|   32|     ap_none|                              local_in_67_load|        scalar|
+|local_in_68_load        |   in|   32|     ap_none|                              local_in_68_load|        scalar|
+|local_in_69_load        |   in|   32|     ap_none|                              local_in_69_load|        scalar|
+|local_in_70_load        |   in|   32|     ap_none|                              local_in_70_load|        scalar|
+|local_in_71_load        |   in|   32|     ap_none|                              local_in_71_load|        scalar|
+|local_in_72_load        |   in|   32|     ap_none|                              local_in_72_load|        scalar|
+|local_in_73_load        |   in|   32|     ap_none|                              local_in_73_load|        scalar|
+|local_in_74_load        |   in|   32|     ap_none|                              local_in_74_load|        scalar|
+|local_in_75_load        |   in|   32|     ap_none|                              local_in_75_load|        scalar|
+|local_in_76_load        |   in|   32|     ap_none|                              local_in_76_load|        scalar|
+|local_in_77_load        |   in|   32|     ap_none|                              local_in_77_load|        scalar|
+|local_in_78_load        |   in|   32|     ap_none|                              local_in_78_load|        scalar|
+|local_in_79_load        |   in|   32|     ap_none|                              local_in_79_load|        scalar|
+|local_in_80_load        |   in|   32|     ap_none|                              local_in_80_load|        scalar|
+|local_in_81_load        |   in|   32|     ap_none|                              local_in_81_load|        scalar|
+|local_in_82_load        |   in|   32|     ap_none|                              local_in_82_load|        scalar|
+|local_in_83_load        |   in|   32|     ap_none|                              local_in_83_load|        scalar|
+|local_in_84_load        |   in|   32|     ap_none|                              local_in_84_load|        scalar|
+|local_in_85_load        |   in|   32|     ap_none|                              local_in_85_load|        scalar|
+|local_in_86_load        |   in|   32|     ap_none|                              local_in_86_load|        scalar|
+|local_in_87_load        |   in|   32|     ap_none|                              local_in_87_load|        scalar|
+|local_in_88_load        |   in|   32|     ap_none|                              local_in_88_load|        scalar|
+|local_in_89_load        |   in|   32|     ap_none|                              local_in_89_load|        scalar|
+|local_in_90_load        |   in|   32|     ap_none|                              local_in_90_load|        scalar|
+|local_in_91_load        |   in|   32|     ap_none|                              local_in_91_load|        scalar|
+|local_in_92_load        |   in|   32|     ap_none|                              local_in_92_load|        scalar|
+|local_in_93_load        |   in|   32|     ap_none|                              local_in_93_load|        scalar|
+|local_in_94_load        |   in|   32|     ap_none|                              local_in_94_load|        scalar|
+|local_in_95_load        |   in|   32|     ap_none|                              local_in_95_load|        scalar|
+|local_in_96_load        |   in|   32|     ap_none|                              local_in_96_load|        scalar|
+|local_in_97_load        |   in|   32|     ap_none|                              local_in_97_load|        scalar|
+|local_in_98_load        |   in|   32|     ap_none|                              local_in_98_load|        scalar|
+|local_in_99_load        |   in|   32|     ap_none|                              local_in_99_load|        scalar|
+|local_in_100_load       |   in|   32|     ap_none|                             local_in_100_load|        scalar|
+|local_in_101_load       |   in|   32|     ap_none|                             local_in_101_load|        scalar|
+|local_in_102_load       |   in|   32|     ap_none|                             local_in_102_load|        scalar|
+|local_in_103_load       |   in|   32|     ap_none|                             local_in_103_load|        scalar|
+|local_in_104_load       |   in|   32|     ap_none|                             local_in_104_load|        scalar|
+|local_in_105_load       |   in|   32|     ap_none|                             local_in_105_load|        scalar|
+|local_in_106_load       |   in|   32|     ap_none|                             local_in_106_load|        scalar|
+|local_in_107_load       |   in|   32|     ap_none|                             local_in_107_load|        scalar|
+|local_in_108_load       |   in|   32|     ap_none|                             local_in_108_load|        scalar|
+|local_in_109_load       |   in|   32|     ap_none|                             local_in_109_load|        scalar|
+|local_in_110_load       |   in|   32|     ap_none|                             local_in_110_load|        scalar|
+|local_in_111_load       |   in|   32|     ap_none|                             local_in_111_load|        scalar|
+|local_in_112_load       |   in|   32|     ap_none|                             local_in_112_load|        scalar|
+|local_in_113_load       |   in|   32|     ap_none|                             local_in_113_load|        scalar|
+|local_in_114_load       |   in|   32|     ap_none|                             local_in_114_load|        scalar|
+|local_in_115_load       |   in|   32|     ap_none|                             local_in_115_load|        scalar|
+|local_in_116_load       |   in|   32|     ap_none|                             local_in_116_load|        scalar|
+|local_in_117_load       |   in|   32|     ap_none|                             local_in_117_load|        scalar|
+|local_in_118_load       |   in|   32|     ap_none|                             local_in_118_load|        scalar|
+|local_in_119_load       |   in|   32|     ap_none|                             local_in_119_load|        scalar|
+|local_in_120_load       |   in|   32|     ap_none|                             local_in_120_load|        scalar|
+|local_in_121_load       |   in|   32|     ap_none|                             local_in_121_load|        scalar|
+|local_in_122_load       |   in|   32|     ap_none|                             local_in_122_load|        scalar|
+|local_in_123_load       |   in|   32|     ap_none|                             local_in_123_load|        scalar|
+|local_in_124_load       |   in|   32|     ap_none|                             local_in_124_load|        scalar|
+|local_in_125_load       |   in|   32|     ap_none|                             local_in_125_load|        scalar|
+|local_in_126_load       |   in|   32|     ap_none|                             local_in_126_load|        scalar|
+|local_in_127_load       |   in|   32|     ap_none|                             local_in_127_load|        scalar|
+|p_read                  |   in|   32|     ap_none|                                        p_read|        scalar|
+|inv_std                 |   in|   32|     ap_none|                                       inv_std|        scalar|
++------------------------+-----+-----+------------+----------------------------------------------+--------------+
+

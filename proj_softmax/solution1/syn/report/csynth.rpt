@@ -1,0 +1,454 @@
+
+
+================================================================
+== Synthesis Summary Report of 'softmax'
+================================================================
++ General Information: 
+    * Date:           Wed Oct  7 16:20:30 2026
+    * Version:        2025.1 (Build 6135595 on May 21 2025)
+    * Project:        proj_softmax
+    * Solution:       solution1 (Vitis Kernel Flow Target)
+    * Product family: versalaicore
+    * Target device:  xcvc1902-vsva2197-2MP-e-S
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +--------------------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+    |                      Modules                     |  Issue  |       |       Latency       | Iteration|         | Trip |          |          |         |            |            |     |
+    |                      & Loops                     |   Type  | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   |   DSP   |     FF     |     LUT    | URAM|
+    +--------------------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+    |+ softmax*                                        |   Timing|  -0.00|      583|  1.941e+03|         -|      238|     -|  dataflow|  15 (~0%)|  7 (~0%)|  40964 (2%)|  18067 (2%)|    -|
+    | + entry_proc                                     |        -|   1.68|        0|      0.000|         -|        0|     -|        no|         -|        -|     2 (~0%)|     4 (~0%)|    -|
+    | + load_input                                     |   Timing|  -0.00|      204|    679.320|         -|      128|     -|    rewind|         -|        -|  9106 (~0%)|  4474 (~0%)|    -|
+    |  o VITIS_LOOP_8_1                                |        -|   2.43|      202|    672.660|        76|        1|   128|       yes|         -|        -|           -|           -|    -|
+    | + compute_stats                                  |        -|   0.05|      140|    466.200|         -|      140|     -|        no|         -|  4 (~0%)|  4366 (~0%)|  1745 (~0%)|    -|
+    |  + compute_stats_Pipeline_VITIS_LOOP_19_1        |        -|   0.05|      132|    439.560|         -|      128|     -|    rewind|         -|  2 (~0%)|    64 (~0%)|  1512 (~0%)|    -|
+    |   o VITIS_LOOP_19_1                              |        -|   2.43|      130|    432.900|         4|        1|   128|       yes|         -|        -|           -|           -|    -|
+    | + normalize_and_store                            |   Timing|  -0.00|      237|    789.210|         -|      237|     -|        no|         -|  3 (~0%)|  4954 (~0%)|  2345 (~0%)|    -|
+    |  + normalize_and_store_Pipeline_VITIS_LOOP_32_1  |        -|   0.08|      132|    439.560|         -|      128|     -|    rewind|         -|  2 (~0%)|   564 (~0%)|  2011 (~0%)|    -|
+    |   o VITIS_LOOP_32_1                              |        -|   2.43|      130|    432.900|         4|        1|   128|       yes|         -|        -|           -|           -|    -|
+    +--------------------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+----------+---------+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_WRITE | 32 -> 512  | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=15           |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | in_r_1   | 0x10   | 32    | W      | Data signal of in_r              |                                                                                    |
+| s_axi_control | in_r_2   | 0x14   | 32    | W      | Data signal of in_r              |                                                                                    |
+| s_axi_control | out_r_1  | 0x1c   | 32    | W      | Data signal of out_r             |                                                                                    |
+| s_axi_control | out_r_2  | 0x20   | 32    | W      | Data signal of out_r             |                                                                                    |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| in       | inout     | float const * |
+| out      | inout     | float*        |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+-----------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                           |
++----------+---------------+-----------+----------+-----------------------------------+
+| in       | m_axi_gmem0   | interface |          | channel=0                         |
+| in       | s_axi_control | register  | offset   | name=in_r_1 offset=0x10 range=32  |
+| in       | s_axi_control | register  | offset   | name=in_r_2 offset=0x14 range=32  |
+| out      | m_axi_gmem0   | interface |          | channel=0                         |
+| out      | s_axi_control | register  | offset   | name=out_r_1 offset=0x1c range=32 |
+| out      | s_axi_control | register  | offset   | name=out_r_2 offset=0x20 range=32 |
++----------+---------------+-----------+----------+-----------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+
+| HW Interface | Direction | Length | Width |
++--------------+-----------+--------+-------+
+| m_axi_gmem0  | read      | 8      | 512   |
+| m_axi_gmem0  | write     | 8      | 512   |
++--------------+-----------+--------+-------+
+
+* All M_AXI Variable Accesses
++--------------+----------+----------------------+-----------+--------------+--------+-----------------+----------------------+
+| HW Interface | Variable | Access Location      | Direction | Burst Status | Length | Loop            | Loop Location        |
++--------------+----------+----------------------+-----------+--------------+--------+-----------------+----------------------+
+| m_axi_gmem0  | in       | src/kernel.cpp:10:16 | read      | Widened      | 8      | VITIS_LOOP_8_1  | src/kernel.cpp:8:21  |
+| m_axi_gmem0  | in       | src/kernel.cpp:10:16 | read      | Inferred     | 128    | VITIS_LOOP_8_1  | src/kernel.cpp:8:21  |
+| m_axi_gmem0  | out      | src/kernel.cpp:34:9  | write     | Widened      | 8      | VITIS_LOOP_32_1 | src/kernel.cpp:32:22 |
+| m_axi_gmem0  | out      | src/kernel.cpp:34:9  | write     | Inferred     | 128    | VITIS_LOOP_32_1 | src/kernel.cpp:32:22 |
++--------------+----------+----------------------+-----------+--------------+--------+-----------------+----------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------------------+-----+--------+-------------------+-----------+--------------------------+---------+
+| Name                                                   | DSP | Pragma | Variable          | Op        | Impl                     | Latency |
++--------------------------------------------------------+-----+--------+-------------------+-----------+--------------------------+---------+
+| + softmax                                              | 7   |        |                   |           |                          |         |
+|  + load_input                                          | 0   |        |                   |           |                          |         |
+|    first_iter_0_fu_879_p2                              |     |        | first_iter_0      | seteq     | auto                     | 0       |
+|    i_fu_885_p2                                         |     |        | i                 | add       | fabric                   | 0       |
+|    icmp_ln10_fu_895_p2                                 |     |        | icmp_ln10         | seteq     | auto                     | 0       |
+|    icmp_ln8_fu_1159_p2                                 |     |        | icmp_ln8          | seteq     | auto                     | 0       |
+|  + compute_stats                                       | 4   |        |                   |           |                          |         |
+|    fmul_32ns_32ns_32_2_primitive_dsp_1_U141            | 1   |        | mean_write_assign | fmul      | primitivedsp             | 1       |
+|    fmul_32ns_32ns_32_2_primitive_dsp_1_U141            | 1   |        | mul3_i            | fmul      | primitivedsp             | 1       |
+|    fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_U142 | 1   |        | var_write_assign  | fmsub     | primitivedsp             | 2       |
+|   + compute_stats_Pipeline_VITIS_LOOP_19_1             | 2   |        |                   |           |                          |         |
+|     icmp_ln19_fu_1338_p2                               |     |        | icmp_ln19         | seteq     | auto                     | 0       |
+|     i_fu_1344_p2                                       |     |        | i                 | add       | fabric                   | 0       |
+|     sparsemux_257_7_32_1_1_U5                          |     |        | val               | sparsemux | compactencoding_dontcare | 0       |
+|     facc_32ns_32ns_1ns_32_3_primitive_dsp_1_U6         | 1   |        | sum               | facc      | primitivedsp             | 2       |
+|     fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1_U7   | 1   |        | sum_sq            | fmacc     | primitivedsp             | 2       |
+|  + normalize_and_store                                 | 3   |        |                   |           |                          |         |
+|    fadd_32ns_32ns_32_1_primitive_dsp_1_U537            | 1   |        | x_assign          | fadd      | primitivedsp             | 0       |
+|    fsqrt_32ns_32ns_32_15_no_dsp_1_U539                 |     |        | tmp               | fsqrt     | fabric                   | 14      |
+|    fdiv_32ns_32ns_32_15_no_dsp_1_U538                  |     |        | inv_std           | fdiv      | fabric                   | 14      |
+|   + normalize_and_store_Pipeline_VITIS_LOOP_32_1       | 2   |        |                   |           |                          |         |
+|     i_fu_1406_p2                                       |     |        | i                 | add       | fabric                   | 0       |
+|     sparsemux_257_7_32_1_1_U403                        |     |        | tmp_1             | sparsemux | compactencoding_dontcare | 0       |
+|     fsub_32ns_32ns_32_1_primitive_dsp_1_U401           | 1   |        | sub_i             | fsub      | primitivedsp             | 0       |
+|     fmul_32ns_32ns_32_2_primitive_dsp_1_U402           | 1   |        | mul_i             | fmul      | primitivedsp             | 1       |
+|     icmp_ln34_fu_1936_p2                               |     |        | icmp_ln34         | seteq     | auto                     | 0       |
+|     select_ln34_fu_2010_p3                             |     |        | select_ln34       | select    | auto_sel                 | 0       |
+|     icmp_ln32_fu_1942_p2                               |     |        | icmp_ln32         | seteq     | auto                     | 0       |
++--------------------------------------------------------+-----+--------+-------------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------------------+--------------+-------------+------+------+--------+---------------------------+------+---------+------------------+
+| Name                          | Usage        | Type        | BRAM | URAM | Pragma | Variable                  | Impl | Latency | Bitwidth, Depth, |
+|                               |              |             |      |      |        |                           |      |         | Banks            |
++-------------------------------+--------------+-------------+------+------+--------+---------------------------+------+---------+------------------+
+| + softmax                     |              |             | 15   | 0    |        |                           |      |         |                  |
+|   control_s_axi_U             | interface    | s_axilite   |      |      |        |                           |      |         |                  |
+|   gmem0_m_axi_U               | interface    | m_axi       | 15   |      |        |                           |      |         |                  |
+|   out_r_c_U                   | fifo channel | scalar prop |      |      |        | out_r_c                   | srl  | 0       | 64, 4, 1         |
+|   local_in_c1_channel_U       | fifo channel | task level  |      |      |        | local_in_c1_channel       | srl  | 0       | 32, 2, 1         |
+|   local_in_1_c2_channel_U     | fifo channel | task level  |      |      |        | local_in_1_c2_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_2_c3_channel_U     | fifo channel | task level  |      |      |        | local_in_2_c3_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_3_c4_channel_U     | fifo channel | task level  |      |      |        | local_in_3_c4_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_4_c5_channel_U     | fifo channel | task level  |      |      |        | local_in_4_c5_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_5_c6_channel_U     | fifo channel | task level  |      |      |        | local_in_5_c6_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_6_c7_channel_U     | fifo channel | task level  |      |      |        | local_in_6_c7_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_7_c8_channel_U     | fifo channel | task level  |      |      |        | local_in_7_c8_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_8_c9_channel_U     | fifo channel | task level  |      |      |        | local_in_8_c9_channel     | srl  | 0       | 32, 2, 1         |
+|   local_in_9_c10_channel_U    | fifo channel | task level  |      |      |        | local_in_9_c10_channel    | srl  | 0       | 32, 2, 1         |
+|   local_in_10_c11_channel_U   | fifo channel | task level  |      |      |        | local_in_10_c11_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_11_c12_channel_U   | fifo channel | task level  |      |      |        | local_in_11_c12_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_12_c13_channel_U   | fifo channel | task level  |      |      |        | local_in_12_c13_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_13_c14_channel_U   | fifo channel | task level  |      |      |        | local_in_13_c14_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_14_c15_channel_U   | fifo channel | task level  |      |      |        | local_in_14_c15_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_15_c16_channel_U   | fifo channel | task level  |      |      |        | local_in_15_c16_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_16_c17_channel_U   | fifo channel | task level  |      |      |        | local_in_16_c17_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_17_c18_channel_U   | fifo channel | task level  |      |      |        | local_in_17_c18_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_18_c19_channel_U   | fifo channel | task level  |      |      |        | local_in_18_c19_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_19_c20_channel_U   | fifo channel | task level  |      |      |        | local_in_19_c20_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_20_c21_channel_U   | fifo channel | task level  |      |      |        | local_in_20_c21_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_21_c22_channel_U   | fifo channel | task level  |      |      |        | local_in_21_c22_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_22_c23_channel_U   | fifo channel | task level  |      |      |        | local_in_22_c23_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_23_c24_channel_U   | fifo channel | task level  |      |      |        | local_in_23_c24_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_24_c25_channel_U   | fifo channel | task level  |      |      |        | local_in_24_c25_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_25_c26_channel_U   | fifo channel | task level  |      |      |        | local_in_25_c26_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_26_c27_channel_U   | fifo channel | task level  |      |      |        | local_in_26_c27_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_27_c28_channel_U   | fifo channel | task level  |      |      |        | local_in_27_c28_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_28_c29_channel_U   | fifo channel | task level  |      |      |        | local_in_28_c29_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_29_c30_channel_U   | fifo channel | task level  |      |      |        | local_in_29_c30_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_30_c31_channel_U   | fifo channel | task level  |      |      |        | local_in_30_c31_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_31_c32_channel_U   | fifo channel | task level  |      |      |        | local_in_31_c32_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_32_c33_channel_U   | fifo channel | task level  |      |      |        | local_in_32_c33_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_33_c34_channel_U   | fifo channel | task level  |      |      |        | local_in_33_c34_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_34_c35_channel_U   | fifo channel | task level  |      |      |        | local_in_34_c35_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_35_c36_channel_U   | fifo channel | task level  |      |      |        | local_in_35_c36_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_36_c37_channel_U   | fifo channel | task level  |      |      |        | local_in_36_c37_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_37_c38_channel_U   | fifo channel | task level  |      |      |        | local_in_37_c38_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_38_c39_channel_U   | fifo channel | task level  |      |      |        | local_in_38_c39_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_39_c40_channel_U   | fifo channel | task level  |      |      |        | local_in_39_c40_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_40_c41_channel_U   | fifo channel | task level  |      |      |        | local_in_40_c41_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_41_c42_channel_U   | fifo channel | task level  |      |      |        | local_in_41_c42_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_42_c43_channel_U   | fifo channel | task level  |      |      |        | local_in_42_c43_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_43_c44_channel_U   | fifo channel | task level  |      |      |        | local_in_43_c44_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_44_c45_channel_U   | fifo channel | task level  |      |      |        | local_in_44_c45_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_45_c46_channel_U   | fifo channel | task level  |      |      |        | local_in_45_c46_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_46_c47_channel_U   | fifo channel | task level  |      |      |        | local_in_46_c47_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_47_c48_channel_U   | fifo channel | task level  |      |      |        | local_in_47_c48_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_48_c49_channel_U   | fifo channel | task level  |      |      |        | local_in_48_c49_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_49_c50_channel_U   | fifo channel | task level  |      |      |        | local_in_49_c50_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_50_c51_channel_U   | fifo channel | task level  |      |      |        | local_in_50_c51_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_51_c52_channel_U   | fifo channel | task level  |      |      |        | local_in_51_c52_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_52_c53_channel_U   | fifo channel | task level  |      |      |        | local_in_52_c53_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_53_c54_channel_U   | fifo channel | task level  |      |      |        | local_in_53_c54_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_54_c55_channel_U   | fifo channel | task level  |      |      |        | local_in_54_c55_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_55_c56_channel_U   | fifo channel | task level  |      |      |        | local_in_55_c56_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_56_c57_channel_U   | fifo channel | task level  |      |      |        | local_in_56_c57_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_57_c58_channel_U   | fifo channel | task level  |      |      |        | local_in_57_c58_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_58_c59_channel_U   | fifo channel | task level  |      |      |        | local_in_58_c59_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_59_c60_channel_U   | fifo channel | task level  |      |      |        | local_in_59_c60_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_60_c61_channel_U   | fifo channel | task level  |      |      |        | local_in_60_c61_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_61_c62_channel_U   | fifo channel | task level  |      |      |        | local_in_61_c62_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_62_c63_channel_U   | fifo channel | task level  |      |      |        | local_in_62_c63_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_63_c64_channel_U   | fifo channel | task level  |      |      |        | local_in_63_c64_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_64_c65_channel_U   | fifo channel | task level  |      |      |        | local_in_64_c65_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_65_c66_channel_U   | fifo channel | task level  |      |      |        | local_in_65_c66_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_66_c67_channel_U   | fifo channel | task level  |      |      |        | local_in_66_c67_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_67_c68_channel_U   | fifo channel | task level  |      |      |        | local_in_67_c68_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_68_c69_channel_U   | fifo channel | task level  |      |      |        | local_in_68_c69_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_69_c70_channel_U   | fifo channel | task level  |      |      |        | local_in_69_c70_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_70_c71_channel_U   | fifo channel | task level  |      |      |        | local_in_70_c71_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_71_c72_channel_U   | fifo channel | task level  |      |      |        | local_in_71_c72_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_72_c73_channel_U   | fifo channel | task level  |      |      |        | local_in_72_c73_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_73_c74_channel_U   | fifo channel | task level  |      |      |        | local_in_73_c74_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_74_c75_channel_U   | fifo channel | task level  |      |      |        | local_in_74_c75_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_75_c76_channel_U   | fifo channel | task level  |      |      |        | local_in_75_c76_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_76_c77_channel_U   | fifo channel | task level  |      |      |        | local_in_76_c77_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_77_c78_channel_U   | fifo channel | task level  |      |      |        | local_in_77_c78_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_78_c79_channel_U   | fifo channel | task level  |      |      |        | local_in_78_c79_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_79_c80_channel_U   | fifo channel | task level  |      |      |        | local_in_79_c80_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_80_c81_channel_U   | fifo channel | task level  |      |      |        | local_in_80_c81_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_81_c82_channel_U   | fifo channel | task level  |      |      |        | local_in_81_c82_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_82_c83_channel_U   | fifo channel | task level  |      |      |        | local_in_82_c83_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_83_c84_channel_U   | fifo channel | task level  |      |      |        | local_in_83_c84_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_84_c85_channel_U   | fifo channel | task level  |      |      |        | local_in_84_c85_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_85_c86_channel_U   | fifo channel | task level  |      |      |        | local_in_85_c86_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_86_c87_channel_U   | fifo channel | task level  |      |      |        | local_in_86_c87_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_87_c88_channel_U   | fifo channel | task level  |      |      |        | local_in_87_c88_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_88_c89_channel_U   | fifo channel | task level  |      |      |        | local_in_88_c89_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_89_c90_channel_U   | fifo channel | task level  |      |      |        | local_in_89_c90_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_90_c91_channel_U   | fifo channel | task level  |      |      |        | local_in_90_c91_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_91_c92_channel_U   | fifo channel | task level  |      |      |        | local_in_91_c92_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_92_c93_channel_U   | fifo channel | task level  |      |      |        | local_in_92_c93_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_93_c94_channel_U   | fifo channel | task level  |      |      |        | local_in_93_c94_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_94_c95_channel_U   | fifo channel | task level  |      |      |        | local_in_94_c95_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_95_c96_channel_U   | fifo channel | task level  |      |      |        | local_in_95_c96_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_96_c97_channel_U   | fifo channel | task level  |      |      |        | local_in_96_c97_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_97_c98_channel_U   | fifo channel | task level  |      |      |        | local_in_97_c98_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_98_c99_channel_U   | fifo channel | task level  |      |      |        | local_in_98_c99_channel   | srl  | 0       | 32, 2, 1         |
+|   local_in_99_c100_channel_U  | fifo channel | task level  |      |      |        | local_in_99_c100_channel  | srl  | 0       | 32, 2, 1         |
+|   local_in_100_c101_channel_U | fifo channel | task level  |      |      |        | local_in_100_c101_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_101_c102_channel_U | fifo channel | task level  |      |      |        | local_in_101_c102_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_102_c103_channel_U | fifo channel | task level  |      |      |        | local_in_102_c103_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_103_c104_channel_U | fifo channel | task level  |      |      |        | local_in_103_c104_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_104_c105_channel_U | fifo channel | task level  |      |      |        | local_in_104_c105_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_105_c106_channel_U | fifo channel | task level  |      |      |        | local_in_105_c106_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_106_c107_channel_U | fifo channel | task level  |      |      |        | local_in_106_c107_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_107_c108_channel_U | fifo channel | task level  |      |      |        | local_in_107_c108_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_108_c109_channel_U | fifo channel | task level  |      |      |        | local_in_108_c109_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_109_c110_channel_U | fifo channel | task level  |      |      |        | local_in_109_c110_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_110_c111_channel_U | fifo channel | task level  |      |      |        | local_in_110_c111_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_111_c112_channel_U | fifo channel | task level  |      |      |        | local_in_111_c112_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_112_c113_channel_U | fifo channel | task level  |      |      |        | local_in_112_c113_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_113_c114_channel_U | fifo channel | task level  |      |      |        | local_in_113_c114_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_114_c115_channel_U | fifo channel | task level  |      |      |        | local_in_114_c115_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_115_c116_channel_U | fifo channel | task level  |      |      |        | local_in_115_c116_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_116_c117_channel_U | fifo channel | task level  |      |      |        | local_in_116_c117_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_117_c118_channel_U | fifo channel | task level  |      |      |        | local_in_117_c118_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_118_c119_channel_U | fifo channel | task level  |      |      |        | local_in_118_c119_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_119_c120_channel_U | fifo channel | task level  |      |      |        | local_in_119_c120_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_120_c121_channel_U | fifo channel | task level  |      |      |        | local_in_120_c121_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_121_c122_channel_U | fifo channel | task level  |      |      |        | local_in_121_c122_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_122_c123_channel_U | fifo channel | task level  |      |      |        | local_in_122_c123_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_123_c124_channel_U | fifo channel | task level  |      |      |        | local_in_123_c124_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_124_c125_channel_U | fifo channel | task level  |      |      |        | local_in_124_c125_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_125_c126_channel_U | fifo channel | task level  |      |      |        | local_in_125_c126_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_126_c127_channel_U | fifo channel | task level  |      |      |        | local_in_126_c127_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_127_c128_channel_U | fifo channel | task level  |      |      |        | local_in_127_c128_channel | srl  | 0       | 32, 2, 1         |
+|   local_in_c_U                | fifo channel | scalar prop |      |      |        | local_in_c                | srl  | 0       | 32, 2, 1         |
+|   local_in_1_c_U              | fifo channel | scalar prop |      |      |        | local_in_1_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_2_c_U              | fifo channel | scalar prop |      |      |        | local_in_2_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_3_c_U              | fifo channel | scalar prop |      |      |        | local_in_3_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_4_c_U              | fifo channel | scalar prop |      |      |        | local_in_4_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_5_c_U              | fifo channel | scalar prop |      |      |        | local_in_5_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_6_c_U              | fifo channel | scalar prop |      |      |        | local_in_6_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_7_c_U              | fifo channel | scalar prop |      |      |        | local_in_7_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_8_c_U              | fifo channel | scalar prop |      |      |        | local_in_8_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_9_c_U              | fifo channel | scalar prop |      |      |        | local_in_9_c              | srl  | 0       | 32, 2, 1         |
+|   local_in_10_c_U             | fifo channel | scalar prop |      |      |        | local_in_10_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_11_c_U             | fifo channel | scalar prop |      |      |        | local_in_11_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_12_c_U             | fifo channel | scalar prop |      |      |        | local_in_12_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_13_c_U             | fifo channel | scalar prop |      |      |        | local_in_13_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_14_c_U             | fifo channel | scalar prop |      |      |        | local_in_14_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_15_c_U             | fifo channel | scalar prop |      |      |        | local_in_15_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_16_c_U             | fifo channel | scalar prop |      |      |        | local_in_16_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_17_c_U             | fifo channel | scalar prop |      |      |        | local_in_17_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_18_c_U             | fifo channel | scalar prop |      |      |        | local_in_18_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_19_c_U             | fifo channel | scalar prop |      |      |        | local_in_19_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_20_c_U             | fifo channel | scalar prop |      |      |        | local_in_20_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_21_c_U             | fifo channel | scalar prop |      |      |        | local_in_21_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_22_c_U             | fifo channel | scalar prop |      |      |        | local_in_22_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_23_c_U             | fifo channel | scalar prop |      |      |        | local_in_23_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_24_c_U             | fifo channel | scalar prop |      |      |        | local_in_24_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_25_c_U             | fifo channel | scalar prop |      |      |        | local_in_25_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_26_c_U             | fifo channel | scalar prop |      |      |        | local_in_26_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_27_c_U             | fifo channel | scalar prop |      |      |        | local_in_27_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_28_c_U             | fifo channel | scalar prop |      |      |        | local_in_28_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_29_c_U             | fifo channel | scalar prop |      |      |        | local_in_29_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_30_c_U             | fifo channel | scalar prop |      |      |        | local_in_30_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_31_c_U             | fifo channel | scalar prop |      |      |        | local_in_31_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_32_c_U             | fifo channel | scalar prop |      |      |        | local_in_32_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_33_c_U             | fifo channel | scalar prop |      |      |        | local_in_33_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_34_c_U             | fifo channel | scalar prop |      |      |        | local_in_34_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_35_c_U             | fifo channel | scalar prop |      |      |        | local_in_35_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_36_c_U             | fifo channel | scalar prop |      |      |        | local_in_36_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_37_c_U             | fifo channel | scalar prop |      |      |        | local_in_37_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_38_c_U             | fifo channel | scalar prop |      |      |        | local_in_38_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_39_c_U             | fifo channel | scalar prop |      |      |        | local_in_39_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_40_c_U             | fifo channel | scalar prop |      |      |        | local_in_40_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_41_c_U             | fifo channel | scalar prop |      |      |        | local_in_41_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_42_c_U             | fifo channel | scalar prop |      |      |        | local_in_42_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_43_c_U             | fifo channel | scalar prop |      |      |        | local_in_43_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_44_c_U             | fifo channel | scalar prop |      |      |        | local_in_44_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_45_c_U             | fifo channel | scalar prop |      |      |        | local_in_45_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_46_c_U             | fifo channel | scalar prop |      |      |        | local_in_46_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_47_c_U             | fifo channel | scalar prop |      |      |        | local_in_47_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_48_c_U             | fifo channel | scalar prop |      |      |        | local_in_48_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_49_c_U             | fifo channel | scalar prop |      |      |        | local_in_49_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_50_c_U             | fifo channel | scalar prop |      |      |        | local_in_50_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_51_c_U             | fifo channel | scalar prop |      |      |        | local_in_51_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_52_c_U             | fifo channel | scalar prop |      |      |        | local_in_52_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_53_c_U             | fifo channel | scalar prop |      |      |        | local_in_53_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_54_c_U             | fifo channel | scalar prop |      |      |        | local_in_54_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_55_c_U             | fifo channel | scalar prop |      |      |        | local_in_55_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_56_c_U             | fifo channel | scalar prop |      |      |        | local_in_56_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_57_c_U             | fifo channel | scalar prop |      |      |        | local_in_57_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_58_c_U             | fifo channel | scalar prop |      |      |        | local_in_58_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_59_c_U             | fifo channel | scalar prop |      |      |        | local_in_59_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_60_c_U             | fifo channel | scalar prop |      |      |        | local_in_60_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_61_c_U             | fifo channel | scalar prop |      |      |        | local_in_61_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_62_c_U             | fifo channel | scalar prop |      |      |        | local_in_62_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_63_c_U             | fifo channel | scalar prop |      |      |        | local_in_63_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_64_c_U             | fifo channel | scalar prop |      |      |        | local_in_64_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_65_c_U             | fifo channel | scalar prop |      |      |        | local_in_65_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_66_c_U             | fifo channel | scalar prop |      |      |        | local_in_66_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_67_c_U             | fifo channel | scalar prop |      |      |        | local_in_67_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_68_c_U             | fifo channel | scalar prop |      |      |        | local_in_68_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_69_c_U             | fifo channel | scalar prop |      |      |        | local_in_69_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_70_c_U             | fifo channel | scalar prop |      |      |        | local_in_70_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_71_c_U             | fifo channel | scalar prop |      |      |        | local_in_71_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_72_c_U             | fifo channel | scalar prop |      |      |        | local_in_72_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_73_c_U             | fifo channel | scalar prop |      |      |        | local_in_73_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_74_c_U             | fifo channel | scalar prop |      |      |        | local_in_74_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_75_c_U             | fifo channel | scalar prop |      |      |        | local_in_75_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_76_c_U             | fifo channel | scalar prop |      |      |        | local_in_76_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_77_c_U             | fifo channel | scalar prop |      |      |        | local_in_77_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_78_c_U             | fifo channel | scalar prop |      |      |        | local_in_78_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_79_c_U             | fifo channel | scalar prop |      |      |        | local_in_79_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_80_c_U             | fifo channel | scalar prop |      |      |        | local_in_80_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_81_c_U             | fifo channel | scalar prop |      |      |        | local_in_81_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_82_c_U             | fifo channel | scalar prop |      |      |        | local_in_82_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_83_c_U             | fifo channel | scalar prop |      |      |        | local_in_83_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_84_c_U             | fifo channel | scalar prop |      |      |        | local_in_84_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_85_c_U             | fifo channel | scalar prop |      |      |        | local_in_85_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_86_c_U             | fifo channel | scalar prop |      |      |        | local_in_86_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_87_c_U             | fifo channel | scalar prop |      |      |        | local_in_87_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_88_c_U             | fifo channel | scalar prop |      |      |        | local_in_88_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_89_c_U             | fifo channel | scalar prop |      |      |        | local_in_89_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_90_c_U             | fifo channel | scalar prop |      |      |        | local_in_90_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_91_c_U             | fifo channel | scalar prop |      |      |        | local_in_91_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_92_c_U             | fifo channel | scalar prop |      |      |        | local_in_92_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_93_c_U             | fifo channel | scalar prop |      |      |        | local_in_93_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_94_c_U             | fifo channel | scalar prop |      |      |        | local_in_94_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_95_c_U             | fifo channel | scalar prop |      |      |        | local_in_95_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_96_c_U             | fifo channel | scalar prop |      |      |        | local_in_96_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_97_c_U             | fifo channel | scalar prop |      |      |        | local_in_97_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_98_c_U             | fifo channel | scalar prop |      |      |        | local_in_98_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_99_c_U             | fifo channel | scalar prop |      |      |        | local_in_99_c             | srl  | 0       | 32, 2, 1         |
+|   local_in_100_c_U            | fifo channel | scalar prop |      |      |        | local_in_100_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_101_c_U            | fifo channel | scalar prop |      |      |        | local_in_101_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_102_c_U            | fifo channel | scalar prop |      |      |        | local_in_102_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_103_c_U            | fifo channel | scalar prop |      |      |        | local_in_103_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_104_c_U            | fifo channel | scalar prop |      |      |        | local_in_104_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_105_c_U            | fifo channel | scalar prop |      |      |        | local_in_105_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_106_c_U            | fifo channel | scalar prop |      |      |        | local_in_106_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_107_c_U            | fifo channel | scalar prop |      |      |        | local_in_107_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_108_c_U            | fifo channel | scalar prop |      |      |        | local_in_108_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_109_c_U            | fifo channel | scalar prop |      |      |        | local_in_109_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_110_c_U            | fifo channel | scalar prop |      |      |        | local_in_110_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_111_c_U            | fifo channel | scalar prop |      |      |        | local_in_111_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_112_c_U            | fifo channel | scalar prop |      |      |        | local_in_112_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_113_c_U            | fifo channel | scalar prop |      |      |        | local_in_113_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_114_c_U            | fifo channel | scalar prop |      |      |        | local_in_114_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_115_c_U            | fifo channel | scalar prop |      |      |        | local_in_115_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_116_c_U            | fifo channel | scalar prop |      |      |        | local_in_116_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_117_c_U            | fifo channel | scalar prop |      |      |        | local_in_117_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_118_c_U            | fifo channel | scalar prop |      |      |        | local_in_118_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_119_c_U            | fifo channel | scalar prop |      |      |        | local_in_119_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_120_c_U            | fifo channel | scalar prop |      |      |        | local_in_120_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_121_c_U            | fifo channel | scalar prop |      |      |        | local_in_121_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_122_c_U            | fifo channel | scalar prop |      |      |        | local_in_122_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_123_c_U            | fifo channel | scalar prop |      |      |        | local_in_123_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_124_c_U            | fifo channel | scalar prop |      |      |        | local_in_124_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_125_c_U            | fifo channel | scalar prop |      |      |        | local_in_125_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_126_c_U            | fifo channel | scalar prop |      |      |        | local_in_126_c            | srl  | 0       | 32, 2, 1         |
+|   local_in_127_c_U            | fifo channel | scalar prop |      |      |        | local_in_127_c            | srl  | 0       | 32, 2, 1         |
+|   mean_U                      | fifo channel | task level  |      |      |        | mean                      | srl  | 0       | 32, 2, 1         |
+|   var_r_U                     | fifo channel | task level  |      |      |        | var_r                     | srl  | 0       | 32, 2, 1         |
++-------------------------------+--------------+-------------+------+------+--------+---------------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+------------------------------------------+----------------------------------------------------+
+| Type            | Options                                  | Location                                           |
++-----------------+------------------------------------------+----------------------------------------------------+
+| PIPELINE        | ii=1                                     | src/kernel.cpp:9 in load_input                     |
+| ARRAY_PARTITION | variable=local_in complete               | src/kernel.cpp:15 in compute_stats, local_in       |
+| PIPELINE        | ii=1                                     | src/kernel.cpp:20 in compute_stats                 |
+| ARRAY_PARTITION | variable=local_in complete               | src/kernel.cpp:30 in normalize_and_store, local_in |
+| PIPELINE        | ii=1                                     | src/kernel.cpp:33 in normalize_and_store           |
+| INTERFACE       | m_axi port=in offset=slave bundle=gmem0  | src/kernel.cpp:39 in softmax, in                   |
+| INTERFACE       | m_axi port=out offset=slave bundle=gmem0 | src/kernel.cpp:40 in softmax, out                  |
+| INTERFACE       | s_axilite port=return                    | src/kernel.cpp:41 in softmax, return               |
+| ARRAY_PARTITION | variable=local_in complete               | src/kernel.cpp:44 in softmax, local_in             |
+| DATAFLOW        |                                          | src/kernel.cpp:48 in softmax                       |
++-----------------+------------------------------------------+----------------------------------------------------+
+
+
