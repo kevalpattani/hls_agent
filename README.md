@@ -1,838 +1,448 @@
-# Agentic FPGA Backend Optimization Competition  @ [FPL'26](https://2026.fpl.org/)
+# HLS Agent — Multi-Stage Agentic EDA Pipeline
 
-This is a preliminary example agent for contestants getting started, see details below:
+An end-to-end, autonomous FPGA hardware optimization pipeline that takes a C++ High-Level Synthesis (HLS) kernel all the way to a timing-optimized, verified routed Vivado Design Checkpoint (`.dcp`).
 
-Contest website can be found here: https://xilinx.github.io/fpl26_optimization_contest/
+The pipeline connects three autonomous stages with strict functional and physical verification gates:
 
+1. **Stage 1 — Dual-Agent System-2 HLS DSE (`run_agent.py`):** Splits HLS optimization into a Hardware Architect & Critic (Tree-of-Thoughts + Experience Replay Tabu List) and an HLS C++ Synthesizer, validating every candidate with Vitis HLS C-simulation (`csim_design`) and C-synthesis (`csynth_design`).
+2. **Stage 2 — Automated Vivado RTL Implementation (`run_pipeline.py`):** Infers target part, top module, and clock period from the HLS synthesis report, then runs out-of-context synthesis, placement, routing, and routing-completeness checks to produce `baseline_routed.dcp`.
+3. **Stage 3 — Physical `.dcp` Timing Optimizer (`dcp_optimizer.py`):** Orchestrates isolated **Vivado** and **RapidWright** MCP workers to apply bounded, deterministic physical optimizations (`ILS_PARTIAL_RUIN`, `PBLOCK_CONFINEMENT`, `SHIFT_HARD_BLOCKS`, `HIGH_FANOUT_SPLIT`) gated by full STA, DRC, and netlist-equivalence checks to publish `final_optimized.dcp`.
 
-# FPGA Design Optimization Agent
+> See [RELEASE_NOTES_v2.0.0.md](RELEASE_NOTES_v2.0.0.md) for a summary of v2.0.0 changes.
 
-An example LLM-powered autonomous agent that optimizes FPGA designs for timing using RapidWright and Vivado optimizations and tools via MCP (Model Context Protocol) servers.
+---
 
 ## Contents
 
-- [Overview](#overview)
-- [Architecture](#architecture)
+- [Architecture & Workflow](#architecture--workflow)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Environment Variables](#environment-variables)
 - [Quick Start](#quick-start)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Running the Optimizer](#running-the-optimizer)
-  - [Using the Makefile](#using-the-makefile-recommended)
-  - [Test Mode](#test-mode-no-llm-required)
-  - [Full Agent Mode](#full-agent-mode-requires-llm)
-  - [Command Line Options](#command-line-options)
-- [Validating Optimized Designs](#validating-optimized-designs)
-- [VivadoMCP Server](#vivadomcp-server)
-- [RapidWrightMCP Server](#rapidwrightmcp-server)
-- [Optimization Strategies](#optimization-strategies)
-- [Optimization Workflow](#optimization-workflow)
-- [Example Session](#example-session)
-- [Troubleshooting](#troubleshooting)
+- [Running the End-to-End Pipeline (`run_pipeline.py`)](#running-the-end-to-end-pipeline-run_pipelinepy)
+- [Stage 1: Dual-Agent HLS DSE (`run_agent.py`)](#stage-1-dual-agent-hls-dse-run_agentpy)
+  - [Customizing for Your Own HLS Kernel](#customizing-for-your-own-hls-kernel)
+- [Stage 2: Vivado RTL Implementation](#stage-2-vivado-rtl-implementation)
+- [Stage 3: Physical DCP Optimizer (`dcp_optimizer.py`)](#stage-3-physical-dcp-optimizer-dcp_optimizerpy)
+  - [Bounded Deterministic Plays](#bounded-deterministic-plays)
+  - [Verification & Checkpoint Banking Gate](#verification--checkpoint-banking-gate)
+  - [Frequency Sweep Mode](#frequency-sweep-mode)
+- [Verification & Analysis Tools](#verification--analysis-tools)
+  - [Two-Phase DCP Equivalence Checker (`validate_dcps.py`)](#two-phase-dcp-equivalence-checker-validate_dcpspy)
+  - [Timing Violation Parser (`violation_engine.py`)](#timing-violation-parser-violation_enginepy)
+- [Generated Artifacts](#generated-artifacts)
 - [Project Structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
 - [License](#license)
-- [Resources](#resources)
 
-## Overview
+---
 
-This project provides an intelligent agent that:
-1. Analyzes FPGA design checkpoints (.dcp files) for timing issues
-2. Identifies high-fanout nets on critical timing paths
-3. Applies fanout optimization using RapidWright
-4. Routes the optimized design in Vivado
-5. Iteratively improves timing until the design meets targets or no further improvement is possible
+## Architecture & Workflow
 
-The agent uses two MCP servers that enable AI assistants to interact with FPGA design tools:
-- **VivadoMCP**: Provides access to Xilinx Vivado's design analysis and implementation tools
-- **RapidWrightMCP**: Provides access to RapidWright's netlist manipulation and optimization capabilities
-
-## Architecture
-
+```text
+src/kernel.cpp  +  tb/test_layernorm.cpp  +  scripts/run_hls.tcl
+   │
+   ▼  [Stage 1: run_agent.py — Dual-Agent System-2 HLS DSE]
+   │  Agent A (Hardware Architect & Critic: <thinking> ToT + Tabu Replay)
+   │     └─► JSON micro-architectural blueprint
+   │  Agent B (HLS C++ Synthesizer)
+   │     └─► Refactored src/kernel.cpp
+   │  Vitis HLS Gate: csim_design -clean → csynth_design
+   │     └─► Accept (update Pareto best) or Rollback (record to Tabu Memory)
+   │  Final accepted RTL rebuild via vitis_hls -f scripts/run_hls.tcl
+   │
+   ▼  [Stage 2: run_pipeline.py — Vivado OOC Implementation]
+   │  Infer Part / Top / Clock Period from *_csynth.xml
+   │  Read RTL (.v/.sv/.vhd) + HLS IP scripts (*_ip.tcl / .xci) + Constraints
+   │  synth_design -mode out_of_context → opt_design → place_design → route_design
+   │  Route-completeness gate (zero unrouted/partial/conflicted nets)
+   │     └─► baseline_routed.dcp
+   │
+   ▼  [Stage 3: dcp_optimizer.py — Physical DSE via Isolated MCP Workers]
+   │  Telemetry Extraction (STA, path geometry, SLR/CR crossings, congestion)
+   │     └─► Decision Engine (--policy auto | llm | heuristic, SYSTEM_PROMPT.TXT)
+   │     └─► Bounded RapidWright / Vivado Deterministic Play
+   │     └─► Strict Verification Gate (Routing, Placement, STA, Hold/Pulse, DRC, Proof)
+   │     └─► Verified Checkpoint Bank → final_optimized.dcp
+   │
+   ▼  [Post-Pipeline Validation: validate_dcps.py]
+      Phase 1: RapidWright Structural Sanity Checks
+      Phase 2: Vivado xsim LFSR Functional Equivalence Simulation
 ```
-┌────────────────────────────────────────────────────────┐
-│                    dcp_optimizer.py                    │
-│                  (AI Optimization Agent)               │
-│                         │                              │
-│         ┌───────────────┴───────────────┐              │
-│         │                               │              │
-│         ▼                               ▼              │
-│  ┌─────────────────┐           ┌─────────────────┐     │
-│  │  RapidWrightMCP │           │    VivadoMCP    │     │
-│  │   (Python MCP)  │           │   (Python MCP)  │     │
-│  └────────┬────────┘           └────────┬────────┘     │
-│           │                             │              │
-│           ▼                             ▼              │
-│  ┌─────────────────┐           ┌─────────────────┐     │
-│  │   RapidWright   │           │  Vivado Tcl     │     │
-│  │   (Java/JPype)  │           │ (stdin/stdout)  │     │
-│  └─────────────────┘           └─────────────────┘     │
-└────────────────────────────────────────────────────────┘
+
+---
+
+## Prerequisites
+
+- **OS:** Linux
+- **Python:** 3.11+ (required by `dcp_optimizer.py`)
+- **AMD/Xilinx Vitis HLS:** `vitis_hls` available on `PATH`
+- **AMD/Xilinx Vivado:** `vivado` available on `PATH` (or set via `VIVADO_EXEC` / `--vivado`)
+- **Java:** JDK/JRE 11+ for RapidWright (auto-detected from `PATH` or Vivado's bundled JRE when `JAVA_HOME` is configured)
+- **LLM API Keys:**
+  - `GEMINI_API_KEY` for Stage 1 HLS DSE (`run_agent.py`)
+  - `OPENROUTER_API_KEY`, `EDA_API_KEY`, or `OPENAI_API_KEY` for Stage 3 LLM-guided physical DSE (`dcp_optimizer.py` with `--policy auto` or `--policy llm`; not required with `--policy heuristic`)
+
+---
+
+## Installation
+
+```bash
+# 1. Clone the repository
+git clone <repository-url>
+cd hls_agent
+
+# 2. (Recommended) Create and activate a virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 3. Install core Python dependencies (MCP, RapidWright, VivadoMCP, OpenAI client)
+pip install -r requirements.txt
+
+# 4. Install the Google GenAI SDK required by Stage 1 (run_agent.py)
+pip install google-genai
+
+# 5. Source AMD/Xilinx Vitis HLS and Vivado environments
+source /path/to/Vitis_HLS/<version>/settings64.sh
+source /path/to/Vivado/<version>/settings64.sh
 ```
+
+Verify that the required EDA binaries and Java are available:
+
+```bash
+vitis_hls -version
+vivado -version
+java -version
+```
+
+If `java` is not on your `PATH`, point `JAVA_HOME` to the JRE bundled with Vivado:
+
+```bash
+VIVADO_ROOT=$(dirname $(dirname $(which vivado)))
+export JAVA_HOME=$(ls -d "$VIVADO_ROOT"/tps/lnx64/jre* | head -n 1)
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+---
+
+## Environment Variables
+
+| Variable | Used By | Purpose | Default |
+|---|---|---|---|
+| `GEMINI_API_KEY` | `run_agent.py` (optional fallback in `dcp_optimizer.py`) | Google Gemini API key for Stage 1 Dual-Agent HLS DSE | Required for Stage 1 |
+| `OPENROUTER_API_KEY` / `EDA_API_KEY` / `OPENAI_API_KEY` | `dcp_optimizer.py` | API key for the Stage 3 LLM Physical Decision Engine | Required for `--policy llm` |
+| `EDA_MODEL` | `dcp_optimizer.py` | OpenAI-compatible model ID override for Stage 3 | Provider default |
+| `EDA_BASE_URL` | `dcp_optimizer.py` | Custom OpenAI-compatible API base URL | Provider default |
+| `FPGA_PART` | `scripts/run_hls.tcl`, `run_pipeline.py` | Target AMD/Xilinx FPGA part | `xczu9eg-ffvb1156-2-e` |
+| `VIVADO_EXEC` | `dcp_optimizer.py`, `VivadoMCP`, `Makefile` | Path to `vivado` executable | `vivado` (from `PATH`) |
+| `JAVA_HOME` | RapidWright / `dcp_optimizer.py` | Java installation directory | Auto-detected from `PATH` |
+| `EDA_JVM_HEAP` | `dcp_optimizer.py` | JVM max heap size for RapidWright worker | Auto-configured |
+| `FPL_BUDGET_S` | `dcp_optimizer.py` | Default wall-clock optimization budget in seconds | `3600` |
+
+---
 
 ## Quick Start
 
-The fastest way to get started is with the Makefile:
-
 ```bash
-# 1. Run setup (installs dependencies, downloads example DCPs)
-make setup
+# Set API keys
+export GEMINI_API_KEY="<your_gemini_api_key>"
+export OPENROUTER_API_KEY="<your_openrouter_api_key>"
 
-# 2. Set OpenRouter API Key
-export OPENROUTER_API_KEY="<your_key_here>"
+# Optional: override target FPGA part (defaults to xczu9eg-ffvb1156-2-e)
+export FPGA_PART="xczu9eg-ffvb1156-2-e"
 
-# 3. Run optimizer on an example design
-make run_optimizer DCP=demo_corundum_25g_misses_timing.dcp
+# Run the complete HLS -> Vivado -> Physical Optimization pipeline
+python3 run_pipeline.py \
+  --part xczu9eg-ffvb1156-2-e \
+  --top layernorm \
+  --benchmark-io
 ```
 
-See the [Running the Optimizer](#running-the-optimizer) section for more details.
+On completion, `baseline_routed.dcp`, `final_optimized.dcp`, and `build_baseline.tcl` are atomically published to the output directory (default: repo root), while full per-run logs and reports are preserved under `pipeline_runs/run_<id>/`.
 
-### Prerequisites
+---
 
-- **Python 3.8+**
-- **Java 11+** (for RapidWright - can be auto-detected from Vivado)
-- **AMD/Xilinx Vivado** (2025.1)
-  - Vivado must be on your PATH, or you can set the `VIVADO_EXEC` environment variable
-- **OpenRouter API key** (for LLM access, optional for test mode)
+## Running the End-to-End Pipeline (`run_pipeline.py`)
 
-### Installation
+`run_pipeline.py` orchestrates all stages without modifying either agent script, streaming subprocess output directly to the terminal:
 
-The easiest way to set up the project is using the provided Makefile:
+1. **STEP 1/4 — HLS Optimization:** Runs `run_agent.py` to optimize `src/kernel.cpp`, then rebuilds RTL from the final accepted source via `vitis_hls -f scripts/run_hls.tcl` (guaranteeing RTL matches the post-rollback winner).
+2. **STEP 2/4 — Vivado Implementation:** Reads `Part`, `TopModelName`, and `TargetClockPeriod` from `proj_softmax/solution1/syn/report/*_csynth.xml` (CLI arguments take precedence), generates `build_baseline.tcl`, and executes Vivado in batch mode to produce `baseline_routed.dcp`.
+3. **STEP 3/4 — Physical DSE:** Runs `dcp_optimizer.py <baseline_routed.dcp> -o <final_optimized.dcp>`.
+4. **STEP 4/4 — Atomic Publication:** Atomically copies `build_baseline.tcl`, `baseline_routed.dcp`, and `final_optimized.dcp` into `--output-dir` only after every stage succeeds.
 
-```bash
-# Clone the repository
-git clone https://github.com/Xilinx/fpl26_optimization_contest.git
-cd fpl26_optimization_contest
+### Interface Timing Requirement
 
-# Run setup (installs dependencies, checks Vivado/Java, downloads example DCPs)
-make setup
+`run_pipeline.py` requires explicit interface timing constraints — you must pass **either** `--xdc` **or** `--benchmark-io` (not both):
 
-# If Vivado is not on your PATH, specify it when running make:
-make setup VIVADO_EXEC=/path/to/Vivado/2025.1/bin/vivado
+- **`--xdc <file.xdc>`** (repeatable): Use your board or system interface timing constraints.
+- **`--benchmark-io`**: Explicitly applies a synchronous benchmark I/O assumption (`set_input_delay -min 0.0 -max 2.0` on non-clock inputs and `set_output_delay -min 0.0 -max 2.0` on outputs relative to `--clock-port`).
 
-# Or set VIVADO_EXEC as an environment variable:
-export VIVADO_EXEC=/path/to/Vivado/2025.1/bin/vivado
-make setup
-```
-
-The `make setup` command will:
-- Install Python dependencies from `requirements.txt`
-- Check if Vivado is available (and provide instructions if not)
-- Check for Java, or locate Java from the Vivado installation
-- Download example DCPs: `demo_corundum_25g_misses_timing.dcp` and `logicnets_jscl.dcp`
-
-#### Manual Installation
-
-If you prefer not to use the Makefile:
+### Examples
 
 ```bash
-# Install Python dependencies
-pip install -r requirements.txt
+# Using benchmark I/O timing assumptions and inferred HLS settings
+python3 run_pipeline.py --benchmark-io
 
-# Verify Java is available (required for RapidWright)
-java -version
+# Explicitly specifying part, top module, and tighter target clock period (5.0 ns = 200 MHz)
+python3 run_pipeline.py \
+  --project-dir proj_softmax \
+  --solution solution1 \
+  --part xczu9eg-ffvb1156-2-e \
+  --top layernorm \
+  --clock-period 5.0 \
+  --benchmark-io
 
-# Download example DCPs
-wget http://data.rapidwright.io/example-dcps/demo_corundum_25g_misses_timing.dcp
-wget http://data.rapidwright.io/example-dcps/logicnets_jscl.dcp
+# Using custom XDC constraints and an explicit output directory
+python3 run_pipeline.py \
+  --xdc constraints/timing.xdc \
+  --output-dir outputs/layernorm_run \
+  --timeout 7200
 ```
 
-**Important: Set JAVA_HOME**
-
-When running the optimizer scripts directly (without the Makefile), you may need to set `JAVA_HOME`. The Makefile automatically detects JAVA_HOME from either:
-1. The `java` command on your PATH, or
-2. The Java bundled with Vivado (at `<VIVADO_ROOT>/tps/lnx64/jre21*/bin/java`)
-
-For manual invocation, you need to set it explicitly:
-
-```bash
-# Option 1: If java is on your PATH
-# Linux (with readlink -f support):
-export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
-
-# macOS / Linux alternative:
-export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null || dirname $(dirname $(which java)))
-
-# Option 2: Use Java bundled with Vivado (if java is not on PATH)
-# See: https://www.rapidwright.io/docs/Install.html#using-java-distributed-with-vivado
-VIVADO_ROOT=$(dirname $(dirname $(which vivado)))
-export JAVA_HOME=$(ls -d $VIVADO_ROOT/tps/lnx64/jre21* | head -n 1)
-export PATH=$JAVA_HOME/bin:$PATH
-
-# Verify it's set correctly
-echo $JAVA_HOME
-java -version
-```
-
-RapidWright (used for netlist manipulation) may need `JAVA_HOME` to locate the Java installation.
-
-## Running the Optimizer
-
-### Using the Makefile (Recommended)
-
-The Makefile provides convenient targets for running the optimizer:
-
-```bash
-# Run optimizer on a DCP file (uses test mode by default)
-make run_optimizer DCP=demo_corundum_25g_misses_timing.dcp
-
-# Or with the other example
-make run_optimizer DCP=logicnets_jscl.dcp
-```
-
-The Makefile will:
-- Generate timestamped output: `<input>_optimized-YYYYMMDD_HHMMSS.dcp` (in same directory as input)
-- Create a run directory: `dcp_optimizer_run-YYYYMMDD_HHMMSS/` (contains all logs and intermediate files)
-
-#### Makefile Targets
-
-| Target | Description |
-|--------|-------------|
-| `make help` | Show available targets and usage (default) |
-| `make setup` | Install dependencies, check tools, download example DCPs |
-| `make run_optimizer DCP=<file>` | Run optimizer on specified DCP file (auto-generates output name) |
-| `make clean` | Remove run directories and .Xil directories (preserves optimized DCPs) |
-| `make veryclean` | Deep clean including example DCPs and Python cache |
-
-### Test Mode (No LLM Required)
-
-Test mode runs a deterministic optimization flow without using an LLM, useful for debugging and verifying the MCP servers work correctly. The test mode automatically detects which example DCP is being used and applies the appropriate optimization strategy:
-
-| DCP File | Optimization Strategy |
-|----------|----------------------|
-| `demo_corundum_25g_misses_timing.dcp` | High fanout net optimization |
-| `logicnets_jscl.dcp` | Pblock-based re-placement |
-
-```bash
-# Corundum: High fanout optimization flow
-python3 dcp_optimizer.py demo_corundum_25g_misses_timing.dcp --test
-
-# LogicNets: Pblock optimization flow
-python3 dcp_optimizer.py logicnets_jscl.dcp --test
-
-# Or specify custom output name
-python3 dcp_optimizer.py demo_corundum_25g_misses_timing.dcp --output optimized_output.dcp --test
-```
-
-**Note:** Test mode only works with the two example DCPs. For other designs, use the full agent mode (LLM-guided) which can analyze the design and select the appropriate optimization strategy.
-
-#### Corundum Optimization Flow (High Fanout)
-
-For `demo_corundum_25g_misses_timing.dcp`, the test mode:
-1. Opens the DCP and reports initial timing
-2. Identifies high fanout nets on critical paths
-3. Uses RapidWright to replicate drivers and split fanout
-4. Routes the optimized design in Vivado
-5. Reports timing improvement
-
-#### LogicNets Optimization Flow (Pblock)
-
-For `logicnets_jscl.dcp`, the test mode:
-1. Opens the DCP and reports initial timing
-2. Extracts critical path cells and analyzes their spread
-3. Analyzes FPGA fabric to find optimal pblock region
-4. Unplaces the design and applies a pblock constraint
-5. Re-places and routes within the constrained region
-6. Reports timing improvement
-
-#### Test Mode Options
-
-```bash
-# Optimize with up to 3 high-fanout nets (Corundum only, default is 5)
-python3 dcp_optimizer.py demo_corundum_25g_misses_timing.dcp --test --max-nets 3
-
-# Enable debug mode (verbose logging, preserve all files)
-python3 dcp_optimizer.py demo_corundum_25g_misses_timing.dcp --test --debug
-python3 dcp_optimizer.py logicnets_jscl.dcp --test --debug
-```
-
-### Full Agent Mode (Requires LLM)
-
-In full agent mode, an LLM guides the optimization process:
-
-```bash
-# Using environment variable for API key (output name auto-generated)
-export OPENROUTER_API_KEY="your-openrouter-api-key"
-python3 dcp_optimizer.py input.dcp
-
-# Or specify API key and custom output name
-python3 dcp_optimizer.py input.dcp --output output.dcp --api-key "your-key"
-
-# Use a different model (default: x-ai/grok-4.1-fast)
-python3 dcp_optimizer.py input.dcp --model anthropic/claude-sonnet-4
-```
-
-### Command Line Options
+### `run_pipeline.py` Command-Line Options
 
 | Option | Description | Default |
-|--------|-------------|---------|
-| `input_dcp` | Input design checkpoint (.dcp) file | Required |
-| `--output`, `-o` | Output optimized checkpoint (.dcp) file | `<input>_optimized-<timestamp>.dcp` |
-| `--api-key` | OpenRouter API key | `OPENROUTER_API_KEY` env var |
-| `--model` | LLM model to use | `x-ai/grok-4.1-fast` |
-| `--debug` | Enable debug mode (verbose logging, preserve all files) | False |
-| `--test` | Test mode: run without LLM. Auto-detects DCP type and applies appropriate optimization (high fanout for Corundum, pblock for LogicNets) | False |
-| `--max-nets` | Max high-fanout nets to optimize in test mode (Corundum only) | 5 |
+|---|---|---|
+| `--root` | Pipeline project root directory | `.` |
+| `--hls-agent` | Path to Stage 1 HLS DSE script | `run_agent.py` |
+| `--physical-agent` | Path to Stage 3 physical DSE script | `dcp_optimizer.py` |
+| `--project-dir` | Vitis HLS project directory | `proj_softmax` |
+| `--solution` | Vitis HLS solution name | `solution1` |
+| `--rtl-dir` | Override RTL export directory (`<project>/<solution>/syn/verilog`) | Auto-derived |
+| `--part` | Vivado FPGA part | `FPGA_PART` env var, else HLS XML |
+| `--top` | RTL top module name | Inferred from HLS XML |
+| `--clock-port` | Primary clock port name (use `""` for combinational designs) | `ap_clk` |
+| `--clock-period` | Clock period in nanoseconds | HLS XML `TargetClockPeriod`, else `10.0` |
+| `--xdc` | Constraint `.xdc` file (repeatable; mutually exclusive with `--benchmark-io`) | None |
+| `--benchmark-io` | Apply `0..2 ns` synchronous input/output benchmark delays | False |
+| `--ip-tcl` | Additional Vivado IP creation Tcl script (repeatable) | Auto-discovered `*_ip.tcl` |
+| `--vivado` | Vivado executable path | `vivado` |
+| `--python` | Python interpreter used for child agent stages | Current `sys.executable` |
+| `--output-dir` | Directory for published deliverables and `pipeline_runs/` | `.` |
+| `--timeout` | Optional per-stage timeout in seconds | None |
 
-## Validating Optimized Designs
+---
 
-After running `dcp_optimizer.py`, you should validate that the optimized design is functionally equivalent to the original. The `validate_dcps.py` script provides automated equivalence checking using a two-phase approach:
+## Stage 1: Dual-Agent HLS DSE (`run_agent.py`)
 
-**Phase 1: Structural Sanity Checks** (via RapidWright)
-- Verifies top-level module name matches
-- Checks I/O ports (names, directions, widths) are identical
-- Validates device compatibility
-- Ensures cell count is reasonable (can increase but not decrease)
-
-**Phase 2: Functional Simulation** (via Vivado + xsim)
-- Exports both designs as Verilog simulation models
-- Generates testbench with random stimulus (LFSR-based)
-- Runs xsim simulation with configurable test vector count
-- Compares outputs cycle-by-cycle for mismatches
-
-### Usage
+You can also run Stage 1 standalone to optimize the HLS C++ kernel without running Vivado implementation:
 
 ```bash
-# Basic validation with 10,000 test vectors (default)
-python3 validate_dcps.py golden.dcp optimized.dcp
-
-# More thorough validation with 100,000 vectors
-python3 validate_dcps.py golden.dcp optimized.dcp --vectors 100000
-
-# Enable debug logging
-python3 validate_dcps.py golden.dcp optimized.dcp --debug
+export GEMINI_API_KEY="<your_gemini_api_key>"
+python3 run_agent.py
 ```
-
-### Example
-
-```bash
-# First, optimize a design
-python3 dcp_optimizer.py logicnets_jscl.dcp --output logicnets_jscl_optimized.dcp
-
-# Then validate the optimized design
-python3 validate_dcps.py logicnets_jscl.dcp logicnets_jscl_optimized.dcp
-
-# Output:
-# ======================================================================
-# DCP EQUIVALENCE VALIDATION
-# ======================================================================
-# Golden:  logicnets_jscl.dcp
-# Revised: logicnets_jscl_optimized.dcp
-# Vectors: 10000
-# ======================================================================
-#
-# ======================================================================
-# PHASE 1: STRUCTURAL SANITY CHECKS
-# ======================================================================
-#
-# Comparing design structures...
-#
-# Structural Checks: 4/4 passed
-# Result: PASS
-#
-# No issues found - designs are structurally compatible
-#
-# ----------------------------------------------------------------------
-# Phase 1: PASSED ✓
-# ----------------------------------------------------------------------
-#
-# ======================================================================
-# PHASE 2: FUNCTIONAL SIMULATION
-# ======================================================================
-#
-# Exporting simulation models...
-# ✓ Golden model exported: golden_sim.v
-# ✓ Revised model exported: revised_sim.v
-#
-# Parsing design information...
-# Golden module: logicnets_jscl
-# Revised module: logicnets_jscl
-# Inputs: 24
-# Outputs: 16
-#
-# Generating testbench (10000 random vectors)...
-# ✓ Testbench generated: testbench.v
-#
-# Running xsim simulation...
-# (This may take a few minutes...)
-# ✓ Compilation successful
-# ✓ Elaboration successful
-#
-# Simulating 10000 test vectors...
-#
-# ----------------------------------------------------------------------
-# Simulation Results:
-#   Cycles: 10000
-#   Mismatches: 0
-#   Log: /tmp/dcp_validation_xyz/simulation.log
-#
-# Phase 2: PASSED ✓
-# ----------------------------------------------------------------------
-#
-# ======================================================================
-# VALIDATION SUMMARY
-# ======================================================================
-# Golden DCP:  logicnets_jscl.dcp
-# Revised DCP: logicnets_jscl_optimized.dcp
-# Runtime:     3.2 minutes
-#
-# Phase 1 (Structural): PASSED ✓
-#   Checks: 4/4
-#
-# Phase 2 (Simulation): PASSED ✓
-#   Cycles: 10000
-#   Mismatches: 0
-#
-# Overall Result: PASSED ✓
-# ======================================================================
-```
-
-### Command Line Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `golden_dcp` | Golden (reference) DCP file | Required |
-| `revised_dcp` | Revised (optimized) DCP file to validate | Required |
-| `--vectors`, `-n` | Number of random test vectors to simulate | 10000 |
-| `--debug` | Enable debug logging | False |
-
-### Notes
-
-- **Simulation time**: Scales with design size and vector count. Typical: 1-5 minutes for 10K vectors.
-- **Vector count**: 10K vectors provides good coverage for most designs. For critical designs, use 50K-100K.
-- **Working directory**: Preserved after validation in `/tmp/dcp_validation_*` with simulation logs and intermediate files.
-- **No testbench required**: The tool automatically generates stimulus based on design I/O structure.
-- **Clock/reset detection**: Automatically identifies clock and reset signals by name pattern matching.
-
-### Limitations
-
-- Simulation-based validation is not exhaustive (depends on test vector coverage)
-- For formal proof of equivalence, use commercial tools like Synopsys Formality or Cadence Conformal
-- Designs with encrypted IP blocks are not supported
-- Asynchronous designs may require custom testbenches
-
-## VivadoMCP Server
-
-The Vivado MCP server enables AI assistants to interact with Xilinx Vivado through its Tcl interpreter interface.
 
 ### How It Works
 
-```
-┌─────────────────┐   stdin/stdout    ┌─────────────────────┐
-│   MCP Server    │◄─────────────────►│   Vivado Process    │
-│    (Python)     │     (pexpect)     │   ( `-mode tcl` )   │
-└─────────────────┘                   └─────────────────────┘
-```
+- **Baseline Evaluation:** Parses `proj_softmax/solution1/syn/report/csynth.xml` (running an initial `vitis_hls -f scripts/run_hls.tcl` if missing) to extract `latency`, `interval` (II), `DSP`, `BRAM_18K`, compiler warnings, and compiler errors.
+- **Agent A — Senior Hardware Architect & Critic:** Conducts a System-2 Tree-of-Thoughts exploration inside `<thinking>` tags over RAW dependencies, memory port contention, BRAM partitioning, and the **Experience Replay Memory Bank (Tabu List)**, outputting a structured JSON blueprint (`bottleneck_class`, `selected_strategy`, `microarchitectural_blueprint`, `pragmas_required`, `anti_patterns_to_avoid`).
+- **Agent B — HLS C++ Synthesizer:** Translates the blueprint into complete, compilable Vitis HLS C++ source code while preserving the top-level kernel signature and headers.
+- **C-Sim + C-Synth Gate & Rollback:** Backs up `src/kernel.cpp` (`src/kernel.cpp.iter*.bak`) and runs `vitis_hls -f scripts/run_hls.tcl`, which executes `csim_design -clean` against `tb/test_layernorm.cpp` before `csynth_design`.
+  - If C-simulation or C-synthesis fails, or if the Initiation Interval (`interval`) regresses (`REJECT_WORSE_INTERVAL = True`), `src/kernel.cpp` is rolled back and the failure penalty + takeaway are appended to the Tabu List.
+  - Otherwise, the candidate is accepted as the new best checkpoint.
+- **Model Fallback:** Automatically tries candidate Gemini models in order (`gemini-3.1-flash-lite`, `gemini-flash-lite-latest`, `gemini-2.5-flash-lite`, `gemini-2.5-flash`).
+- **Iterations & Report:** Runs up to `MAX_ITERATIONS = 4` iterations and writes `dse_report.md` containing the Performance Trajectory table, Experience Replay Tabu List, and Multi-Agent Decision Ledger.
 
-The server:
-1. Starts Vivado automatically in Tcl mode when first needed
-2. Communicates via stdin/stdout using pexpect for direct process control
-3. Exposes Vivado commands as MCP tools
-4. Handles timeout recovery and graceful cleanup
+### Included Example Kernel
 
-### Available Vivado Tools
+The repository ships with a 64-element floating-point **LayerNorm** kernel (`src/kernel.cpp`) and matching 3-case numerical testbench (`tb/test_layernorm.cpp`) configured in `scripts/run_hls.tcl` for `xczu9eg-ffvb1156-2-e` at a `10 ns` (100 MHz) clock target.
 
-| Tool | Description |
-|------|-------------|
-| `open_checkpoint` | Open a Vivado Design Checkpoint (.dcp) - starts Vivado automatically |
-| `write_checkpoint` | Save current design to .dcp file |
-| `report_timing_summary` | Get timing summary (WNS/TNS) |
-| `get_critical_high_fanout_nets` | Find high-fanout nets on critical paths |
-| `analyze_critical_path_spread` | Measure cell spread across fabric using Manhattan distance |
-| `report_utilization_for_pblock` | Get resource utilization for pblock sizing (with 1.5x multiplier) |
-| `create_and_apply_pblock` | Create area constraint and apply to design |
-| `report_route_status` | Check routing completion status |
-| `write_edif` | Export unencrypted EDIF netlist |
-| `phys_opt_design` | Run physical optimization (post-place/route) |
-| `route_design` | Route the design (with directive option) |
-| `place_design` | Run placement (with directive option) |
-| `run_tcl` | Execute arbitrary Tcl commands |
-| `restart_vivado` | Restart Vivado if hung or stuck |
+### Customizing for Your Own HLS Kernel
 
-### Environment Variables
+1. Replace `src/kernel.cpp` with your target HLS C++ kernel.
+2. Add or update the C++ testbench in `tb/` and point `add_files -tb` in `scripts/run_hls.tcl` to it.
+3. Update `set_top <your_top_function>` and `set top_report "$report_dir/<your_top_function>_csynth.xml"` in `scripts/run_hls.tcl`.
+   - Keep `open_project -reset proj_softmax` and the copy to `proj_softmax/solution1/syn/report/csynth.xml` intact unless you also update `XML_REPORT` in `run_agent.py`.
+4. Set `FPGA_PART` (or pass `--part` and `--top` to `run_pipeline.py`).
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `VIVADO_EXEC` | Path to `vivado` executable (used by Makefile, VivadoMCP, and Python scripts) | `vivado` (auto-detect from PATH) |
-| `JAVA_HOME` | Java installation directory (required for RapidWright) | Auto-detected from `java` on PATH, or from Vivado's bundled Java |
+---
 
-**Setting VIVADO_EXEC**: You can set this variable in multiple ways:
-```bash
-# Method 1: Export in your shell (persists for session)
-export VIVADO_EXEC=/path/to/Vivado/2025.1/bin/vivado
-python3 dcp_optimizer.py input.dcp --test
+## Stage 2: Vivado RTL Implementation
 
-# Method 2: One-line with command
-VIVADO_EXEC=/path/to/vivado python3 dcp_optimizer.py input.dcp --test
+Stage 2 is managed automatically by `run_pipeline.py` via `generate_vivado_tcl()`:
 
-# Method 3: Through Makefile
-make run_optimizer DCP=input.dcp VIVADO_EXEC=/path/to/vivado
-```
+- Scans the HLS RTL export directory (`proj_softmax/solution1/syn/verilog` by default) for `.v`, `.sv`, `.vhd`/`.vhdl`, `.xci`, and HLS-generated floating-point/vendor IP Tcl scripts (`*_ip.tcl`).
+- Sorts VHDL package files ahead of entities/architectures and configures Verilog `include_dirs`.
+- Creates a Vivado project inside `pipeline_runs/run_<id>/vivado_project`, generates IP targets, and runs:
+  - `synth_design -mode out_of_context -top <top> -part <part>`
+  - Clock creation on `--clock-port` (if no clock already exists on that port) + `--xdc` or `--benchmark-io` delays
+  - `opt_design`, `place_design`, `route_design`
+- Fails fast if any net remains `UNROUTED`, `PARTIALLY_ROUTED`, or `CONFLICTS`.
+- Emits `route_status.rpt`, `timing_summary.rpt`, `utilization.rpt`, and `baseline_routed.dcp`.
 
-**Note**: The server automatically starts Vivado in Tcl mode when first needed. No manual setup required.
+---
 
-## RapidWrightMCP Server
+## Stage 3: Physical DCP Optimizer (`dcp_optimizer.py`)
 
-The RapidWright MCP server provides AI access to [RapidWright](https://github.com/Xilinx/RapidWright), an open-source FPGA design tool framework from AMD/Xilinx.
-
-### How It Works
-
-```
-┌─────────────────┐
-│     MCP Client  │
-└────────┬────────┘
-         │ MCP Protocol (JSON-RPC over stdio)
-┌────────▼────────┐
-│    server.py    │  ← Python MCP Server
-└────────┬────────┘
-         │
-┌────────▼────────────┐
-│ rapidwright_tools.py│  ← Tool Wrappers
-└────────┬────────────┘
-         │
-┌────────▼────────┐
-│   RapidWright   │  ← pip package (JPype + Java libs)
-└─────────────────┘
-```
-
-The server:
-1. Initializes RapidWright's JVM with configurable memory
-2. Loads/saves Vivado design checkpoints
-3. Provides design analysis and manipulation
-4. Implements optimization algorithms (fanout splitting, LUT optimization)
-
-### Available RapidWright Tools
-
-| Tool | Description |
-|------|-------------|
-| `initialize_rapidwright` | Initialize RapidWright JVM (call first!) |
-| `read_checkpoint` | Load a Vivado Design Checkpoint (.dcp) |
-| `write_checkpoint` | Save design to .dcp file |
-| `get_design_info` | Get design statistics (cells, nets, types) |
-| `optimize_fanout` | Split high-fanout nets by replicating drivers |
-| `optimize_lut_input_cone` | Combine chained LUTs to reduce logic depth |
-| `analyze_fabric_for_pblock` | Find best contiguous fabric region for pblock (avoids delay-heavy columns) |
-| `convert_fabric_region_to_pblock` | Convert fabric coordinates to Vivado pblock range strings |
-| `get_supported_devices` | List supported FPGA devices |
-| `get_device_info` | Get device specifications |
-| `search_cells` | Search for cells by name/type |
-| `get_tile_info` | Get FPGA tile information |
-| `search_sites` | Search for sites by type |
-
-### Fanout Optimization
-
-The `optimize_fanout` tool splits high-fanout nets by replicating the source driver:
-
-```
-Before:  Driver -> [1000 loads]
-After:   Driver_1 -> [250 loads]
-         Driver_2 -> [250 loads]
-         Driver_3 -> [250 loads]
-         Driver_4 -> [250 loads]
-```
-
-**Recommended split factors:**
-- k=2: Fanout 500-1000 loads
-- k=3-4: Fanout 1000-3000 loads
-- k≥5: Fanout >3000 loads
-
-## Optimization Strategies
-
-The agent implements multiple optimization strategies to improve timing:
-
-### 1. High Fanout Net Optimization (Primary for routed designs)
-
-The `optimize_fanout` tool splits high-fanout nets by replicating the source driver:
-
-```
-Before:  Driver -> [1000 loads]
-After:   Driver_1 -> [250 loads]
-         Driver_2 -> [250 loads]
-         Driver_3 -> [250 loads]
-         Driver_4 -> [250 loads]
-```
-
-**When to use:**
-- Multiple critical paths share high-fanout signals (fanout > 100)
-- Design is already placed and routed
-- Routing delays dominate the critical path
-
-**Recommended split factors:**
-- k=2-3: Fanout 200-500 loads
-- k=3-5: Fanout 500-1500 loads
-- k=5-8: Fanout >1500 loads
-
-### 2. Pblock-Based Re-placement (For spread-out designs)
-
-Area constraints (pblocks) restrict placement to a specific contiguous region of the FPGA fabric. This reduces routing distances when cells are spread too far apart.
-
-**When to use:**
-- Cells on critical paths are spread >70 tiles apart (Manhattan distance)
-- Multiple critical paths (5+) exhibit large cell spread
-- Initial placement is poor with excessive routing delays
-
-**Workflow:**
-1. **Analyze spread**: `analyze_critical_path_spread` measures Manhattan distance between cells on critical paths
-2. **Get utilization**: `report_utilization_for_pblock` provides resource counts
-3. **Find region**: `analyze_fabric_for_pblock` (RapidWright) identifies best contiguous fabric region:
-   - Avoids delay-heavy columns (URAM, IO)
-   - Has 1.5x required resources
-   - Maximizes contiguity
-4. **Convert coordinates**: `convert_fabric_region_to_pblock` generates Vivado pblock range string
-5. **Apply pblock**: `create_and_apply_pblock` creates and applies the constraint (IS_SOFT=0)
-6. **Re-implement**: Run `place_design` and `route_design` with the new constraint
-
-**Example:**
-```python
-# 1. Check if cells are spread out
-result = vivado.analyze_critical_path_spread(num_paths=50, distance_threshold=70)
-# => "STRONG RECOMMENDATION: Apply pblock-based re-placement"
-
-# 2. Get resource utilization (1.5x multiplier included)
-utilization = vivado.report_utilization_for_pblock()
-# => LUTs: 45000, FFs: 90000, DSPs: 120, BRAMs: 60
-
-# 3. Find best fabric region (RapidWright)
-region = rapidwright.analyze_fabric_for_pblock(
-    target_lut_count=45000,
-    target_ff_count=90000,
-    target_dsp_count=120,
-    target_bram_count=60
-)
-# => Recommended region: cols 10-85, rows 20-150
-
-# 4. Convert to pblock range
-pblock_range = rapidwright.convert_fabric_region_to_pblock(
-    col_min=10, col_max=85, row_min=20, row_max=150,
-    use_clock_regions=True
-)
-# => "CLOCKREGION_X0Y0:CLOCKREGION_X1Y2"
-
-# 5. Apply pblock and re-implement
-vivado.create_and_apply_pblock(
-    pblock_name="pblock_tight",
-    ranges=pblock_range,
-    apply_to="current_design",
-    is_soft=False
-)
-vivado.place_design()
-vivado.route_design()
-```
-
-**Important notes:**
-- Only use pblock if analyze_critical_path_spread strongly recommends it
-- For 1-2 paths with spread, try phys_opt_design first
-- Pblock must have IS_SOFT=0 (hard constraint) to be effective
-- Must re-run place_design and route_design after applying pblock
-
-### 3. Physical Optimization (Post-place/route fine-tuning)
-
-The `phys_opt_design` tool performs timing-driven optimizations on the placed/routed design:
-
-**When to use:**
-- 1-2 isolated problematic paths
-- After fanout optimization or pblock re-placement
-- As a final polish step
-
-**Common directives:**
-- `RuntimeOptimized`: Fast optimization (fanout, critical_cell, placement, BRAM enable)
-- `Explore`: Multiple passes with replication for high fanout nets
-- `AggressiveExplore`: More aggressive algorithms, may temporarily degrade WNS
-
-**Example:**
-```python
-vivado.phys_opt_design(directive="Explore")
-```
-
-## Optimization Workflow
-
-The agent automatically selects the best strategy based on design analysis:
-
-1. **Initialize** RapidWright MCP server (Vivado starts automatically when first used)
-2. **Open** the input design in Vivado - this starts Vivado in Tcl mode
-3. **Analyze** timing with `report_timing_summary`
-4. **Analyze** cell spread with `analyze_critical_path_spread`
-5. **Decide strategy:**
-   - If timing met (WNS ≥ 0): Save and exit
-   - If large cell spread (5+ paths >70 tiles): Use pblock strategy
-   - If high fanout nets on critical paths: Use fanout optimization
-   - If isolated problematic paths: Use phys_opt_design
-6. **Apply optimization:**
-   - **Fanout**: Load design in RapidWright → optimize_fanout → save → open in Vivado → route
-   - **Pblock**: Analyze fabric → calculate pblock → apply → place → route
-   - **Phys_opt**: Run phys_opt_design with appropriate directive
-7. **Check** timing - if improved, iterate; otherwise save final result
-
-## Example Session
-
-### Using the Makefile
-
-```
-$ make run_optimizer DCP=demo_corundum_25g_misses_timing.dcp
-
-===== FPGA Design Optimization Setup =====
-
-[1/5] Installing Python dependencies...
-✓ Python dependencies installed
-
-[2/5] Checking Vivado...
-✓ Vivado found: /opt/Xilinx/2025.1/Vivado/bin/vivado
-vivado v2025.1 (64-bit)
-
-[3/5] Checking Java...
-✓ Java found: /home/user/tools/jdk-17.0.7+7/bin/java
-openjdk version "17.0.7" 2023-04-18
-
-[4/5] Downloading example DCP: demo_corundum_25g_misses_timing.dcp...
-✓ demo_corundum_25g_misses_timing.dcp already exists
-
-[5/5] Downloading example DCP: logicnets_jscl.dcp...
-✓ logicnets_jscl.dcp already exists
-
-===== Setup Complete! =====
-
-Running optimizer on demo_corundum_25g_misses_timing.dcp...
-
-FPGA Design Optimization - TEST MODE
-=====================================
-Input:       /path/to/demo_corundum_25g_misses_timing.dcp
-Output:      /path/to/demo_corundum_25g_misses_timing_optimized-20260119_143022.dcp
-Run dir:     /path/to/dcp_optimizer_run-20260119_143022
-...
-```
-
-### Using Python Directly
-
-```
-$ python3 dcp_optimizer.py demo_corundum_25g_misses_timing.dcp --test
-
-FPGA Design Optimization - TEST MODE
-=====================================
-Input:       /path/to/demo_corundum_25g_misses_timing.dcp
-Output:      /path/to/demo_corundum_25g_misses_timing_optimized-20260119_143022.dcp
-Run dir:     /path/to/dcp_optimizer_run-20260119_143022
-Max nets to optimize: 5
-
-[TEST] Log files in dcp_optimizer_run-20260119_143022/: rapidwright.log, rapidwright-mcp.log, vivado.log, vivado.jou, vivado-mcp.log
-[TEST] Starting RapidWright MCP server...
-[TEST] RapidWright MCP server started in 3.45s
-[TEST] Starting Vivado MCP server...
-[TEST] Vivado MCP server started in 45.23s
-
-STEP 1: Open input DCP in Vivado
-[TEST] Calling vivado_open_checkpoint...
-[TEST] vivado_open_checkpoint completed in 120.34s
-
-STEP 2: Report timing in Vivado
-[TEST] vivado_report_timing_summary completed in 23.45s
-*** Initial WNS: -0.234 ns ***
-
-STEP 3: Get critical high fanout nets
-Found 8 high fanout nets:
-  - core_inst/pcie_inst/.../tvalid (fanout=267, paths=6)
-  ...
-
-STEP 5: Apply fanout optimizations in RapidWright
-[1/5] Optimizing net: core_inst/pcie_inst/.../tvalid
-    Fanout: 267, Split factor: 2
-    Result: Successfully split net...
-
-...
-
-TEST SUMMARY
-======================================================================
-Total elapsed time: 892.45s
-Initial WNS: -0.234 ns
-Final WNS:   -0.089 ns
-WNS Change:  +0.145 ns
-Nets optimized: 5/5
-======================================================================
-```
-
-## Troubleshooting
-
-### Common Issues
-
-| Issue | Solution |
-|-------|----------|
-| "Could not find 'vivado' executable" | Set `VIVADO_EXEC` env var or use `make setup VIVADO_EXEC=/path/to/vivado` or source Vivado settings64.sh |
-| "RapidWright not initialized" | Ensure Java 11+ is installed |
-| "Vivado command timed out" | Command may be still running; use `restart_vivado` to recover |
-| Out of memory (RapidWright) | Increase `jvm_max_memory` (e.g., "16G") |
-| Vivado hangs | Use `restart_vivado` tool to kill and restart Vivado |
-
-### Debug Mode
-
-Enable debug mode for verbose logging:
+`dcp_optimizer.py` can be invoked directly on any fully placed-and-routed Vivado `.dcp` checkpoint (such as `baseline_routed.dcp` from Stage 2 or standalone designs):
 
 ```bash
-python3 dcp_optimizer.py input.dcp --debug
+# Automatic policy (uses LLM if API key is configured, otherwise deterministic heuristic)
+python3 dcp_optimizer.py baseline_routed.dcp -o final_optimized.dcp --policy auto
+
+# Deterministic heuristic policy (no LLM API key required)
+python3 dcp_optimizer.py baseline_routed.dcp -o final_optimized.dcp --policy heuristic
+
+# LLM-guided Decision Engine via OpenRouter / OpenAI-compatible API
+export OPENROUTER_API_KEY="<your_key>"
+python3 dcp_optimizer.py baseline_routed.dcp -o final_optimized.dcp --policy llm --model <model_id>
+
+# Verify baseline checkpoint integrity and timing without modifying it
+python3 dcp_optimizer.py baseline_routed.dcp -o verified_copy.dcp --check-only
+
+# Run built-in unit self-tests (no Vivado run required)
+python3 dcp_optimizer.py --self-test
 ```
 
-This will:
-- Set logging level to DEBUG
-- Show MCP server output in console (instead of redirecting to log files)
-- Print detailed tool call information
+### Bounded Deterministic Plays
 
-**Note:** All intermediate files are always preserved in the run directory, regardless of debug mode.
+The Physical Decision Engine (governed by [SYSTEM_PROMPT.TXT](SYSTEM_PROMPT.TXT)) **never** emits raw Tcl, Python, or RTL. It only chooses an eligible, framework-generated candidate from four bounded physical recipes executed across isolated Vivado and RapidWright MCP workers:
 
-### Cleaning Up
+| Play | Target Bottleneck | Mechanism |
+|---|---|---|
+| `ILS_PARTIAL_RUIN` | Outlying LUT/FF cells on sprawling critical paths | Unplaces a bounded subset via RapidWright `DesignTools`, fixes unaffected cells, and runs Vivado `place_design -directive Explore` + re-routing |
+| `PBLOCK_CONFINEMENT` | Critical modules crossing SLRs / clock regions with large bounding boxes | Computes a single-SLR contiguous slice + DSP/BRAM/URAM window with capacity checks and enforces a hard pblock in Vivado |
+| `SHIFT_HARD_BLOCKS` | Crowded DSP/URAM columns | Relocates a whole hard-block site instance (preserving DSP58/BEL mappings and SLR legality), unroutes affected nets, and reroutes in Vivado |
+| `HIGH_FANOUT_SPLIT` | Critical non-clock LUT nets with >100 leaf sinks | Replicates an identical single-output `LUT1..LUT6` driver, spatially partitions loads by site, and validates full primitive-graph equivalence |
 
-The Makefile provides clean targets to remove generated files:
+> **Native/Binary IP Netlists:** For checkpoints containing native IP netlists, `dcp_optimizer.py` automatically runs RapidWright in proposal-only mode and replays physical placement changes inside Vivado so native IP remains intact.
+
+### Verification & Checkpoint Banking Gate
+
+No candidate checkpoint is accepted or banked unless **every** check passes (no waivers, no partial evidence):
+
+- Complete routing: zero unrouted, partially routed, or conflicted nets
+- Complete placement: zero unplaced real primitives
+- Complete timing coverage: zero unconstrained endpoints and zero missing clocks
+- Full STA evidence: zero hold violations and zero pulse-width violations
+- Clean DRC: zero DRC violations with no disabled checks or waivers
+- Structural equivalence: identical primitive netlist or verified identical-LUT replication proof
+- Same-period candidates must improve global setup WNS without TNS or hold degradation (default `--hold-tolerance 0.0`, and negative hold slack never passes)
+
+### Frequency Sweep Mode
+
+Use `--sweep` to find the highest clean-timing tested clock frequency for a checkpoint under exploration-only setup clock uncertainty pressure (original timing constraints are restored before gating):
 
 ```bash
-# Remove run directories and .Xil directories (preserves optimized DCPs)
-make clean
-
-# Deep clean: also remove example DCPs and Python cache
-make veryclean
+python3 dcp_optimizer.py baseline_routed.dcp -o optimized_fmax.dcp \
+  --sweep \
+  --sweep-start-mhz 150 \
+  --sweep-step-mhz 25 \
+  --sweep-max-mhz 500
 ```
 
-Files/directories removed by `make clean`:
-- `dcp_optimizer_run-*/` directories (contain all logs, journals, intermediate DCPs)
-- `.Xil/` directories (Vivado-generated)
-- `VivadoMCP/.Xil/` directory
+### Key `dcp_optimizer.py` Command-Line Options
 
-**Note:** Optimized DCP files (e.g., `design_optimized-<timestamp>.dcp`) are preserved.
+| Option | Description | Default |
+|---|---|---|
+| `input` | Fully placed and routed input `.dcp` file | Required |
+| `-o`, `--output` | Output optimized `.dcp` path | `<input>_optimized.dcp` |
+| `--policy` | Decision policy: `auto`, `llm`, or `heuristic` | `auto` |
+| `--model` | OpenAI-compatible model ID | `EDA_MODEL` env var |
+| `--base-url` | OpenAI-compatible API endpoint | `EDA_BASE_URL` env var |
+| `--system-prompt` | System prompt file for the Physical Decision Engine | `SYSTEM_PROMPT.TXT` |
+| `--clock` | Target primary clock name (required if multiple primary clocks exist) | Auto-detected |
+| `--plays` | Space-separated subset of allowed physical plays | All 4 plays |
+| `--max-iterations` | Maximum physical optimization iterations | `12` |
+| `--budget-seconds` | Total wall-clock budget in seconds | `FPL_BUDGET_S` or `3600` |
+| `--workers` | Concurrent candidate workers (`1` or `2`) | `1` |
+| `--threads` | Vivado threads per candidate | `8` |
+| `--route-directive` | Vivado `route_design` directive (`Default`, `Explore`, `AggressiveExplore`, `MoreGlobalIterations`, `NoTimingRelaxation`) | `Explore` |
+| `--min-improvement` | Minimum required WNS improvement in ns | `0.001` |
+| `--hold-tolerance` | Allowed positive-slack hold regression tolerance in ns (negative hold never passes) | `0.0` |
+| `--run-dir` | Directory for immutable candidates, telemetry, and checkpoint bank | `dcp_run_<timestamp>_<id>/` |
+| `--memory` | Persistent experience JSONL file (optionally shared across runs) | Per-run JSONL |
+| `--check-only` | Verify and export baseline without applying any play | False |
+| `--sweep` | Enable primary-clock frequency sweep mode | False |
+| `--self-test` | Run internal unit tests | False |
+| `--debug` | Enable verbose debug logging | False |
+
+---
+
+## Verification & Analysis Tools
+
+### Two-Phase DCP Equivalence Checker (`validate_dcps.py`)
+
+Independently verify that `final_optimized.dcp` is functionally equivalent to `baseline_routed.dcp`:
+
+- **Phase 1 (Structural Checks via RapidWright):** Verifies top module name, I/O port names/directions/widths, device compatibility, and cell count sanity.
+- **Phase 2 (Functional Simulation via Vivado `xsim`):** Exports both DCPs as Verilog simulation models, generates an LFSR-based random-stimulus testbench, and compares outputs cycle-by-cycle.
+
+```bash
+# Default validation (10,000 random test vectors)
+python3 validate_dcps.py baseline_routed.dcp final_optimized.dcp
+
+# Thorough validation with 100,000 vectors
+python3 validate_dcps.py baseline_routed.dcp final_optimized.dcp --vectors 100000 --debug
+```
+
+### Timing Violation Parser (`violation_engine.py`)
+
+Parse raw Vivado setup or hold timing reports into structured JSON (`setup_parsed.json` or `hold_parsed.json`) with path feature classification (`routing_dominated`, `fanout_problem`, `logic_problem`) and critical net ranking:
+
+```bash
+python3 violation_engine.py timing_summary.rpt --domain setup
+python3 violation_engine.py timing_hold.rpt --domain hold
+```
+
+### Standalone MCP Servers & Makefile Helpers
+
+The repository also includes standalone MCP server implementations in [VivadoMCP/](VivadoMCP/) and [RapidWrightMCP/](RapidWrightMCP/), along with convenience targets in [Makefile](Makefile) (`make help`, `make validate GOLDEN=... REVISED=...`, `make clean`).
+
+---
+
+## Generated Artifacts
+
+| Stage | Artifacts |
+|---|---|
+| **Stage 1 (HLS DSE)** | Optimized `src/kernel.cpp`, `dse_report.md`, `run.log`, `vitis_hls.log`, iteration backups (`src/kernel.cpp.iter*.bak`), `proj_softmax/solution1/` |
+| **Stage 2 (Vivado RTL)** | `baseline_routed.dcp`, `build_baseline.tcl`, and per-run reports (`route_status.rpt`, `timing_summary.rpt`, `utilization.rpt`, `vivado.log`, `vivado.jou`) in `pipeline_runs/run_<id>/` |
+| **Stage 3 (Physical DSE)** | `final_optimized.dcp`, `final_optimized.metrics.json`, and per-run immutable candidates, telemetry, experience JSONL, and verified checkpoint bank in `dcp_run_<timestamp>_<id>/` |
+
+---
 
 ## Project Structure
 
+```text
+hls_agent/
+├── run_pipeline.py          # End-to-end orchestrator (HLS -> Vivado -> Physical DSE)
+├── run_agent.py             # Stage 1: Dual-Agent System-2 Vitis HLS DSE engine
+├── dcp_optimizer.py         # Stage 3: Isolated-MCP Physical DCP optimizer & workers
+├── SYSTEM_PROMPT.TXT        # Physical Decision Engine contract and action-pool rules
+├── validate_dcps.py         # Two-phase structural + xsim DCP equivalence checker
+├── violation_engine.py      # Vivado setup/hold timing report parser & net ranker
+├── scripts/
+│   └── run_hls.tcl          # Vitis HLS script (csim_design + csynth_design + XML export)
+├── src/
+│   └── kernel.cpp           # Target HLS C++ kernel (LayerNorm baseline)
+├── tb/
+│   └── test_layernorm.cpp   # C++ testbench for pre-synthesis functional verification
+├── VivadoMCP/               # Standalone Vivado MCP server (Tcl over pexpect)
+├── RapidWrightMCP/          # Standalone RapidWright MCP server (JPype/Java)
+├── Makefile                 # Setup, validation, and cleanup helper targets
+├── requirements.txt         # Core Python dependencies
+├── RELEASE_NOTES_v2.0.0.md  # v2.0.0 release notes
+└── LICENSE-APACHE-2.0.txt   # Apache 2.0 License
 ```
-fpl26_optimization_contest/
-├── Makefile                  # Build automation (setup, run, clean)
-├── dcp_optimizer.py          # Main optimization agent
-├── requirements.txt          # Python dependencies
-├── README.md                 # This file
-├── SYSTEM_PROMPT.TXT         # The system prompt used in dcp_optimizer.py
-├── VivadoMCP/               # Vivado MCP server (new stdin/stdout version)
-│   ├── vivado_mcp_server.py # MCP server with pexpect control
-│   ├── requirements.txt     # Python dependencies
-│   └── test_vivado_mcp.py   # Unit tests
-└── RapidWrightMCP/          # RapidWright MCP server
-    ├── server.py            # MCP server
-    ├── rapidwright_tools.py # RapidWright tool wrappers
-    └── setup.sh             # Setup script
-```
+
+---
+
+## Troubleshooting
+
+| Issue | Resolution |
+|---|---|
+| `vitis_hls` binary not found | Source Vitis HLS settings (`source /path/to/Vitis_HLS/*/settings64.sh`) before running `run_agent.py` or `run_pipeline.py`. |
+| `GEMINI_API_KEY environment variable is not set` | Export `GEMINI_API_KEY` before running Stage 1, and ensure `google-genai` is installed (`pip install google-genai`). |
+| `Provide --xdc with interface timing constraints, or explicitly select --benchmark-io` | `run_pipeline.py` requires explicit I/O timing constraints; pass `--xdc <file.xdc>` for real board timing or `--benchmark-io` for the 0..2 ns benchmark model. |
+| `Expected one clock port named 'ap_clk'` | Pass `--clock-port <port_name>` matching your RTL top module, or `--clock-port ""` for purely combinational modules. |
+| `csynth.xml was not generated` | Inspect `run.log` / `vitis_hls.log` for C-simulation (`csim_design`) failures or C++ syntax errors, and verify `scripts/run_hls.tcl` copies `<top>_csynth.xml` to `proj_softmax/solution1/syn/report/csynth.xml`. |
+| Vivado executable not found | Source Vivado `settings64.sh`, set `VIVADO_EXEC=/path/to/vivado`, or pass `--vivado /path/to/vivado` to `run_pipeline.py`. |
+| RapidWright JVM / `JAVA_HOME` error or out-of-memory | Ensure Java 11+ is installed, export `JAVA_HOME`, and optionally increase `EDA_JVM_HEAP` (e.g., `export EDA_JVM_HEAP=16g`). |
+| Stage 3 skips LLM and falls back to heuristic | Verify `OPENROUTER_API_KEY`, `EDA_API_KEY`, or `OPENAI_API_KEY` is exported (or run with `--policy llm` to fail explicitly if credentials are missing). |
+
+---
 
 ## License
 
-Copyright (C) 2026, Advanced Micro Devices, Inc. All rights reserved.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-See LICENSE-APACHE-2.0.txt for full license details.
-
-## Resources
-
-- [RapidWright Documentation](https://www.rapidwright.io/docs/)
-- [RapidWright GitHub](https://github.com/Xilinx/RapidWright)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Vivado Tcl Command Reference](https://docs.amd.com/r/en-US/ug835-vivado-tcl-commands)
+This project is licensed under the **Apache License 2.0**. See [LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt) for details.
