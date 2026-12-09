@@ -1,0 +1,32 @@
+{
+  "dcp_sha256": "08ff3c132d4406f5297c266ee4ba92017e91fc043b11feb6abd5988c4cdd76cb",
+  "edif_sha256": "4ec749298525824cb120a77d36ed33bb6f47f41de93e7956f999d38a9212b952",
+  "nonce": "1bfbaf4ef6b74b81ae50b339ec7f0592",
+  "ok": true,
+  "proof": {
+    "ignored_placement_properties": [
+      "BEL",
+      "DONT_TOUCH",
+      "HLUTNM",
+      "HU_SET",
+      "IS_BEL_FIXED",
+      "IS_LOC_FIXED",
+      "KEEP",
+      "LOC",
+      "LOCK_PINS",
+      "LUTNM",
+      "PBLOCK",
+      "RLOC",
+      "RLOC_ORIGIN",
+      "RLOC_RANGE",
+      "SOFT_HLUTNM",
+      "U_SET"
+    ],
+    "method": "exact_visible_edif_graph_with_proven_LUT_permutations_and_identical_replication",
+    "ok": true,
+    "original_cells": 1193,
+    "original_graph_sha256": "d7dd8304a63115ea7ffac07a69956bd5dd6a1480df25aa7b60a2fdaaa6127c87",
+    "verified_clones": 0,
+    "verified_lut_permutations": []
+  }
+}

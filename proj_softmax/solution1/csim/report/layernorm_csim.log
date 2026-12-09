@@ -1,0 +1,11 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../tb/test_layernorm.cpp in debug mode
+   Compiling ../../../../src/kernel.cpp in debug mode
+   Generating csim.exe
+PASS: test 0
+PASS: test 1
+PASS: test 2
+All LayerNorm tests passed.
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

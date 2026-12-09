@@ -1,407 +1,84 @@
 --- !Missed
 Pass:            inline
 Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 31, Column: 25 }
-Function:        _Z19normalize_and_storePfS_ff
+DebugLoc:        { File: src/kernel.cpp, Line: 36, Column: 38 }
+Function:        _Z9layernormPKfS0_S0_Pf
 Args:            
-  - Callee:          'hls::sqrt(float)'
+  - Callee:          'hls::sqrtf(float)'
     DebugLoc:        { File: '/wrk/ci/prod/2025.1/hls_product/continuous/640/2025.1/src/shared/hls/clib/hlsmath/src/c++/sqrtfloat.cpp', 
-                       Line: 6, Column: 0 }
+                       Line: 11, Column: 0 }
   - String:          ' not inlined into '
-  - Caller:          'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
+  - Caller:          'layernorm(float const*, float const*, float const*, float*)'
+    DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 49, Column: 2 }
-Function:        _Z7softmaxPKfPf
+DebugLoc:        { File: src/kernel.cpp, Line: 36, Column: 38 }
+Function:        _Z9layernormPKfS0_S0_Pf
 Args:            
-  - Callee:          'load_input(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 50, Column: 5 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'compute_stats(float*, float&, float&)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 14, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 51, Column: 5 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 31, Column: 25 }
-Function:        _Z19normalize_and_storePfS_ff
-Args:            
-  - Callee:          'hls::sqrt(float)'
+  - Callee:          'hls::sqrtf(float)'
     DebugLoc:        { File: '/wrk/ci/prod/2025.1/hls_product/continuous/640/2025.1/src/shared/hls/clib/hlsmath/src/c++/sqrtfloat.cpp', 
-                       Line: 6, Column: 0 }
+                       Line: 11, Column: 0 }
   - String:          ' not inlined into '
-  - Caller:          'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
+  - Caller:          'layernorm(float const*, float const*, float const*, float*)'
+    DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 49, Column: 2 }
-Function:        _Z7softmaxPKfPf
+Function:        apatb_layernorm_ir
 Args:            
-  - Callee:          'load_input(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
+  - Callee:          'layernorm(float const*, float const*, float const*, float*)'
+    DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 0 }
   - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 50, Column: 5 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'compute_stats(float*, float&, float&)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 14, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 51, Column: 5 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-Function:        apatb_softmax_ir
-Args:            
-  - Callee:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          apatb_softmax_ir
+  - Caller:          apatb_layernorm_ir
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
-Function:        _Z19normalize_and_storePfS_ff
+DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 0 }
+Function:        _Z9layernormPKfS0_S0_Pf
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'hls::sqrt(float)'
+  - Callee:          'hls::sqrtf(float)'
     DebugLoc:        { File: '/wrk/ci/prod/2025.1/hls_product/continuous/640/2025.1/src/shared/hls/clib/hlsmath/src/c++/sqrtfloat.cpp', 
-                       Line: 6, Column: 0 }
+                       Line: 11, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
+  - Caller:          'layernorm(float const*, float const*, float const*, float*)'
+    DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 0 }
   - String:          ''''
 ...
---- !Passed
-Pass:            reflow-array-partition
-Name:            ArrayXform
-DebugLoc:        { File: src/kernel.cpp, Line: 43, Column: 8 }
-Function:        _Z7softmaxPKfPf
+--- !HLSReportInfo
+Pass:            auto-loop-pipeline
+Name:            AutoLoopPipeline
 Args:            
-  - String:          'Applying '
-  - String:          array_partition
-  - String:          ' to '''
-  - UOName:          local_in
-  - String:          ''':'
-  - String:          ' '
-  - Mode:            Complete
-  - String:          ' partitioning'
-  - String:          ' on dimension '
-  - Dim:             '1'
-  - String:          .
-...
---- !Passed
-Pass:            reflow-burst-inference
-Name:            BurstInferred
-DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 21 }
-Function:        _Z10load_inputPKfPf
-Args:            
-  - String:          'Sequential '
-  - Direction:       read
-  - String:          ' of length '
-  - Length:          '128'
-  - String:          ' has been inferred'
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        in1seq
-  - ArrayName:       in
-  - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - LoopName:        VITIS_LOOP_8_1
-  - String:          ' '
-  - LoopLoc:         'src/kernel.cpp:8:21'
-  - String:          ' '
-  - Function:        'load_input(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
-  - String:          ' '
-  - String:          ' _XLX_SEP_ '
-  - OrigAccess:      load
-    DebugLoc:        { File: src/kernel.cpp, Line: 10, Column: 16 }
-  - OrigDirection:   read
-  - OrigID:          for.inc.load.132
-...
---- !Passed
-Pass:            reflow-burst-inference
-Name:            BurstInferred
-DebugLoc:        { File: src/kernel.cpp, Line: 32, Column: 22 }
-Function:        _Z19normalize_and_storePfS_ff
-Args:            
-  - String:          'Sequential '
-  - Direction:       write
-  - String:          ' of length '
-  - Length:          '128'
-  - String:          ' has been inferred'
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        out1seq
-  - ArrayName:       out
-  - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - LoopName:        VITIS_LOOP_32_1
-  - String:          ' '
-  - LoopLoc:         'src/kernel.cpp:32:22'
-  - String:          ' '
-  - Function:        'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
-  - String:          ' '
-  - String:          ' _XLX_SEP_ '
-  - OrigAccess:      store
-    DebugLoc:        { File: src/kernel.cpp, Line: 34, Column: 9 }
-  - OrigDirection:   write
-  - OrigID:          for.inc.store.135
-...
---- !Passed
-Pass:            reflow-burst-widen
-Name:            BurstWidened
-DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 21 }
-Function:        _Z10load_inputPKfPf
-Args:            
-  - String:          'Sequential '
-  - Direction:       read
-  - String:          ' of '
-  - OrigLength:      '128'
-  - String:          ' x '
-  - OrigWords:       '32'
-  - String:          'bit words has been widened by '
-  - Factor:          '16'
-  - String:          ': '
-  - Length:          '8'
-  - String:          ' x '
-  - Words:           '512'
-  - String:          bit words
-  - String:          ' _XLX_SEP_ '
-  - OrigAccess:      call
-    DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 21 }
-  - OrigDirection:   read
-  - OrigID:          in1seq
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        wseq
-  - ArrayName:       in
-  - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - LoopName:        VITIS_LOOP_8_1
-  - String:          ' '
-  - LoopLoc:         'src/kernel.cpp:8:21'
-  - String:          ' '
-  - Function:        'load_input(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
+  - String:          'automatically set the pipeline for Loop< '
+  - LoopName:        SUM_LOOP
+  - String:          '> at '
+  - LoopLoc:         'src/kernel.cpp:21:5'
   - String:          ' '
 ...
---- !Passed
-Pass:            reflow-burst-widen
-Name:            BurstWidened
-DebugLoc:        { File: src/kernel.cpp, Line: 32, Column: 22 }
-Function:        _Z19normalize_and_storePfS_ff
+--- !HLSReportInfo
+Pass:            auto-loop-pipeline
+Name:            AutoLoopPipeline
 Args:            
-  - String:          'Sequential '
-  - Direction:       write
-  - String:          ' of '
-  - OrigLength:      '128'
-  - String:          ' x '
-  - OrigWords:       '32'
-  - String:          'bit words has been widened by '
-  - Factor:          '16'
-  - String:          ': '
-  - Length:          '8'
-  - String:          ' x '
-  - Words:           '512'
-  - String:          bit words
-  - String:          ' _XLX_SEP_ '
-  - OrigAccess:      call
-    DebugLoc:        { File: src/kernel.cpp, Line: 32, Column: 22 }
-  - OrigDirection:   write
-  - OrigID:          out1seq
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        wseq
-  - ArrayName:       out
-  - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - LoopName:        VITIS_LOOP_32_1
-  - String:          ' '
-  - LoopLoc:         'src/kernel.cpp:32:22'
-  - String:          ' '
-  - Function:        'normalize_and_store(float*, float*, float, float)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
+  - String:          'automatically set the pipeline for Loop< '
+  - LoopName:        VARIANCE_LOOP
+  - String:          '> at '
+  - LoopLoc:         'src/kernel.cpp:30:5'
   - String:          ' '
 ...
---- !Passed
-Pass:            reflow-burst-summary
-Name:            BurstInferredVerboseSummary
-DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 21 }
-Function:        _Z10load_inputPKfPf.1
+--- !HLSReportInfo
+Pass:            auto-loop-pipeline
+Name:            AutoLoopPipeline
 Args:            
-  - String:          'Multiple burst '
-  - Direction:       reads
-  - String:          ' of length '
-  - Length:          '8'
-  - String:          ' and bit width '
-  - Width:           '512'
-  - String:          ' has been inferred.'
-  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        seq
-  - ArrayName:       ''
+  - String:          'automatically set the pipeline for Loop< '
+  - LoopName:        NORMALIZE_LOOP
+  - String:          '> at '
+  - LoopLoc:         'src/kernel.cpp:39:5'
   - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - Function:        'load_input(float const*, float*) (.1)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
-  - String:          ' '
-...
---- !Passed
-Pass:            reflow-burst-summary
-Name:            BurstInferredSummary
-DebugLoc:        { File: src/kernel.cpp, Line: 8, Column: 21 }
-Function:        _Z10load_inputPKfPf.1
-Args:            
-  - String:          'Multiple burst '
-  - Direction:       reads
-  - String:          ' of length '
-  - Length:          '8'
-  - String:          ' and bit width '
-  - Width:           '512'
-  - String:          ' has been inferred on bundle '''
-  - BundleName:      gmem0
-  - String:          '''.'
-  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
-...
---- !Passed
-Pass:            reflow-burst-summary
-Name:            BurstInferredVerboseSummary
-DebugLoc:        { File: src/kernel.cpp, Line: 32, Column: 22 }
-Function:        _Z19normalize_and_storePfS_ff.1
-Args:            
-  - String:          'Multiple burst '
-  - Direction:       writes
-  - String:          ' of length '
-  - Length:          '8'
-  - String:          ' and bit width '
-  - Width:           '512'
-  - String:          ' has been inferred.'
-  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
-  - String:          ' _XLX_SEP_ '
-  - AccessID:        seq
-  - ArrayName:       ''
-  - String:          ' '
-  - BundleName:      gmem0
-  - String:          ' '
-  - Function:        'normalize_and_store(float*, float*, float, float) (.1)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 29, Column: 0 }
-  - String:          ' '
-...
---- !Passed
-Pass:            reflow-burst-summary
-Name:            BurstInferredSummary
-DebugLoc:        { File: src/kernel.cpp, Line: 32, Column: 22 }
-Function:        _Z19normalize_and_storePfS_ff.1
-Args:            
-  - String:          'Multiple burst '
-  - Direction:       writes
-  - String:          ' of length '
-  - Length:          '8'
-  - String:          ' and bit width '
-  - Width:           '512'
-  - String:          ' has been inferred on bundle '''
-  - BundleName:      gmem0
-  - String:          '''.'
-  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 49, Column: 2 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'load_input(float const*, float*) (.1)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 7, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 50, Column: 5 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'compute_stats(float*, float&, float&)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 0, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
-...
---- !Missed
-Pass:            inline
-Name:            NeverInline
-DebugLoc:        { File: src/kernel.cpp, Line: 51, Column: 40 }
-Function:        _Z7softmaxPKfPf
-Args:            
-  - Callee:          'normalize_and_store(float*, float*, float, float) (.1)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 0, Column: 0 }
-  - String:          ' not inlined into '
-  - Caller:          'softmax(float const*, float*)'
-    DebugLoc:        { File: src/kernel.cpp, Line: 38, Column: 0 }
-  - String:          ' because it should never be inlined (cost=never)'
 ...

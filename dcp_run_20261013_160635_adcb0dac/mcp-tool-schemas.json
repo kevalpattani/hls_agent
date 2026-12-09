@@ -1,0 +1,76 @@
+{
+  "custom.health": {
+    "properties": {},
+    "title": "healthArguments",
+    "type": "object"
+  },
+  "custom.verify_candidate": {
+    "properties": {
+      "job_file": {
+        "title": "Job File",
+        "type": "string"
+      },
+      "timeout_seconds": {
+        "title": "Timeout Seconds",
+        "type": "number"
+      }
+    },
+    "required": [
+      "job_file",
+      "timeout_seconds"
+    ],
+    "title": "workerArguments",
+    "type": "object"
+  },
+  "rapidwright.apply_play": {
+    "properties": {
+      "job_file": {
+        "title": "Job File",
+        "type": "string"
+      },
+      "timeout_seconds": {
+        "title": "Timeout Seconds",
+        "type": "number"
+      }
+    },
+    "required": [
+      "job_file",
+      "timeout_seconds"
+    ],
+    "title": "workerArguments",
+    "type": "object"
+  },
+  "rapidwright.health": {
+    "properties": {},
+    "title": "healthArguments",
+    "type": "object"
+  },
+  "vivado.health": {
+    "properties": {},
+    "title": "healthArguments",
+    "type": "object"
+  },
+  "vivado.run_tcl_file": {
+    "properties": {
+      "log_file": {
+        "title": "Log File",
+        "type": "string"
+      },
+      "tcl_file": {
+        "title": "Tcl File",
+        "type": "string"
+      },
+      "timeout_seconds": {
+        "title": "Timeout Seconds",
+        "type": "number"
+      }
+    },
+    "required": [
+      "tcl_file",
+      "log_file",
+      "timeout_seconds"
+    ],
+    "title": "run_tcl_fileArguments",
+    "type": "object"
+  }
+}

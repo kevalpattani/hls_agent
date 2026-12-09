@@ -1,0 +1,10 @@
+{
+  "clone_map": {},
+  "input_dcp": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_160635_adcb0dac/retime-c98997f9c4bc/design.dcp",
+  "input_edif": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_160635_adcb0dac/retime-c98997f9c4bc/design.edf",
+  "kind": "verify",
+  "manifest_file": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_160635_adcb0dac/original-manifest.json",
+  "manifest_sha256": "f6229f7fed07b434ad02ad80243308d41bcb7b68aceed3a410e872712358faf6",
+  "nonce": "1bfbaf4ef6b74b81ae50b339ec7f0592",
+  "result_file": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_160635_adcb0dac/serialized-gate-7a974c0d9610/verify-result.json"
+}

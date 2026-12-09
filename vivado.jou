@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Fri Oct  9 14:52:08 2026
+# Process ID         : 89391
+# Current directory  : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest
+# Command line       : vivado -mode tcl
+# Log file           : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/vivado.log
+# Journal file       : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/vivado.jou
+# Running On         : archlinux
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 800.267 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 24880 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 29175 MB
+# Available Virtual  : 14982 MB
+#-----------------------------------------------------------
+open_checkpoint {
+    dcp_run_20261009_144530_4bd80c35/baseline-54b436803c62/design.dcp
+}
+open_checkpoint {dcp_run_20261009_144530_4bd80c35/baseline-54b436803c62/design.dcp}
+report_timing -delay_type min -slack_lesser_than 0 -max_paths 3 -nworst 1 -path_type full_clock_expanded -input_pins -nets
+report_timing -delay_type min -slack_lesser_than 0 -from [all_registers] -to [all_registers] -max_paths 3 -nworst 1 -path_type full_clock_expanded -input_pins
+report_timing -delay_type min -from [all_registers -clock_pins] -to [all_registers -data_pins] -max_paths 1 -path_type full_clock_expanded -input_pins
+puts [list input_hold_paths [llength [get_timing_paths -quiet -delay_type min -slack_lesser_than 0 -from [all_inputs] -max_paths 10000 -nworst 1]] output_hold_paths [llength [get_timing_paths -quiet -delay_type min -slack_lesser_than 0 -to [all_outputs] -max_paths 10000 -nworst 1]]]

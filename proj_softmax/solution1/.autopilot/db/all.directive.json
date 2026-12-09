@@ -1,7 +1,7 @@
 [
   {
     "functionLabel": "",
-    "functionName": "softmax",
+    "functionName": "layernorm",
     "id": 0,
     "ifcond": "",
     "insert_position": "",
@@ -11,13 +11,13 @@
       "option": [
         {
           "name": "name",
-          "value": "softmax"
+          "value": "layernorm"
         }
       ]
     },
     "slx": false,
-    "sourceFile": "/home/keval/agentic_hls/scripts/run_hls.tcl",
-    "sourceLine": 11,
+    "sourceFile": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/scripts/run_hls.tcl",
+    "sourceLine": 25,
     "success": true
   }
 ]

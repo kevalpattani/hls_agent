@@ -1,0 +1,8 @@
+BEGIN
+total_paths=0
+input_paths=0
+output_paths=0
+register_paths=0
+internal_worst_slack=0.044
+truncated=0
+END

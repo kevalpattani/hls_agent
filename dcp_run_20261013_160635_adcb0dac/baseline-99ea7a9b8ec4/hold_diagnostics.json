@@ -1,0 +1,18 @@
+{
+  "final": {
+    "input_paths": 0,
+    "internal_worst_slack": 0.044,
+    "output_paths": 0,
+    "register_paths": 0,
+    "total_paths": 0,
+    "truncated": 0
+  },
+  "original": {
+    "input_paths": 129,
+    "internal_worst_slack": 0.044,
+    "output_paths": 0,
+    "register_paths": 0,
+    "total_paths": 129,
+    "truncated": 0
+  }
+}

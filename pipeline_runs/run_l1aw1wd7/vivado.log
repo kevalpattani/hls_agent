@@ -1,0 +1,1914 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Fri Oct  9 13:25:25 2026
+# Process ID         : 41540
+# Current directory  : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog
+# Command line       : vivado -mode batch -source /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/build_baseline.tcl -log /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado.log -journal /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado.jou
+# Log file           : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado.log
+# Journal file       : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado.jou
+# Running On         : archlinux
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 1750.203 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 24880 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 29175 MB
+# Available Virtual  : 17561 MB
+#-----------------------------------------------------------
+source /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/build_baseline.tcl
+# proc pipeline_build {} {
+#     create_project -force baseline_impl "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project" -part "xcvu19p-fsva3824-2-e"
+#     set_property target_language Verilog [current_project]
+#     set_property include_dirs [list "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog"] [get_filesets sources_1]
+#     source "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.tcl"
+#     source "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.tcl"
+#     source "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.tcl"
+#     source "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.tcl"
+#     source "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.tcl"
+#     set pipeline_ips [get_ips -quiet]
+#     if {[llength $pipeline_ips] > 0} {
+#         generate_target all $pipeline_ips
+#     }
+#     read_verilog [list "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fadd_32ns_32ns_32_3_full_dsp_1.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_flow_control_loop_pipe_sequential_init.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fmul_32ns_32ns_32_2_max_dsp_1.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_SUM_LOOP.v" "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_VARIANCE_LOOP.v"]
+#     set_property top "layernorm" [get_filesets sources_1]
+#     update_compile_order -fileset sources_1
+#     synth_design -mode out_of_context -top "layernorm" -part "xcvu19p-fsva3824-2-e"
+#     set pipeline_clock_port [get_ports -quiet "ap_clk"]
+#     if {[llength $pipeline_clock_port] != 1} {
+#         error "Expected one clock port named 'ap_clk'. Use --clock-port to select the correct port, or --clock-port \"\" for a combinational design."
+#     }
+#     if {[llength [get_clocks -quiet -of_objects $pipeline_clock_port]] == 0} {
+#         create_clock -name pipeline_clock -period 10 $pipeline_clock_port
+#     }
+#     opt_design
+#     place_design
+#     route_design
+#     set pipeline_bad_routes [get_nets -quiet -hierarchical -filter {ROUTE_STATUS == UNROUTED || ROUTE_STATUS == PARTIALLY_ROUTED || ROUTE_STATUS == CONFLICTS}]
+#     if {[llength $pipeline_bad_routes] > 0} {
+#         error "Routing incomplete: [llength $pipeline_bad_routes] nets remain unrouted or conflicted."
+#     }
+#     report_route_status -file "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/route_status.rpt"
+#     report_timing_summary -file "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/timing_summary.rpt"
+#     report_utilization -file "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/utilization.rpt"
+#     write_checkpoint -force "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/baseline_routed.dcp"
+# }
+# if {[catch {pipeline_build} pipeline_error pipeline_options]} {
+#     puts stderr "PIPELINE ERROR: $pipeline_error"
+#     if {[dict exists $pipeline_options -errorinfo]} {
+#         puts stderr [dict get $pipeline_options -errorinfo]
+#     }
+#     exit 1
+# }
+## set vivado_ver [version -short]
+## set fpo_ver 7.1
+## if {[regexp -nocase {2015\.1.*} $vivado_ver match]} {
+##     set fpo_ver 7.0
+## }
+## create_ip -name floating_point -version $fpo_ver -vendor xilinx.com -library ip -module_name layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.1/Vivado/data/ip'.
+## set_property -dict [list CONFIG.a_precision_type Single \
+##                           CONFIG.a_tuser_width 1 \
+##                           CONFIG.add_sub_value Add \
+##                           CONFIG.b_tuser_width 1 \
+##                           CONFIG.c_a_exponent_width 8 \
+##                           CONFIG.c_a_fraction_width 24 \
+##                           CONFIG.c_compare_operation Programmable \
+##                           CONFIG.c_has_divide_by_zero false \
+##                           CONFIG.c_has_invalid_op false \
+##                           CONFIG.c_has_overflow false \
+##                           CONFIG.c_has_underflow false \
+##                           CONFIG.c_latency 1 \
+##                           CONFIG.c_mult_usage Full_Usage \
+##                           CONFIG.c_optimization Speed_Optimized \
+##                           CONFIG.c_rate 1 \
+##                           CONFIG.c_result_exponent_width 8 \
+##                           CONFIG.c_result_fraction_width 24 \
+##                           CONFIG.component_name layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip \
+##                           CONFIG.flow_control NonBlocking \
+##                           CONFIG.has_a_tlast false \
+##                           CONFIG.has_a_tuser false \
+##                           CONFIG.has_aclken true \
+##                           CONFIG.has_aresetn false \
+##                           CONFIG.has_b_tlast false \
+##                           CONFIG.has_b_tuser false \
+##                           CONFIG.has_operation_tlast false \
+##                           CONFIG.has_operation_tuser false \
+##                           CONFIG.has_result_tready false \
+##                           CONFIG.maximum_latency false \
+##                           CONFIG.operation_tuser_width 1 \
+##                           CONFIG.operation_type Add_Subtract \
+##                           CONFIG.result_precision_type Single \
+##                           CONFIG.result_tlast_behv Null] -objects [get_ips layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip] -quiet
+## set_property generate_synth_checkpoint false [get_files layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.xci]
+## generate_target {synthesis simulation} [get_files layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.xci]
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+## set vivado_ver [version -short]
+## set fpo_ver 7.1
+## if {[regexp -nocase {2015\.1.*} $vivado_ver match]} {
+##     set fpo_ver 7.0
+## }
+## create_ip -name floating_point -version $fpo_ver -vendor xilinx.com -library ip -module_name layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip
+## set_property -dict [list CONFIG.a_precision_type Single \
+##                           CONFIG.a_tuser_width 1 \
+##                           CONFIG.add_sub_value Both \
+##                           CONFIG.b_tuser_width 1 \
+##                           CONFIG.c_a_exponent_width 8 \
+##                           CONFIG.c_a_fraction_width 24 \
+##                           CONFIG.c_compare_operation Programmable \
+##                           CONFIG.c_has_divide_by_zero false \
+##                           CONFIG.c_has_invalid_op false \
+##                           CONFIG.c_has_overflow false \
+##                           CONFIG.c_has_underflow false \
+##                           CONFIG.c_latency 1 \
+##                           CONFIG.c_mult_usage Full_Usage \
+##                           CONFIG.c_optimization Speed_Optimized \
+##                           CONFIG.c_rate 1 \
+##                           CONFIG.c_result_exponent_width 8 \
+##                           CONFIG.c_result_fraction_width 24 \
+##                           CONFIG.component_name layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip \
+##                           CONFIG.flow_control NonBlocking \
+##                           CONFIG.has_a_tlast false \
+##                           CONFIG.has_a_tuser false \
+##                           CONFIG.has_aclken true \
+##                           CONFIG.has_aresetn false \
+##                           CONFIG.has_b_tlast false \
+##                           CONFIG.has_b_tuser false \
+##                           CONFIG.has_operation_tlast false \
+##                           CONFIG.has_operation_tuser false \
+##                           CONFIG.has_result_tready false \
+##                           CONFIG.maximum_latency false \
+##                           CONFIG.operation_tuser_width 1 \
+##                           CONFIG.operation_type Add_Subtract \
+##                           CONFIG.result_precision_type Single \
+##                           CONFIG.result_tlast_behv Null] -objects [get_ips layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip] -quiet
+## set_property generate_synth_checkpoint false [get_files layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.xci]
+## generate_target {synthesis simulation} [get_files layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.xci]
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+## set vivado_ver [version -short]
+## set fpo_ver 7.1
+## if {[regexp -nocase {2015\.1.*} $vivado_ver match]} {
+##     set fpo_ver 7.0
+## }
+## create_ip -name floating_point -version $fpo_ver -vendor xilinx.com -library ip -module_name layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip
+## set_property -dict [list CONFIG.a_precision_type Single \
+##                           CONFIG.a_tuser_width 1 \
+##                           CONFIG.add_sub_value Both \
+##                           CONFIG.b_tuser_width 1 \
+##                           CONFIG.c_a_exponent_width 8 \
+##                           CONFIG.c_a_fraction_width 24 \
+##                           CONFIG.c_compare_operation Programmable \
+##                           CONFIG.c_has_divide_by_zero false \
+##                           CONFIG.c_has_invalid_op false \
+##                           CONFIG.c_has_overflow false \
+##                           CONFIG.c_has_underflow false \
+##                           CONFIG.c_latency 4 \
+##                           CONFIG.c_mult_usage No_Usage \
+##                           CONFIG.c_optimization Speed_Optimized \
+##                           CONFIG.c_rate 1 \
+##                           CONFIG.c_result_exponent_width 8 \
+##                           CONFIG.c_result_fraction_width 24 \
+##                           CONFIG.component_name layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip \
+##                           CONFIG.flow_control NonBlocking \
+##                           CONFIG.has_a_tlast false \
+##                           CONFIG.has_a_tuser false \
+##                           CONFIG.has_aclken true \
+##                           CONFIG.has_aresetn false \
+##                           CONFIG.has_b_tlast false \
+##                           CONFIG.has_b_tuser false \
+##                           CONFIG.has_operation_tlast false \
+##                           CONFIG.has_operation_tuser false \
+##                           CONFIG.has_result_tready false \
+##                           CONFIG.maximum_latency false \
+##                           CONFIG.operation_tuser_width 1 \
+##                           CONFIG.operation_type Divide \
+##                           CONFIG.result_precision_type Single \
+##                           CONFIG.result_tlast_behv Null] -objects [get_ips layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip] -quiet
+## set_property generate_synth_checkpoint false [get_files layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.xci]
+## generate_target {synthesis simulation} [get_files layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.xci]
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+## set vivado_ver [version -short]
+## set fpo_ver 7.1
+## if {[regexp -nocase {2015\.1.*} $vivado_ver match]} {
+##     set fpo_ver 7.0
+## }
+## create_ip -name floating_point -version $fpo_ver -vendor xilinx.com -library ip -module_name layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip
+## set_property -dict [list CONFIG.a_precision_type Single \
+##                           CONFIG.a_tuser_width 1 \
+##                           CONFIG.add_sub_value Both \
+##                           CONFIG.b_tuser_width 1 \
+##                           CONFIG.c_a_exponent_width 8 \
+##                           CONFIG.c_a_fraction_width 24 \
+##                           CONFIG.c_compare_operation Programmable \
+##                           CONFIG.c_has_divide_by_zero false \
+##                           CONFIG.c_has_invalid_op false \
+##                           CONFIG.c_has_overflow false \
+##                           CONFIG.c_has_underflow false \
+##                           CONFIG.c_latency 0 \
+##                           CONFIG.c_mult_usage Max_Usage \
+##                           CONFIG.c_optimization Speed_Optimized \
+##                           CONFIG.c_rate 1 \
+##                           CONFIG.c_result_exponent_width 8 \
+##                           CONFIG.c_result_fraction_width 24 \
+##                           CONFIG.component_name layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip \
+##                           CONFIG.flow_control NonBlocking \
+##                           CONFIG.has_a_tlast false \
+##                           CONFIG.has_a_tuser false \
+##                           CONFIG.has_aclken false \
+##                           CONFIG.has_aresetn false \
+##                           CONFIG.has_b_tlast false \
+##                           CONFIG.has_b_tuser false \
+##                           CONFIG.has_operation_tlast false \
+##                           CONFIG.has_operation_tuser false \
+##                           CONFIG.has_result_tready false \
+##                           CONFIG.maximum_latency false \
+##                           CONFIG.operation_tuser_width 1 \
+##                           CONFIG.operation_type Multiply \
+##                           CONFIG.result_precision_type Single \
+##                           CONFIG.result_tlast_behv Null] -objects [get_ips layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip] -quiet
+## set_property generate_synth_checkpoint false [get_files layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.xci]
+## generate_target {synthesis simulation} [get_files layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.xci]
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+## set vivado_ver [version -short]
+## set fpo_ver 7.1
+## if {[regexp -nocase {2015\.1.*} $vivado_ver match]} {
+##     set fpo_ver 7.0
+## }
+## create_ip -name floating_point -version $fpo_ver -vendor xilinx.com -library ip -module_name layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip
+## set_property -dict [list CONFIG.a_precision_type Single \
+##                           CONFIG.a_tuser_width 1 \
+##                           CONFIG.add_sub_value Both \
+##                           CONFIG.b_tuser_width 1 \
+##                           CONFIG.c_a_exponent_width 8 \
+##                           CONFIG.c_a_fraction_width 24 \
+##                           CONFIG.c_compare_operation Programmable \
+##                           CONFIG.c_has_divide_by_zero false \
+##                           CONFIG.c_has_invalid_op false \
+##                           CONFIG.c_has_overflow false \
+##                           CONFIG.c_has_underflow false \
+##                           CONFIG.c_latency 4 \
+##                           CONFIG.c_mult_usage No_Usage \
+##                           CONFIG.c_optimization Speed_Optimized \
+##                           CONFIG.c_rate 1 \
+##                           CONFIG.c_result_exponent_width 8 \
+##                           CONFIG.c_result_fraction_width 24 \
+##                           CONFIG.component_name layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip \
+##                           CONFIG.flow_control NonBlocking \
+##                           CONFIG.has_a_tlast false \
+##                           CONFIG.has_a_tuser false \
+##                           CONFIG.has_aclken true \
+##                           CONFIG.has_aresetn false \
+##                           CONFIG.has_b_tlast false \
+##                           CONFIG.has_b_tuser false \
+##                           CONFIG.has_operation_tlast false \
+##                           CONFIG.has_operation_tuser false \
+##                           CONFIG.has_result_tready false \
+##                           CONFIG.maximum_latency false \
+##                           CONFIG.operation_tuser_width 1 \
+##                           CONFIG.operation_type Square_Root \
+##                           CONFIG.result_precision_type Single \
+##                           CONFIG.result_tlast_behv Null] -objects [get_ips layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip] -quiet
+## set_property generate_synth_checkpoint false [get_files layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.xci]
+## generate_target {synthesis simulation} [get_files layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.xci]
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip'...
+Command: synth_design -mode out_of_context -top layernorm -part xcvu19p-fsva3824-2-e
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu19p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu19p'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 41861
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2147.797 ; gain = 438.754 ; free physical = 2139 ; free virtual = 15742
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'layernorm' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_layernorm_Pipeline_SUM_LOOP' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_SUM_LOOP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_flow_control_loop_pipe_sequential_init' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_flow_control_loop_pipe_sequential_init.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_flow_control_loop_pipe_sequential_init' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_flow_control_loop_pipe_sequential_init.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_layernorm_Pipeline_SUM_LOOP' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_SUM_LOOP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_layernorm_Pipeline_VARIANCE_LOOP' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_VARIANCE_LOOP.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_layernorm_Pipeline_VARIANCE_LOOP' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_VARIANCE_LOOP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_layernorm_Pipeline_NORMALIZE_LOOP' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fadd_32ns_32ns_32_3_full_dsp_1.v:9]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 3 - type: integer 
+	Parameter din0_WIDTH bound to: 32 - type: integer 
+	Parameter din1_WIDTH bound to: 32 - type: integer 
+	Parameter dout_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.vhd:72]
+	Parameter C_XDEVICEFAMILY bound to: virtexuplus - type: string 
+	Parameter C_PART bound to: xcvu19p-fsva3824-2-e - type: string 
+	Parameter C_HAS_ADD bound to: 1 - type: integer 
+	Parameter C_HAS_SUBTRACT bound to: 0 - type: integer 
+	Parameter C_HAS_MULTIPLY bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE bound to: 0 - type: integer 
+	Parameter C_HAS_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_COMPARE bound to: 0 - type: integer 
+	Parameter C_HAS_FIX_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FIX bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_ABSOLUTE bound to: 0 - type: integer 
+	Parameter C_HAS_LOGARITHM bound to: 0 - type: integer 
+	Parameter C_HAS_EXPONENTIAL bound to: 0 - type: integer 
+	Parameter C_HAS_FMA bound to: 0 - type: integer 
+	Parameter C_HAS_FMS bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_SUB bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_S bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_B_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_C_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_RESULT_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_COMPARE_OPERATION bound to: 8 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_OPTIMIZATION bound to: 1 - type: integer 
+	Parameter C_MULT_USAGE bound to: 2 - type: integer 
+	Parameter C_BRAM_USAGE bound to: 0 - type: integer 
+	Parameter C_RATE bound to: 1 - type: integer 
+	Parameter C_ACCUM_INPUT_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_LSB bound to: -31 - type: integer 
+	Parameter C_HAS_UNDERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_INVALID_OP bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE_BY_ZERO bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_INPUT_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACLKEN bound to: 1 - type: integer 
+	Parameter C_HAS_ARESETN bound to: 0 - type: integer 
+	Parameter C_THROTTLE_SCHEME bound to: 3 - type: integer 
+	Parameter C_HAS_A_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_A_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_B bound to: 1 - type: integer 
+	Parameter C_HAS_B_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_B_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_C bound to: 0 - type: integer 
+	Parameter C_HAS_C_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_C_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TLAST bound to: 0 - type: integer 
+	Parameter C_TLAST_RESOLUTION bound to: 0 - type: integer 
+	Parameter C_A_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_B_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_C_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_OPERATION_TDATA_WIDTH bound to: 8 - type: integer 
+	Parameter C_OPERATION_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_RESULT_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_FIXED_DATA_UNSIGNED bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'floating_point_v7_1_20' declared at '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd:93266' bound to instance 'U0' of component 'floating_point_v7_1_20' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.vhd:217]
+INFO: [Synth 8-256] done synthesizing module 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.vhd:72]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_fadd_32ns_32ns_32_3_full_dsp_1' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fadd_32ns_32ns_32_3_full_dsp_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fmul_32ns_32ns_32_2_max_dsp_1.v:9]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 2 - type: integer 
+	Parameter din0_WIDTH bound to: 32 - type: integer 
+	Parameter din1_WIDTH bound to: 32 - type: integer 
+	Parameter dout_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip/synth/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.vhd:70]
+	Parameter C_XDEVICEFAMILY bound to: virtexuplus - type: string 
+	Parameter C_PART bound to: xcvu19p-fsva3824-2-e - type: string 
+	Parameter C_HAS_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_SUBTRACT bound to: 0 - type: integer 
+	Parameter C_HAS_MULTIPLY bound to: 1 - type: integer 
+	Parameter C_HAS_DIVIDE bound to: 0 - type: integer 
+	Parameter C_HAS_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_COMPARE bound to: 0 - type: integer 
+	Parameter C_HAS_FIX_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FIX bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_ABSOLUTE bound to: 0 - type: integer 
+	Parameter C_HAS_LOGARITHM bound to: 0 - type: integer 
+	Parameter C_HAS_EXPONENTIAL bound to: 0 - type: integer 
+	Parameter C_HAS_FMA bound to: 0 - type: integer 
+	Parameter C_HAS_FMS bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_SUB bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_S bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_B_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_C_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_RESULT_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_COMPARE_OPERATION bound to: 8 - type: integer 
+	Parameter C_LATENCY bound to: 0 - type: integer 
+	Parameter C_OPTIMIZATION bound to: 1 - type: integer 
+	Parameter C_MULT_USAGE bound to: 3 - type: integer 
+	Parameter C_BRAM_USAGE bound to: 0 - type: integer 
+	Parameter C_RATE bound to: 1 - type: integer 
+	Parameter C_ACCUM_INPUT_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_LSB bound to: -31 - type: integer 
+	Parameter C_HAS_UNDERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_INVALID_OP bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE_BY_ZERO bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_INPUT_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACLKEN bound to: 0 - type: integer 
+	Parameter C_HAS_ARESETN bound to: 0 - type: integer 
+	Parameter C_THROTTLE_SCHEME bound to: 3 - type: integer 
+	Parameter C_HAS_A_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_A_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_B bound to: 1 - type: integer 
+	Parameter C_HAS_B_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_B_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_C bound to: 0 - type: integer 
+	Parameter C_HAS_C_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_C_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TLAST bound to: 0 - type: integer 
+	Parameter C_TLAST_RESOLUTION bound to: 0 - type: integer 
+	Parameter C_A_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_B_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_C_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_OPERATION_TDATA_WIDTH bound to: 8 - type: integer 
+	Parameter C_OPERATION_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_RESULT_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_FIXED_DATA_UNSIGNED bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'floating_point_v7_1_20' declared at '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd:93266' bound to instance 'U0' of component 'floating_point_v7_1_20' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip/synth/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.vhd:209]
+INFO: [Synth 8-256] done synthesizing module 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip/synth/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.vhd:70]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fmul_32ns_32ns_32_2_max_dsp_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_layernorm_Pipeline_NORMALIZE_LOOP' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1.v:9]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 3 - type: integer 
+	Parameter din0_WIDTH bound to: 32 - type: integer 
+	Parameter din1_WIDTH bound to: 32 - type: integer 
+	Parameter dout_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.vhd:74]
+	Parameter C_XDEVICEFAMILY bound to: virtexuplus - type: string 
+	Parameter C_PART bound to: xcvu19p-fsva3824-2-e - type: string 
+	Parameter C_HAS_ADD bound to: 1 - type: integer 
+	Parameter C_HAS_SUBTRACT bound to: 1 - type: integer 
+	Parameter C_HAS_MULTIPLY bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE bound to: 0 - type: integer 
+	Parameter C_HAS_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_COMPARE bound to: 0 - type: integer 
+	Parameter C_HAS_FIX_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FIX bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_ABSOLUTE bound to: 0 - type: integer 
+	Parameter C_HAS_LOGARITHM bound to: 0 - type: integer 
+	Parameter C_HAS_EXPONENTIAL bound to: 0 - type: integer 
+	Parameter C_HAS_FMA bound to: 0 - type: integer 
+	Parameter C_HAS_FMS bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_SUB bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_S bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_B_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_C_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_RESULT_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_COMPARE_OPERATION bound to: 8 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_OPTIMIZATION bound to: 1 - type: integer 
+	Parameter C_MULT_USAGE bound to: 2 - type: integer 
+	Parameter C_BRAM_USAGE bound to: 0 - type: integer 
+	Parameter C_RATE bound to: 1 - type: integer 
+	Parameter C_ACCUM_INPUT_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_LSB bound to: -31 - type: integer 
+	Parameter C_HAS_UNDERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_INVALID_OP bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE_BY_ZERO bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_INPUT_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACLKEN bound to: 1 - type: integer 
+	Parameter C_HAS_ARESETN bound to: 0 - type: integer 
+	Parameter C_THROTTLE_SCHEME bound to: 3 - type: integer 
+	Parameter C_HAS_A_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_A_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_B bound to: 1 - type: integer 
+	Parameter C_HAS_B_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_B_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_C bound to: 0 - type: integer 
+	Parameter C_HAS_C_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_C_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION bound to: 1 - type: integer 
+	Parameter C_HAS_OPERATION_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TLAST bound to: 0 - type: integer 
+	Parameter C_TLAST_RESOLUTION bound to: 0 - type: integer 
+	Parameter C_A_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_B_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_C_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_OPERATION_TDATA_WIDTH bound to: 8 - type: integer 
+	Parameter C_OPERATION_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_RESULT_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_FIXED_DATA_UNSIGNED bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'floating_point_v7_1_20' declared at '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd:93266' bound to instance 'U0' of component 'floating_point_v7_1_20' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.vhd:223]
+INFO: [Synth 8-256] done synthesizing module 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip/synth/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.vhd:74]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1.v:9]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 6 - type: integer 
+	Parameter din0_WIDTH bound to: 32 - type: integer 
+	Parameter din1_WIDTH bound to: 32 - type: integer 
+	Parameter dout_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.vhd:72]
+	Parameter C_XDEVICEFAMILY bound to: virtexuplus - type: string 
+	Parameter C_PART bound to: xcvu19p-fsva3824-2-e - type: string 
+	Parameter C_HAS_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_SUBTRACT bound to: 0 - type: integer 
+	Parameter C_HAS_MULTIPLY bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE bound to: 1 - type: integer 
+	Parameter C_HAS_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_COMPARE bound to: 0 - type: integer 
+	Parameter C_HAS_FIX_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FIX bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_ABSOLUTE bound to: 0 - type: integer 
+	Parameter C_HAS_LOGARITHM bound to: 0 - type: integer 
+	Parameter C_HAS_EXPONENTIAL bound to: 0 - type: integer 
+	Parameter C_HAS_FMA bound to: 0 - type: integer 
+	Parameter C_HAS_FMS bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_SUB bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_S bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_B_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_C_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_RESULT_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_COMPARE_OPERATION bound to: 8 - type: integer 
+	Parameter C_LATENCY bound to: 4 - type: integer 
+	Parameter C_OPTIMIZATION bound to: 1 - type: integer 
+	Parameter C_MULT_USAGE bound to: 0 - type: integer 
+	Parameter C_BRAM_USAGE bound to: 0 - type: integer 
+	Parameter C_RATE bound to: 1 - type: integer 
+	Parameter C_ACCUM_INPUT_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_LSB bound to: -31 - type: integer 
+	Parameter C_HAS_UNDERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_INVALID_OP bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE_BY_ZERO bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_INPUT_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACLKEN bound to: 1 - type: integer 
+	Parameter C_HAS_ARESETN bound to: 0 - type: integer 
+	Parameter C_THROTTLE_SCHEME bound to: 3 - type: integer 
+	Parameter C_HAS_A_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_A_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_B bound to: 1 - type: integer 
+	Parameter C_HAS_B_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_B_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_C bound to: 0 - type: integer 
+	Parameter C_HAS_C_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_C_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TLAST bound to: 0 - type: integer 
+	Parameter C_TLAST_RESOLUTION bound to: 0 - type: integer 
+	Parameter C_A_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_B_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_C_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_OPERATION_TDATA_WIDTH bound to: 8 - type: integer 
+	Parameter C_OPERATION_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_RESULT_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_FIXED_DATA_UNSIGNED bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'floating_point_v7_1_20' declared at '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd:93266' bound to instance 'U0' of component 'floating_point_v7_1_20' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.vhd:217]
+INFO: [Synth 8-256] done synthesizing module 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.vhd:72]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_fdiv_32ns_32ns_32_6_no_dsp_1' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1.v:9]
+	Parameter ID bound to: 1 - type: integer 
+	Parameter NUM_STAGE bound to: 6 - type: integer 
+	Parameter din0_WIDTH bound to: 32 - type: integer 
+	Parameter din1_WIDTH bound to: 32 - type: integer 
+	Parameter dout_WIDTH bound to: 32 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.vhd:70]
+	Parameter C_XDEVICEFAMILY bound to: virtexuplus - type: string 
+	Parameter C_PART bound to: xcvu19p-fsva3824-2-e - type: string 
+	Parameter C_HAS_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_SUBTRACT bound to: 0 - type: integer 
+	Parameter C_HAS_MULTIPLY bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE bound to: 0 - type: integer 
+	Parameter C_HAS_SQRT bound to: 1 - type: integer 
+	Parameter C_HAS_COMPARE bound to: 0 - type: integer 
+	Parameter C_HAS_FIX_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FIX bound to: 0 - type: integer 
+	Parameter C_HAS_FLT_TO_FLT bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP bound to: 0 - type: integer 
+	Parameter C_HAS_RECIP_SQRT bound to: 0 - type: integer 
+	Parameter C_HAS_ABSOLUTE bound to: 0 - type: integer 
+	Parameter C_HAS_LOGARITHM bound to: 0 - type: integer 
+	Parameter C_HAS_EXPONENTIAL bound to: 0 - type: integer 
+	Parameter C_HAS_FMA bound to: 0 - type: integer 
+	Parameter C_HAS_FMS bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ADD bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_SUB bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_UNFUSED_MULTIPLY_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_S bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_A bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUMULATOR_PRIMITIVE_S bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_B_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_C_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_RESULT_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_FRACTION_WIDTH bound to: 24 - type: integer 
+	Parameter C_COMPARE_OPERATION bound to: 8 - type: integer 
+	Parameter C_LATENCY bound to: 4 - type: integer 
+	Parameter C_OPTIMIZATION bound to: 1 - type: integer 
+	Parameter C_MULT_USAGE bound to: 0 - type: integer 
+	Parameter C_BRAM_USAGE bound to: 0 - type: integer 
+	Parameter C_RATE bound to: 1 - type: integer 
+	Parameter C_ACCUM_INPUT_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_MSB bound to: 32 - type: integer 
+	Parameter C_ACCUM_LSB bound to: -31 - type: integer 
+	Parameter C_HAS_UNDERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_INVALID_OP bound to: 0 - type: integer 
+	Parameter C_HAS_DIVIDE_BY_ZERO bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACCUM_INPUT_OVERFLOW bound to: 0 - type: integer 
+	Parameter C_HAS_ACLKEN bound to: 1 - type: integer 
+	Parameter C_HAS_ARESETN bound to: 0 - type: integer 
+	Parameter C_THROTTLE_SCHEME bound to: 3 - type: integer 
+	Parameter C_HAS_A_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_A_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_B bound to: 0 - type: integer 
+	Parameter C_HAS_B_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_B_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_C bound to: 0 - type: integer 
+	Parameter C_HAS_C_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_C_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_OPERATION_TLAST bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TUSER bound to: 0 - type: integer 
+	Parameter C_HAS_RESULT_TLAST bound to: 0 - type: integer 
+	Parameter C_TLAST_RESOLUTION bound to: 0 - type: integer 
+	Parameter C_A_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_A_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_B_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_B_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_C_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_C_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_OPERATION_TDATA_WIDTH bound to: 8 - type: integer 
+	Parameter C_OPERATION_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_RESULT_TDATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_RESULT_TUSER_WIDTH bound to: 1 - type: integer 
+	Parameter C_FIXED_DATA_UNSIGNED bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'floating_point_v7_1_20' declared at '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/hdl/floating_point_v7_1_vh_rfs.vhd:93266' bound to instance 'U0' of component 'floating_point_v7_1_20' [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.vhd:211]
+INFO: [Synth 8-256] done synthesizing module 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/vivado_project/baseline_impl.gen/sources_1/ip/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip/synth/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.vhd:70]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'layernorm' (0#1) [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm.v:9]
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized51 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized51 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized51 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized51 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized51 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized33 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized33 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized33 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DEC_OP_STATE[11] in module flt_dec_op__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DEC_OP_STATE[10] in module flt_dec_op__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DEC_OP_STATE[9] in module flt_dec_op__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DEC_OP_STATE[8] in module flt_dec_op__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DIVIDE_BY_ZERO_IN in module flt_dec_op__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized87 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized87 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized87 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized87 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized87 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port B[11] in module carry_chain__parameterized37 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized25 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized25 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized25 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized25 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized25 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port NORMALIZE[1] in module flt_round_bit__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FIXED_POINT in module flt_round_bit__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port FIX_MANT_SIGN in module flt_round_bit__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SIGN in module flt_round_bit__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized39 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized39 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized39 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized39 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized39 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized43 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized43 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized43 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized43 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized43 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized23 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized23 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized23 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized23 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized23 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized69 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized69 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized69 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized69 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized69 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized60 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized60 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized60 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized60 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized60 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[7] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[6] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[5] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[4] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[3] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[2] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[1] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_OUT[0] in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port EXP_INC_IN in module renorm_and_round_logic__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized49 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized49 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized49 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized49 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized49 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized79 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized79 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized79 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized147 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized147 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized147 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized41 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized41 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized41 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized41 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized41 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port A[31] in module special_detect__parameterized1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized145 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized145 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized145 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized75 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized75 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized75 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized71 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized71 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized71 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized71 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized71 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CLK in module xbip_pipe_v3_0_10_viv__parameterized143 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port CE in module xbip_pipe_v3_0_10_viv__parameterized143 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SCLR in module xbip_pipe_v3_0_10_viv__parameterized143 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SSET in module xbip_pipe_v3_0_10_viv__parameterized143 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SINIT in module xbip_pipe_v3_0_10_viv__parameterized143 is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 2317.734 ; gain = 608.691 ; free physical = 1955 ; free virtual = 15561
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2326.641 ; gain = 617.598 ; free physical = 1977 ; free virtual = 15582
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvu19p-fsva3824-2-e
+INFO: [Device 21-403] Loading part xcvu19p-fsva3824-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2326.641 ; gain = 617.598 ; free physical = 1976 ; free virtual = 15582
+---------------------------------------------------------------------------------
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter9_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:369]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter8_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:368]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter7_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:367]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter6_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:366]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter5_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:365]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter4_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:364]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter3_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:363]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter2_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:362]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_pp0_iter1_reg_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:346]
+WARNING: [Synth 8-3936] Found unconnected internal register 'zext_ln39_reg_199_reg' and it is trimmed from '7' to '6' bits. [/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/syn/verilog/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v:345]
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:28 ; elapsed = 00:00:23 . Memory (MB): peak = 3139.312 ; gain = 1430.270 ; free physical = 1067 ; free virtual = 14728
+---------------------------------------------------------------------------------
+INFO: [Synth 8-223] decloning instance 'flt_add_dsp:/DSP48E1_BODY.ALIGN_ADD/SUB_DELAY' (delay__parameterized0) to 'flt_add_dsp:/DSP48E1_BODY.ALIGN_ADD/SUB_ADD_IP_DELAY'
+INFO: [Synth 8-223] decloning instance 'grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65/fadd_32ns_32ns_32_3_full_dsp_1_U10/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65/fadd_32ns_32ns_32_3_full_dsp_1_U10/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65/fadd_32ns_32ns_32_3_full_dsp_1_U10/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65/fadd_32ns_32ns_32_3_full_dsp_1_U10/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_INPUT_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1:/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1:/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1:/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'layernorm_fmul_32ns_32ns_32_2_max_dsp_1:/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_INPUT_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'faddfsub_32ns_32ns_32_3_full_dsp_1_U20/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'faddfsub_32ns_32ns_32_3_full_dsp_1_U20/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'faddfsub_32ns_32ns_32_3_full_dsp_1_U20/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'faddfsub_32ns_32ns_32_3_full_dsp_1_U20/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_INPUT_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXTRA_LSB_BIT_DEL' (delay__parameterized0) to 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXTRA_LSB_RND1_DEL'
+INFO: [Synth 8-223] decloning instance 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_INC_DELAY' (delay__parameterized0) to 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_INC_RND1_DELAY'
+INFO: [Synth 8-223] decloning instance 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_IN_DELAY.EXP_IN_DEL' (delay__parameterized27) to 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_RND2_DELAY.EXP_RND_DEL'
+INFO: [Synth 8-223] decloning instance 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_IN_DELAY.EXP_OFF_OP_DEL' (delay__parameterized27) to 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DIV_OP.SPD.OP/ROUND/EXP_RND2_DELAY.EXP_OFF_RND_DEL'
+INFO: [Synth 8-223] decloning instance 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_OVERFLOW' (delay__parameterized0) to 'fdiv_32ns_32ns_32_6_no_dsp_1_U22/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_INPUT_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXTRA_LSB_BIT_DEL' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXTRA_LSB_RND1_DEL'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_INC_DELAY' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_INC_RND1_DELAY'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_IN_DELAY.EXP_IN_DEL' (delay__parameterized27) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_RND2_DELAY.EXP_RND_DEL'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_IN_DELAY.EXP_OFF_OP_DEL' (delay__parameterized27) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/SQRT_OP.SPD.OP/i_mant_calc.ROUND/EXP_RND2_DELAY.EXP_OFF_RND_DEL'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_UNDERFLOW'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_OVERFLOW'
+INFO: [Synth 8-223] decloning instance 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_DIVIDE_BY_ZERO' (delay__parameterized0) to 'fsqrt_32ns_32ns_32_6_no_dsp_1_U23/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip_u/U0/i_synth/DELAY_ACCUM_INPUT_OVERFLOW'
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3840 (col length:120)
+BRAMs: 4320 (col length: RAMB18 480 RAMB36 240)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:45 ; elapsed = 00:00:40 . Memory (MB): peak = 3398.219 ; gain = 1689.176 ; free physical = 773 ; free virtual = 14448
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:45 ; elapsed = 00:00:40 . Memory (MB): peak = 3398.219 ; gain = 1689.176 ; free physical = 773 ; free virtual = 14448
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:46 ; elapsed = 00:00:41 . Memory (MB): peak = 3398.219 ; gain = 1689.176 ; free physical = 775 ; free virtual = 14451
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 720 ; free virtual = 14397
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 720 ; free virtual = 14397
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 715 ; free virtual = 14392
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 715 ; free virtual = 14392
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 715 ; free virtual = 14392
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 715 ; free virtual = 14392
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------------------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                         | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------------------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|dsp48e1_wrapper_159                 | Dynamic      | -      | -      | -      | -      | 40     | -    | -    | -    | -    | 0     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized0_127 | C+A*B        | 24     | 16     | 35     | -      | 35     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized1_39  | A*B          | 24     | 17     | -      | -      | 41     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized2_40  | PCIN>>17+A*B | 0      | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized3_37  | PCIN+A:B+C   | 22     | 0      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper                     | Dynamic      | -      | -      | -      | -      | 40     | -    | -    | -    | -    | 0     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized0     | C+A*B        | 24     | 16     | 35     | -      | 35     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized1     | A*B          | 24     | 17     | -      | -      | 41     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized2     | PCIN>>17+A*B | 0      | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|dsp48e1_wrapper__parameterized3     | PCIN+A:B+C   | 22     | 0      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------------------------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |DSP48E1 |    10|
+|2     |LUT1    |    72|
+|3     |LUT2    |   256|
+|4     |LUT3    |  1160|
+|5     |LUT4    |   237|
+|6     |LUT5    |   227|
+|7     |LUT6    |   319|
+|8     |MUXCY   |  1229|
+|9     |SRL16E  |    30|
+|10    |XORCY   |  1105|
+|11    |FDE     |     6|
+|12    |FDRE    |  1304|
+|13    |FDSE    |    20|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 716 ; free virtual = 14392
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1162 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.031 ; gain = 1763.988 ; free physical = 716 ; free virtual = 14392
+Synthesis Optimization Complete : Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3473.039 ; gain = 1763.988 ; free physical = 716 ; free virtual = 14392
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3491.844 ; gain = 0.000 ; free physical = 851 ; free virtual = 14528
+INFO: [Netlist 29-17] Analyzing 2350 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3860.094 ; gain = 0.000 ; free physical = 483 ; free virtual = 14197
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 218 instances were transformed.
+  (CARRY4) => CARRY8: 202 instances
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 10 instances
+  FDE => FDRE: 6 instances
+
+Synth Design complete | Checksum: 492c4d0e
+INFO: [Common 17-83] Releasing license: Synthesis
+101 Infos, 111 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:58 ; elapsed = 00:00:49 . Memory (MB): peak = 3860.129 ; gain = 2151.086 ; free physical = 474 ; free virtual = 14188
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3456.207; main = 3456.207; forked = 402.039
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4356.703; main = 3860.098; forked = 958.480
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvu19p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu19p'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.4 . Memory (MB): peak = 4271.816 ; gain = 158.250 ; free physical = 338 ; free virtual = 13901
+
+Starting Cache Timing Information Task
+Ending Cache Timing Information Task | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4271.816 ; gain = 0.000 ; free physical = 338 ; free virtual = 13901
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 299 ; free virtual = 13751
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 299 ; free virtual = 13751
+Phase 1 Initialization | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 299 ; free virtual = 13751
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.3 ; elapsed = 00:00:00.08 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.09 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+Phase 2 Timer Update And Timing Data Collection | Checksum: 15c62cac9
+
+Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.09 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 2 inverter(s) to 18 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 22001316c
+
+Time (s): cpu = 00:00:00.48 ; elapsed = 00:00:00.15 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+Retarget | Checksum: 22001316c
+INFO: [Opt 31-389] Phase Retarget created 50 cells and removed 56 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 25b3b6b62
+
+Time (s): cpu = 00:00:00.5 ; elapsed = 00:00:00.17 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+Constant propagation | Checksum: 25b3b6b62
+INFO: [Opt 31-389] Phase Constant propagation created 31 cells and removed 41 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+Phase 5 Sweep | Checksum: 2382aedf9
+
+Time (s): cpu = 00:00:00.56 ; elapsed = 00:00:00.24 . Memory (MB): peak = 4426.691 ; gain = 0.000 ; free physical = 300 ; free virtual = 13752
+Sweep | Checksum: 2382aedf9
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 30 cells
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+Phase 6 BUFG optimization | Checksum: 2382aedf9
+
+Time (s): cpu = 00:00:00.58 ; elapsed = 00:00:00.25 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13752
+BUFG optimization | Checksum: 2382aedf9
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 2382aedf9
+
+Time (s): cpu = 00:00:00.58 ; elapsed = 00:00:00.26 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13752
+Shift Register Optimization | Checksum: 2382aedf9
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 2382aedf9
+
+Time (s): cpu = 00:00:00.6 ; elapsed = 00:00:00.27 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13752
+Post Processing Netlist | Checksum: 2382aedf9
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00.79 ; elapsed = 00:00:00.36 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13751
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 299 ; free virtual = 13751
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00.79 ; elapsed = 00:00:00.36 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13751
+Phase 9 Finalization | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00.79 ; elapsed = 00:00:00.37 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13751
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              50  |              56  |                                              0  |
+|  Constant propagation         |              31  |              41  |                                              0  |
+|  Sweep                        |               0  |              30  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00.79 ; elapsed = 00:00:00.37 . Memory (MB): peak = 4458.707 ; gain = 32.016 ; free physical = 299 ; free virtual = 13751
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 300 ; free virtual = 13751
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 300 ; free virtual = 13751
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 300 ; free virtual = 13751
+Ending Netlist Obfuscation Task | Checksum: 19c24c834
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 300 ; free virtual = 13751
+INFO: [Common 17-83] Releasing license: Implementation
+124 Infos, 112 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvu19p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu19p'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 284 ; free virtual = 13734
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 11fef8ec5
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 284 ; free virtual = 13734
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4458.707 ; gain = 0.000 ; free physical = 284 ; free virtual = 13734
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 13c50e6e2
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 5273.746 ; gain = 815.039 ; free physical = 282 ; free virtual = 13034
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 20eba14ec
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:16 . Memory (MB): peak = 6208.461 ; gain = 1749.754 ; free physical = 194 ; free virtual = 12217
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 20eba14ec
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:16 . Memory (MB): peak = 6208.461 ; gain = 1749.754 ; free physical = 194 ; free virtual = 12217
+Phase 1 Placer Initialization | Checksum: 20eba14ec
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:17 . Memory (MB): peak = 6208.461 ; gain = 1749.754 ; free physical = 194 ; free virtual = 12217
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+
+Phase 2.1.1 Partition Driven Placement
+
+Phase 2.1.1.1 PBP: Partition Driven Placement
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 1d10130f5
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 6240.477 ; gain = 1781.770 ; free physical = 309 ; free virtual = 12086
+
+Phase 2.1.1.2 PBP: Clock Region Placement
+INFO: [Place 30-3164] Check ILP status : ILP-based clock placer is skipped.
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 1d10130f5
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 6240.477 ; gain = 1781.770 ; free physical = 309 ; free virtual = 12086
+
+Phase 2.1.1.3 PBP: Compute Congestion
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 1d10130f5
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:29 . Memory (MB): peak = 6321.625 ; gain = 1862.918 ; free physical = 328 ; free virtual = 11978
+
+Phase 2.1.1.4 PBP: UpdateTiming
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 1976d0282
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:29 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 329 ; free virtual = 11979
+
+Phase 2.1.1.5 PBP: Add part constraints
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 1976d0282
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:29 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 329 ; free virtual = 11979
+Phase 2.1.1 Partition Driven Placement | Checksum: 1976d0282
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:29 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 329 ; free virtual = 11979
+Phase 2.1 Floorplanning | Checksum: 14d0d32f2
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:30 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 329 ; free virtual = 11979
+
+Phase 2.2 Physical Synthesis After Floorplan
+INFO: [Physopt 32-670] No setup violation found.  PSIP Post Floorplan SLR Replication was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6353.641 ; gain = 0.000 ; free physical = 309 ; free virtual = 11961
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                         |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|  PSIP Post Floorplan SLR Replication  |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Total                                |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.2 Physical Synthesis After Floorplan | Checksum: 14d0d32f2
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:30 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 309 ; free virtual = 11961
+
+Phase 2.3 Update Timing before SLR Path Opt
+Phase 2.3 Update Timing before SLR Path Opt | Checksum: 14d0d32f2
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:30 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 309 ; free virtual = 11961
+
+Phase 2.4 Post-Processing in Floorplanning
+Phase 2.4 Post-Processing in Floorplanning | Checksum: 14d0d32f2
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:30 . Memory (MB): peak = 6353.641 ; gain = 1894.934 ; free physical = 309 ; free virtual = 11961
+
+Phase 2.5 Global Place Phase1
+Phase 2.5 Global Place Phase1 | Checksum: 262e463fc
+
+Time (s): cpu = 00:02:14 ; elapsed = 00:01:00 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 334 ; free virtual = 10759
+
+Phase 2.6 Global Place Phase2
+
+Phase 2.6.1 UpdateTiming Before Physical Synthesis
+Phase 2.6.1 UpdateTiming Before Physical Synthesis | Checksum: 262e463fc
+
+Time (s): cpu = 00:02:15 ; elapsed = 00:01:00 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 334 ; free virtual = 10759
+
+Phase 2.6.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 245 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 116 nets or LUTs. Breaked 0 LUT, combined 116 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-670] No setup violation found.  Equivalent Driver Rewiring was not performed.
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 7759.641 ; gain = 0.000 ; free physical = 325 ; free virtual = 10752
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            116  |                   116  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            116  |                   116  |           0  |           4  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.6.2 Physical Synthesis In Placer | Checksum: 266f2edc1
+
+Time (s): cpu = 00:02:16 ; elapsed = 00:01:01 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 324 ; free virtual = 10751
+Phase 2.6 Global Place Phase2 | Checksum: 217b0467b
+
+Time (s): cpu = 00:03:29 ; elapsed = 00:01:24 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 354 ; free virtual = 10823
+Phase 2 Global Placement | Checksum: 217b0467b
+
+Time (s): cpu = 00:03:29 ; elapsed = 00:01:24 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 354 ; free virtual = 10823
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 200f293b8
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:36 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 360 ; free virtual = 10830
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 2c9219624
+
+Time (s): cpu = 00:04:07 ; elapsed = 00:01:37 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 359 ; free virtual = 10829
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 2e126558c
+
+Time (s): cpu = 00:04:42 ; elapsed = 00:01:48 . Memory (MB): peak = 7759.641 ; gain = 3300.934 ; free physical = 362 ; free virtual = 10832
+
+Phase 3.3.2 Slice Area Swap
+
+Phase 3.3.2.1 Slice Area Swap Initial
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 2e29f142f
+
+Time (s): cpu = 00:04:43 ; elapsed = 00:01:49 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 292 ; free virtual = 10718
+Phase 3.3.2 Slice Area Swap | Checksum: 2d8c7432e
+
+Time (s): cpu = 00:04:44 ; elapsed = 00:01:50 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 289 ; free virtual = 10715
+Phase 3.3 Small Shape DP | Checksum: 2662e5654
+
+Time (s): cpu = 00:04:45 ; elapsed = 00:01:50 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 289 ; free virtual = 10715
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 28396a424
+
+Time (s): cpu = 00:04:45 ; elapsed = 00:01:50 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 289 ; free virtual = 10715
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 28f74f383
+
+Time (s): cpu = 00:04:45 ; elapsed = 00:01:50 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 290 ; free virtual = 10715
+Phase 3 Detail Placement | Checksum: 28f74f383
+
+Time (s): cpu = 00:04:45 ; elapsed = 00:01:50 . Memory (MB): peak = 7879.648 ; gain = 3420.941 ; free physical = 290 ; free virtual = 10715
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 356f6398f
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=2.333 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 26aae46c2
+
+Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.2 . Memory (MB): peak = 7911.664 ; gain = 0.000 ; free physical = 277 ; free virtual = 10703
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 2d7803fd1
+
+Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.26 . Memory (MB): peak = 7911.664 ; gain = 0.000 ; free physical = 277 ; free virtual = 10703
+Phase 4.1.1.1 BUFG Insertion | Checksum: 356f6398f
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10701
+
+Phase 4.1.1.2 BUFG Replication
+INFO: [Place 46-63] BUFG replication identified 0 candidate nets: Replicated nets: 0, Replicated BUFGs: 0, Replicated BUFG Driver: 0, moved BUFGs: 0, Skipped due to Placement / Routing Conflict: 0, Skipped due to Timing: 0, Skipped due to constraints: 0
+Phase 4.1.1.2 BUFG Replication | Checksum: 356f6398f
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10702
+
+Phase 4.1.1.3 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=2.333. For the most accurate timing information please run report_timing.
+Phase 4.1.1.3 Post Placement Timing Optimization | Checksum: 2a2884132
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10702
+
+Phase 4.1.1.4 Replication
+INFO: [Place 46-19] Post Replication Timing Summary WNS=2.333. For the most accurate timing information please run report_timing.
+Phase 4.1.1.4 Replication | Checksum: 2a2884132
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10702
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10702
+Phase 4.1 Post Commit Optimization | Checksum: 2a2884132
+
+Time (s): cpu = 00:05:24 ; elapsed = 00:02:04 . Memory (MB): peak = 7911.664 ; gain = 3452.957 ; free physical = 276 ; free virtual = 10702
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 2a2884132
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR0:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR1:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR2:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+SLR3:
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 2a2884132
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+Phase 4.3 Placer Reporting | Checksum: 2a2884132
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 7943.680 ; gain = 0.000 ; free physical = 259 ; free virtual = 10695
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 219a59781
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+Ending Placer Task | Checksum: 1d2685cb1
+
+Time (s): cpu = 00:06:39 ; elapsed = 00:02:55 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 259 ; free virtual = 10695
+158 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:06:45 ; elapsed = 00:02:58 . Memory (MB): peak = 7943.680 ; gain = 3484.973 ; free physical = 260 ; free virtual = 10696
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvu19p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu19p'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 81f6d7f0 ConstDB: 0 ShapeSum: 69eb3075 RouteDB: e686544c
+Nodegraph reading from file.  Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 7943.680 ; gain = 0.000 ; free physical = 351 ; free virtual = 10754
+WARNING: [Route 35-197] Clock port "ap_clk" does not have an associated HD.CLK_SRC. Without this constraint, timing analysis may not be accurate and upstream checks cannot be done to ensure correct clock placement.
+WARNING: [Route 35-198] Port "ap_rst" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "ap_rst". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "ap_start" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "ap_start". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[23]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[23]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[24]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[24]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[25]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[25]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[29]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[29]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[26]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[26]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[28]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[28]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[31]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[31]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[26]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[26]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[30]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[30]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[29]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[29]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[25]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[25]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[24]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[24]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[23]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[23]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[27]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[27]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[30]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[30]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[31]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[31]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[28]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[28]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[27]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[27]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[20]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[20]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[22]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[22]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "input_r_q0[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "input_r_q0[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[31]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[31]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[22]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[22]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[20]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[20]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[30]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[30]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[29]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[29]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[28]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[28]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[27]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[27]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[26]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[26]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[25]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[25]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[24]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[24]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[23]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[23]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[20]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[20]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[22]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[22]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gamma_q0[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gamma_q0[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "beta_q0[7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "beta_q0[7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+Post Restoration Checksum: NetGraph: faa4a04e | NumContArr: a2756df2 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 3226c037a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 7943.680 ; gain = 0.000 ; free physical = 331 ; free virtual = 10731
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 3226c037a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 7943.680 ; gain = 0.000 ; free physical = 331 ; free virtual = 10731
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 3226c037a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 7943.680 ; gain = 0.000 ; free physical = 331 ; free virtual = 10731
+
+Phase 2.3 Global Clock Net Routing
+Phase 2.3 Global Clock Net Routing | Checksum: 3226c037a
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:16 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 245 ; free virtual = 10494
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 289f79fa3
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:17 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 246 ; free virtual = 10496
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=2.545  | TNS=0.000  | WHS=0.018  | THS=0.000  |
+
+
+Phase 2.5 Soft Constraint Pins - Fast Budgeting
+Phase 2.5 Soft Constraint Pins - Fast Budgeting | Checksum: 2f9543250
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:17 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 245 ; free virtual = 10495
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 3703
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 3334
+  Number of Partially Routed Nets     = 369
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 2f9543250
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:20 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 236 ; free virtual = 10486
+
+Phase 3 Global Routing
+
+Phase 3.1 SLL Assignment
+Number SLLs per Column: 1440
+Estimated SLL Demand Per Column: 
+  SLR [2-3]        0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)  Demand:     0 Available: 23040 Utilization(%): 0.00
+  SLR [1-2]        0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)  Demand:     0 Available: 23040 Utilization(%): 0.00
+  SLR [0-1]        0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)     0 (  0%)  Demand:     0 Available: 23040 Utilization(%): 0.00
+Phase 3.1 SLL Assignment | Checksum: 2f9543250
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:21 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 235 ; free virtual = 10484
+Phase 3 Global Routing | Checksum: 2f9543250
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:21 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 235 ; free virtual = 10484
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 2b5c989e5
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:24 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 420 ; free virtual = 10616
+Phase 4 Initial Routing | Checksum: 23ac7ccdd
+
+Time (s): cpu = 00:00:56 ; elapsed = 00:00:24 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 420 ; free virtual = 10616
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 515
+ Number of Nodes with overlaps = 25
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.960  | TNS=0.000  | WHS=0.043  | THS=0.000  |
+
+Phase 5.1 Global Iteration 0 | Checksum: 2e94d41b9
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+
+Phase 5.2 Additional Iteration for Hold
+Phase 5.2 Additional Iteration for Hold | Checksum: 2dbfb2e8d
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+Phase 5 Rip-up And Reroute | Checksum: 2dbfb2e8d
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+Phase 6.1 Delay CleanUp | Checksum: 2dbfb2e8d
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 2dbfb2e8d
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+Phase 6 Delay and Skew Optimization | Checksum: 2dbfb2e8d
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.960  | TNS=0.000  | WHS=0.043  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+Phase 7 Post Hold Fix | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:27 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10616
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.00822125 %
+  Global Horizontal Routing Utilization  = 0.0146575 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Phase 11 Resolve XTalk
+Phase 11 Resolve XTalk | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Phase 12 Post Process Routing
+Phase 12 Post Process Routing | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Phase 13 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=1.960  | TNS=0.000  | WHS=0.043  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 13 Post Router Timing | Checksum: 2bd04941f
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+Total Elapsed time in route_design: 28.08 secs
+
+Phase 14 Post-Route Event Processing
+Phase 14 Post-Route Event Processing | Checksum: 1a91ba432
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 1a91ba432
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:28 . Memory (MB): peak = 8539.188 ; gain = 595.508 ; free physical = 419 ; free virtual = 10615
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+167 Infos, 213 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:07 ; elapsed = 00:00:29 . Memory (MB): peak = 8539.195 ; gain = 595.516 ; free physical = 419 ; free virtual = 10615
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "ap_clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 376 ; free virtual = 10576
+Wrote PlaceDB: Time (s): cpu = 00:00:00.3 ; elapsed = 00:00:00.09 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 370 ; free virtual = 10574
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 370 ; free virtual = 10574
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.06 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 369 ; free virtual = 10575
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 368 ; free virtual = 10576
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 367 ; free virtual = 10576
+Write Physdb Complete: Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.17 . Memory (MB): peak = 8539.195 ; gain = 0.000 ; free physical = 367 ; free virtual = 10576
+INFO: [Common 17-1381] The checkpoint '/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/pipeline_runs/run_l1aw1wd7/baseline_routed.dcp' has been generated.
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Fri Oct  9 13:29:58 2026...

@@ -153,15 +153,6 @@ extern "C" {
 }
 # 2 "<built-in>" 2
 # 1 "src/kernel.cpp" 2
-# 1 "src/kernel.h" 1
-
-
-
-
-
-
-__attribute__((sdx_kernel("softmax", 0))) void softmax(const float in[128], float out[128]);
-# 2 "src/kernel.cpp" 2
 # 1 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_math.h" 1
 # 26 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_math.h"
 # 1 "/opt/Xilinx/2025.1/Vitis/tps/lnx64/gcc-8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../include/c++/8.3.0/cmath" 1 3
@@ -30928,187 +30919,50 @@ namespace hls {
     uint32_t logb(uint32_t);
 
 };
-# 3 "src/kernel.cpp" 2
-# 1 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream.h" 1
-# 12 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream.h"
-# 1 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream_39.h" 1
-# 23 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream_39.h"
-namespace hls {
-# 49 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream_39.h"
-template<typename __STREAM_T__, int DEPTH=0>
-class stream;
+# 2 "src/kernel.cpp" 2
 
-template<typename __STREAM_T__>
-class stream<__STREAM_T__, 0>
-{
-  public:
-    using value_type = __STREAM_T__;
+__attribute__((sdx_kernel("layernorm", 0))) void layernorm(
+    const float input[64],
+    const float gamma[64],
+    const float beta[64],
+    float output[64]
+) {
+#line 25 "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/scripts/run_hls.tcl"
+#pragma HLSDIRECTIVE TOP name=layernorm
+# 8 "src/kernel.cpp"
 
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream() {
+#pragma HLS INTERFACE ap_memory port=input
+#pragma HLS INTERFACE ap_memory port=gamma
+#pragma HLS INTERFACE ap_memory port=beta
+#pragma HLS INTERFACE ap_memory port=output
+#pragma HLS INTERFACE ap_ctrl_hs port=return
+
+ const int N = 64;
+    const float EPSILON = 1e-5f;
+
+    float sum = 0.0f;
+
+SUM_LOOP:
+    for (int i = 0; i < N; ++i) {
+        sum += input[i];
     }
 
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream(const char* name) {
-      (void)(name);
+    const float mean = sum / float(N);
+
+    float squared_sum = 0.0f;
+
+VARIANCE_LOOP:
+    for (int i = 0; i < N; ++i) {
+        const float difference = input[i] - mean;
+        squared_sum += difference * difference;
     }
 
+    const float variance = squared_sum / float(N);
+    const float inverse_std = 1.0f / hls::sqrtf(variance + EPSILON);
 
-  private:
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream(const stream< __STREAM_T__ >& chn):V(chn.V) {
+NORMALIZE_LOOP:
+    for (int i = 0; i < N; ++i) {
+        output[i] =
+            (input[i] - mean) * inverse_std * gamma[i] + beta[i];
     }
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream& operator= (const stream< __STREAM_T__ >& chn) {
-        V = chn.V;
-        return *this;
-    }
-
-  public:
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) void operator >> (__STREAM_T__& rdata) {
-        read(rdata);
-    }
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) void operator << (const __STREAM_T__& wdata) {
-        write(wdata);
-    }
-
-
-  public:
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) bool empty() const {
-        return !__fpga_fifo_not_empty(&V);
-    }
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) bool full() const {
-        return !__fpga_fifo_not_full(&V);
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) void read(__STREAM_T__& dout) {
-        __fpga_fifo_pop(&V, &dout);
-    }
-
-
-    inline __attribute__((noinline)) __attribute__((nodebug)) bool read_dep(__STREAM_T__& dout, volatile bool flag) {
-        __fpga_fifo_pop(&V, &dout);
-        return flag;
-    }
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) __STREAM_T__ read() {
-        __STREAM_T__ tmp;
-        read(tmp);
-        return tmp;
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) bool read_nb(__STREAM_T__& dout) {
-        __STREAM_T__ tmp;
-
-        if (__fpga_fifo_nb_pop(&V, &tmp)) {
-            dout = tmp;
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) void write(const __STREAM_T__& din) {
-        __fpga_fifo_push(&V, &din);
-    }
-
-
-    inline __attribute__((noinline)) __attribute__((nodebug)) bool write_dep(const __STREAM_T__& din, volatile bool flag) {
-        __fpga_fifo_push(&V, &din);
-        return flag;
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) bool write_nb(const __STREAM_T__& din) {
-        return __fpga_fifo_nb_push(&V, &din);
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) unsigned size() const {
-        return __fpga_fifo_size(&V);
-    }
-
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) unsigned capacity() const {
-        return __fpga_fifo_capacity(&V);
-    }
-
-
-    void set_name(const char* name) { (void)(name); }
-
-  public:
-    __STREAM_T__ V __attribute__((no_ctor));
-};
-
-template<typename __STREAM_T__, int DEPTH>
-class stream : public stream<__STREAM_T__, 0> {
-  public:
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream() {
-#pragma HLS stream variable=this depth=DEPTH
- }
-
-    inline __attribute__((always_inline)) __attribute__((nodebug)) stream(const char* name) {
-#pragma HLS stream variable=this depth=DEPTH
- (void)(name);
-    }
-};
-}
-# 13 "/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_stream.h" 2
-# 4 "src/kernel.cpp" 2
-
-
-
-void load_input(const float in[128], float local_in[128]) {
-    VITIS_LOOP_8_1: for(int i = 0; i < 128; i++) {
-#pragma HLS pipeline II=1
- local_in[i] = in[i];
-    }
-}
-
-void compute_stats(float local_in[128], float &mean, float &var) {
-#pragma HLS array_partition variable=local_in complete
- float sum = 0.0f;
-    float sum_sq = 0.0f;
-
-    VITIS_LOOP_19_1: for (int i = 0; i < 128; i++) {
-#pragma HLS pipeline II=1
- float val = local_in[i];
-        sum += val;
-        sum_sq += val * val;
-    }
-    mean = sum / 128;
-    var = (sum_sq / 128) - (mean * mean);
-}
-
-void normalize_and_store(float local_in[128], float out[128], float mean, float var) {
-#pragma HLS array_partition variable=local_in complete
- float inv_std = 1.0f / hls::sqrt(var + 1e-5f);
-    VITIS_LOOP_32_1: for (int i = 0; i < 128; i++) {
-#pragma HLS pipeline II=1
- out[i] = (local_in[i] - mean) * inv_std;
-    }
-}
-
-__attribute__((sdx_kernel("softmax", 0))) void softmax(const float in[128], float out[128]) {
-#line 11 "/home/keval/agentic_hls/scripts/run_hls.tcl"
-#pragma HLSDIRECTIVE TOP name=softmax
-# 38 "src/kernel.cpp"
-
-#pragma HLS interface m_axi port=in offset=slave bundle=gmem0
-#pragma HLS interface m_axi port=out offset=slave bundle=gmem0
-#pragma HLS interface s_axilite port=return
-
- float local_in[128];
-#pragma HLS array_partition variable=local_in complete
-
- float mean, var;
-
-#pragma HLS dataflow
- load_input(in, local_in);
-    compute_stats(local_in, mean, var);
-    normalize_and_store(local_in, out, mean, var);
 }

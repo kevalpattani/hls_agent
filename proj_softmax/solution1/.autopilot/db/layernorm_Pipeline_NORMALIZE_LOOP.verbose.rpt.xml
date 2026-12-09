@@ -1,0 +1,169 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'layernorm_Pipeline_NORMALIZE_LOOP'" level="0">
+<item name = "Date">Fri Oct  9 13:25:23 2026
+</item>
+<item name = "Version">2025.1 (Build 6135595 on May 21 2025)</item>
+<item name = "Project">proj_softmax</item>
+<item name = "Solution">solution1 (Vivado IP Flow Target)</item>
+<item name = "Product family">virtexuplus</item>
+<item name = "Target device">xcvu19p-fsva3824-2-e</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00 ns, 6.848 ns, 2.70 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">75, 75, 0.750 us, 0.750 us, 65, 65, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- NORMALIZE_LOOP">73, 73, 11, 1, 1, 64, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 31, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, 5, 305, 303, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 36, -</column>
+<column name="Register">-, -, 195, 32, -</column>
+<specialColumn name="Available SLR">1080, 960, 2042880, 1021440, 80</specialColumn>
+<specialColumn name="Utilization SLR (%)">0, ~0, ~0, ~0, 0</specialColumn>
+<specialColumn name="Available">4320, 3840, 8171520, 4085760, 320</specialColumn>
+<specialColumn name="Utilization (%)">0, ~0, ~0, ~0, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="fadd_32ns_32ns_32_3_full_dsp_1_U10">fadd_32ns_32ns_32_3_full_dsp_1, 0, 2, 177, 226, 0</column>
+<column name="fmul_32ns_32ns_32_2_max_dsp_1_U12">fmul_32ns_32ns_32_2_max_dsp_1, 0, 3, 128, 77, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="add_ln39_fu_142_p2">+, 0, 0, 14, 7, 1</column>
+<column name="icmp_ln39_fu_136_p2">icmp, 0, 0, 15, 7, 8</column>
+<column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_done_int">9, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_i">9, 2, 7, 14</column>
+<column name="i_2_fu_44">9, 2, 7, 14</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter10">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter4">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter5">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter6">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter7">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter8">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter9">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter4_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter5_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter6_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter7_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter8_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter9_reg">1, 0, 1, 0</column>
+<column name="i_2_fu_44">7, 0, 7, 0</column>
+<column name="mul1_reg_221">32, 0, 32, 0</column>
+<column name="mul2_reg_236">32, 0, 32, 0</column>
+<column name="sub_reg_216">32, 0, 32, 0</column>
+<column name="zext_ln39_reg_199">7, 0, 64, 57</column>
+<column name="zext_ln39_reg_199">64, 32, 64, 57</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_79_p_din0">out, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_79_p_din1">out, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_79_p_opcode">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_79_p_dout0">in, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_79_p_ce">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_84_p_din0">out, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_84_p_din1">out, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_84_p_dout0">in, 32, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="grp_fu_84_p_ce">out, 1, ap_ctrl_hs, layernorm_Pipeline_NORMALIZE_LOOP, return value</column>
+<column name="input_r_address0">out, 6, ap_memory, input_r, array</column>
+<column name="input_r_ce0">out, 1, ap_memory, input_r, array</column>
+<column name="input_r_q0">in, 32, ap_memory, input_r, array</column>
+<column name="mean">in, 32, ap_none, mean, scalar</column>
+<column name="inverse_std">in, 32, ap_none, inverse_std, scalar</column>
+<column name="gamma_address0">out, 6, ap_memory, gamma, array</column>
+<column name="gamma_ce0">out, 1, ap_memory, gamma, array</column>
+<column name="gamma_q0">in, 32, ap_memory, gamma, array</column>
+<column name="beta_address0">out, 6, ap_memory, beta, array</column>
+<column name="beta_ce0">out, 1, ap_memory, beta, array</column>
+<column name="beta_q0">in, 32, ap_memory, beta, array</column>
+<column name="output_r_address0">out, 6, ap_memory, output_r, array</column>
+<column name="output_r_ce0">out, 1, ap_memory, output_r, array</column>
+<column name="output_r_we0">out, 1, ap_memory, output_r, array</column>
+<column name="output_r_d0">out, 32, ap_memory, output_r, array</column>
+</table>
+</item>
+</section>
+</profile>

@@ -1,0 +1,77 @@
+2026-10-13 16:48:10,119 INFO Using the deterministic telemetry policy; specify --policy llm and --model for LLM decisions
+2026-10-13 16:48:10,684 INFO Connected rapidwright MCP with 2 tools
+2026-10-13 16:48:11,035 INFO Connected vivado MCP with 2 tools
+2026-10-13 16:48:11,385 INFO Connected custom MCP with 2 tools
+2026-10-13 16:48:11,390 INFO Assessing baseline /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/final_optimized_repeat.dcp; hold repair disabled
+2026-10-13 16:48:11,390 INFO Baseline reports and Vivado progress will be saved in /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/baseline-c9b23f919a8e
+2026-10-13 16:48:11,390 WARNING Explicit benchmark input minimum arrival = 0.2 ns. This changes the interface timing model; it is not a physical optimization or a board timing measurement.
+2026-10-13 16:48:41,424 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/baseline-c9b23f919a8e/process.log
+2026-10-13 16:49:11,454 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/baseline-c9b23f919a8e/process.log
+2026-10-13 16:49:41,471 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/baseline-c9b23f919a8e/process.log
+2026-10-13 16:49:45,976 INFO Hold diagnosis (original): input paths=0; output paths=0; register paths=0; worst register hold=0.044 ns; truncated=0
+2026-10-13 16:49:45,976 INFO Hold diagnosis (final): input paths=0; output paths=0; register paths=0; worst register hold=0.044 ns; truncated=0
+2026-10-13 16:49:45,978 INFO Baseline evidence: WNS=0.954 ns; WHS=0.044 ns; hold_failing=0; unconstrained_endpoints=0; blocking_DRC=0; reports=/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/baseline-c9b23f919a8e
+2026-10-13 16:49:45,979 INFO Native binary netlist detected: RapidWright will propose physical actions; Vivado will apply them to the complete source DCP.
+2026-10-13 16:49:45,979 WARNING HIGH_FANOUT_SPLIT is excluded for native binary netlists: logical cloning cannot be replayed by this physical-only backend.
+2026-10-13 16:50:17,836 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-e3562f372c1d/process.log
+2026-10-13 16:50:47,867 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-e3562f372c1d/process.log
+2026-10-13 16:51:17,897 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-e3562f372c1d/process.log
+2026-10-13 16:51:25,772 INFO BANK baseline: WNS 0.9540 ns, WHS 0.0440 ns
+2026-10-13 16:51:55,806 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-98cd45cf5d68/process.log
+2026-10-13 16:52:25,836 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-98cd45cf5d68/process.log
+2026-10-13 16:52:55,865 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-98cd45cf5d68/process.log
+2026-10-13 16:53:30,221 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-12eb916bebc6/process.log
+2026-10-13 16:54:00,251 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-12eb916bebc6/process.log
+2026-10-13 16:54:30,281 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-12eb916bebc6/process.log
+2026-10-13 16:54:35,583 INFO BANK clean-100.000MHz: WNS 0.9540 ns, WHS 0.0440 ns, verified 100.000 MHz
+2026-10-13 16:55:05,616 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6f6d9051ae1f/process.log
+2026-10-13 16:55:35,646 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6f6d9051ae1f/process.log
+2026-10-13 16:56:05,676 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6f6d9051ae1f/process.log
+2026-10-13 16:56:40,238 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-da876fba2dc3/process.log
+2026-10-13 16:57:10,257 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-da876fba2dc3/process.log
+2026-10-13 16:57:40,288 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-da876fba2dc3/process.log
+2026-10-13 16:57:49,907 INFO BANK clean-104.998MHz: WNS 0.4780 ns, WHS 0.0440 ns, verified 104.998 MHz
+2026-10-13 16:58:19,942 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-539dd18d5738/process.log
+2026-10-13 16:58:49,971 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-539dd18d5738/process.log
+2026-10-13 16:59:20,002 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-539dd18d5738/process.log
+2026-10-13 17:00:04,918 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-593f627b2603/process.log
+2026-10-13 17:00:34,949 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-593f627b2603/process.log
+2026-10-13 17:01:04,961 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-593f627b2603/process.log
+2026-10-13 17:01:14,793 INFO BANK clean-109.999MHz: WNS 0.0450 ns, WHS 0.0440 ns, verified 109.999 MHz
+2026-10-13 17:01:44,828 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-7854dc453484/process.log
+2026-10-13 17:02:14,859 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-7854dc453484/process.log
+2026-10-13 17:02:44,889 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-7854dc453484/process.log
+2026-10-13 17:03:23,880 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-7cf0b0be6d02/process.log
+2026-10-13 17:03:53,911 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-7cf0b0be6d02/process.log
+2026-10-13 17:04:23,941 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-7cf0b0be6d02/process.log
+2026-10-13 17:04:33,377 INFO SWEEP 114.995 MHz rejected: Setup timing is not clean at the actual trial period
+2026-10-13 17:05:03,411 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-3425c3f4d26d/process.log
+2026-10-13 17:05:33,442 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-3425c3f4d26d/process.log
+2026-10-13 17:06:03,472 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-3425c3f4d26d/process.log
+2026-10-13 17:06:41,803 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-80d2fcf627d0/process.log
+2026-10-13 17:07:11,833 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-80d2fcf627d0/process.log
+2026-10-13 17:07:41,863 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-80d2fcf627d0/process.log
+2026-10-13 17:07:49,492 INFO SWEEP 112.486 MHz rejected: Setup timing is not clean at the actual trial period
+2026-10-13 17:08:19,527 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6572474b79ab/process.log
+2026-10-13 17:08:49,557 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6572474b79ab/process.log
+2026-10-13 17:09:19,587 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-6572474b79ab/process.log
+2026-10-13 17:10:00,422 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-fc8a691b864c/process.log
+2026-10-13 17:10:30,443 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-fc8a691b864c/process.log
+2026-10-13 17:11:00,473 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-fc8a691b864c/process.log
+2026-10-13 17:11:10,497 INFO SWEEP 111.235 MHz rejected: Setup timing is not clean at the actual trial period
+2026-10-13 17:11:40,531 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a7027f64da57/process.log
+2026-10-13 17:12:10,561 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a7027f64da57/process.log
+2026-10-13 17:12:40,591 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a7027f64da57/process.log
+2026-10-13 17:13:19,846 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-04620dd03037/process.log
+2026-10-13 17:13:49,875 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-04620dd03037/process.log
+2026-10-13 17:14:19,906 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-04620dd03037/process.log
+2026-10-13 17:14:39,861 INFO SWEEP 110.607 MHz rejected: Setup timing is not clean at the actual trial period
+2026-10-13 17:15:09,894 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a2c5e657763d/process.log
+2026-10-13 17:15:39,924 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a2c5e657763d/process.log
+2026-10-13 17:16:09,955 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/retime-a2c5e657763d/process.log
+2026-10-13 17:16:49,345 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-0b3b5835cdc9/process.log
+2026-10-13 17:17:19,375 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-0b3b5835cdc9/process.log
+2026-10-13 17:17:49,405 INFO Vivado is still running; progress log: /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_164810_ccfadf40/serialized-gate-0b3b5835cdc9/process.log
+2026-10-13 17:18:00,124 INFO BANK clean-110.302MHz: WNS 0.0200 ns, WHS 0.0440 ns, verified 110.302 MHz
+2026-10-13 17:18:00,127 INFO Fmax sweep evidence: {"bracket_width_mhz":0.3050056080771242,"highest_clean_tested_mhz":110.30222810500771,"lowest_failing_tested_mhz":110.60723371308484,"requested_resolution_mhz":0.5,"resolution_met":true,"status":"bracketed"}
+2026-10-13 17:18:00,127 INFO No strict improvement accepted; the baseline remains exported.

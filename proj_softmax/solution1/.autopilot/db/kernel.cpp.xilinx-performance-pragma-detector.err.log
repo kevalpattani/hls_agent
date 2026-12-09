@@ -1,4 +1,4 @@
-In file included from /home/keval/agentic_hls/src/kernel.cpp:2:
+In file included from /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/src/kernel.cpp:1:
 In file included from /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/hls_math.h:1053:
 /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_hotbm_apfixed.h:91:72: error: Invalid Directive: for current device, ROM_1P + LUTRAM is invalid combination for BIND_STORAGE's option 'type + impl'
 #pragma HLS BIND_STORAGE variable=fourth_order_double::sin_cos_K0 type=ROM_1P impl=LUTRAM

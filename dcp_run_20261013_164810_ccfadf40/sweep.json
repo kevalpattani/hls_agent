@@ -1,0 +1,74 @@
+[
+  {
+    "clean": true,
+    "measured_period_ns": 10.0,
+    "mhz": 100.0,
+    "requested_mhz": 100.0,
+    "requested_period_ns": 10.0,
+    "sha256": "b1e3870f07f89e3a04c1bb724863b5f029d89c65dee463c5abc1b04655608e37",
+    "wns": 0.954
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 9.524,
+    "mhz": 104.99790004199917,
+    "requested_mhz": 105.0,
+    "requested_period_ns": 9.524,
+    "sha256": "94706392ea74debb955cf03c4b099aabb8aef29f517b51540c600b41b7a7c0be",
+    "wns": 0.478
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 9.091,
+    "mhz": 109.9989000109999,
+    "requested_mhz": 110.0,
+    "requested_period_ns": 9.091,
+    "sha256": "df4e19a486bb5e453bdf258b64768f71a3a2eec1c6e67a7c761c4b6828d3876a",
+    "wns": 0.045
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 8.696,
+    "mhz": 114.99540018399264,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 115.0,
+    "requested_period_ns": 8.696,
+    "wns": -0.35
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 8.89,
+    "mhz": 112.48593925759279,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 112.49715009749627,
+    "requested_period_ns": 8.89,
+    "wns": -0.156
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 8.99,
+    "mhz": 111.23470522803115,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 111.24241963429634,
+    "requested_period_ns": 8.99,
+    "wns": -0.056
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 9.041,
+    "mhz": 110.60723371308484,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 110.61680261951552,
+    "requested_period_ns": 9.041,
+    "wns": -0.005
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 9.066,
+    "mhz": 110.30222810500771,
+    "requested_mhz": 110.30306686204237,
+    "requested_period_ns": 9.066,
+    "sha256": "dfe171a42eba12ad7974c955a45e39980d95428b1aa88a090f7ea5607bf0f1c0",
+    "wns": 0.02
+  }
+]

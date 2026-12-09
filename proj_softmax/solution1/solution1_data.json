@@ -1,1070 +1,523 @@
 {
-  "Top": "softmax",
-  "RtlTop": "softmax",
+  "Top": "layernorm",
+  "RtlTop": "layernorm",
   "RtlPrefix": "",
-  "RtlSubPrefix": "softmax_",
+  "RtlSubPrefix": "layernorm_",
   "SourceLanguage": "cpp",
   "HostMachineBits": "64",
-  "FunctionProtocol": "ap_ctrl_chain",
+  "FunctionProtocol": "ap_ctrl_hs",
   "ResetStyle": "control",
   "Target": {
-    "Family": "versal",
-    "Device": "xcvc1902",
-    "Package": "-vsva2197",
-    "Speed": "-2MP-e-S",
+    "Family": "virtexuplus",
+    "Device": "xcvu19p",
+    "Package": "-fsva3824",
+    "Speed": "-2-e",
     "Triple": "fpga64-xilinx-none"
   },
   "Args": {
-    "in": {
+    "input": {
       "index": "0",
-      "direction": "inout",
+      "direction": "in",
       "srcType": "float const *",
       "srcSize": "32",
       "hwRefs": [
         {
-          "type": "interface",
-          "interface": "m_axi_gmem0",
-          "name": "",
+          "type": "port",
+          "interface": "input_r_address0",
+          "name": "input_r_address0",
+          "usage": "address",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "input_r_ce0",
+          "name": "input_r_ce0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "input_r_q0",
+          "name": "input_r_q0",
           "usage": "data",
-          "direction": "inout"
-        },
-        {
-          "type": "register",
-          "interface": "s_axi_control",
-          "name": "in_r_1",
-          "usage": "address",
-          "direction": "in"
-        },
-        {
-          "type": "register",
-          "interface": "s_axi_control",
-          "name": "in_r_2",
-          "usage": "address",
           "direction": "in"
         }
       ]
     },
-    "out": {
+    "gamma": {
       "index": "1",
-      "direction": "inout",
+      "direction": "in",
+      "srcType": "float const *",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "gamma_address0",
+          "name": "gamma_address0",
+          "usage": "address",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "gamma_ce0",
+          "name": "gamma_ce0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "gamma_q0",
+          "name": "gamma_q0",
+          "usage": "data",
+          "direction": "in"
+        }
+      ]
+    },
+    "beta": {
+      "index": "2",
+      "direction": "in",
+      "srcType": "float const *",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "beta_address0",
+          "name": "beta_address0",
+          "usage": "address",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "beta_ce0",
+          "name": "beta_ce0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "beta_q0",
+          "name": "beta_q0",
+          "usage": "data",
+          "direction": "in"
+        }
+      ]
+    },
+    "output": {
+      "index": "3",
+      "direction": "out",
       "srcType": "float*",
       "srcSize": "32",
       "hwRefs": [
         {
-          "type": "interface",
-          "interface": "m_axi_gmem0",
-          "name": "",
+          "type": "port",
+          "interface": "output_r_address0",
+          "name": "output_r_address0",
+          "usage": "address",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "output_r_ce0",
+          "name": "output_r_ce0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "output_r_we0",
+          "name": "output_r_we0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "output_r_d0",
+          "name": "output_r_d0",
           "usage": "data",
-          "direction": "inout"
-        },
-        {
-          "type": "register",
-          "interface": "s_axi_control",
-          "name": "out_r_1",
-          "usage": "address",
-          "direction": "in"
-        },
-        {
-          "type": "register",
-          "interface": "s_axi_control",
-          "name": "out_r_2",
-          "usage": "address",
-          "direction": "in"
+          "direction": "out"
         }
       ]
     }
   },
   "HlsSolution": {
-    "FlowTarget": "vitis",
-    "ConfigTcl": [
-      "config_interface -m_axi_latency=64",
-      "config_interface -m_axi_alignment_byte_size=64",
-      "config_interface -m_axi_max_widen_bitwidth=512",
-      "config_interface -default_interface=kernel",
-      "config_rtl -register_reset_num=3"
-    ],
+    "FlowTarget": "vivado",
     "ProfileOption": "0",
     "ProfileType": "none",
-    "KernelName": "softmax"
+    "KernelName": "layernorm"
   },
   "ClockInfo": {
     "ClockName": "ap_clk",
-    "ClockPeriod": "3.33",
-    "Uncertainty": "0.8991",
+    "ClockPeriod": "10",
+    "Uncertainty": "2.7",
     "IsCombinational": "0",
-    "II": "238",
-    "Latency": "583"
+    "II": "366",
+    "Latency": "365"
   },
-  "Xdc": {"OocClocks": ["create_clock -name ap_clk -period 3.330 [get_ports ap_clk]"]},
+  "Xdc": {"OocClocks": ["create_clock -name ap_clk -period 10.000 [get_ports ap_clk]"]},
   "Ipx": {
     "Vendor": "xilinx.com",
     "Library": "hls",
-    "Name": "softmax",
+    "Name": "layernorm",
     "Version": "1.0",
-    "DisplayName": "Softmax",
-    "Revision": "2114818940",
+    "DisplayName": "Layernorm",
+    "Revision": "2114821645",
     "Description": "An IP generated by Vitis HLS",
     "Taxonomy": "\/VITIS_HLS_IP",
     "AutoFamilySupport": "",
-    "ZipFile": "xilinx_com_hls_softmax_1_0.zip"
+    "ZipFile": "xilinx_com_hls_layernorm_1_0.zip"
   },
   "Files": {
     "CSource": ["..\/..\/src\/kernel.cpp"],
-    "TestBench": [
-      "..\/..\/src\/tb_kernel.cpp",
-      "..\/..\/src\/kernel_tb.cpp"
-    ],
+    "TestBench": ["..\/..\/tb\/test_layernorm.cpp"],
     "Vhdl": [
-      "impl\/vhdl\/softmax_compute_mean.vhd",
-      "impl\/vhdl\/softmax_compute_mean_Pipeline_VITIS_LOOP_9_1.vhd",
-      "impl\/vhdl\/softmax_compute_stats.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_16_1.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_17_1.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_19_1.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_22_1.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_23_2.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_25_2.vhd",
-      "impl\/vhdl\/softmax_compute_stats_Pipeline_VITIS_LOOP_29_2.vhd",
-      "impl\/vhdl\/softmax_compute_var.vhd",
-      "impl\/vhdl\/softmax_compute_var_Pipeline_VITIS_LOOP_18_1.vhd",
-      "impl\/vhdl\/softmax_control_s_axi.vhd",
-      "impl\/vhdl\/softmax_entry_proc.vhd",
-      "impl\/vhdl\/softmax_facc_32ns_32ns_1ns_32_3_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fadd_32ns_32ns_32_1_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_faddfsub_32ns_32ns_32_1_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fdiv_32ns_32ns_32_15_no_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fifo_w32_d2_S.vhd",
-      "impl\/vhdl\/softmax_fifo_w32_d3_S.vhd",
-      "impl\/vhdl\/softmax_fifo_w32_d128_A.vhd",
-      "impl\/vhdl\/softmax_fifo_w64_d4_S.vhd",
-      "impl\/vhdl\/softmax_fifo_w64_d5_S.vhd",
-      "impl\/vhdl\/softmax_flow_control_loop_delay_pipe.vhd",
-      "impl\/vhdl\/softmax_flow_control_loop_pipe_sequential_init.vhd",
-      "impl\/vhdl\/softmax_fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fmadd_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fmul_32ns_32ns_32_2_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fsqrt_32ns_32ns_32_15_no_dsp_1.vhd",
-      "impl\/vhdl\/softmax_fsub_32ns_32ns_32_1_primitive_dsp_1.vhd",
-      "impl\/vhdl\/softmax_gmem0_m_axi.vhd",
-      "impl\/vhdl\/softmax_gmem_m_axi.vhd",
-      "impl\/vhdl\/softmax_load_input.vhd",
-      "impl\/vhdl\/softmax_Loop_VITIS_LOOP_42_1_proc.vhd",
-      "impl\/vhdl\/softmax_normalize.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_32_1.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_33_1.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_35_1.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_38_1.vhd",
-      "impl\/vhdl\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_39_1.vhd",
-      "impl\/vhdl\/softmax_normalize_and_write.vhd",
-      "impl\/vhdl\/softmax_normalize_and_write_Pipeline_VITIS_LOOP_33_1.vhd",
-      "impl\/vhdl\/softmax_normalize_Pipeline_VITIS_LOOP_28_1.vhd",
-      "impl\/vhdl\/softmax_softmax_Pipeline_VITIS_LOOP_12_1.vhd",
-      "impl\/vhdl\/softmax_softmax_Pipeline_VITIS_LOOP_19_2.vhd",
-      "impl\/vhdl\/softmax_softmax_Pipeline_VITIS_LOOP_26_3.vhd",
-      "impl\/vhdl\/softmax_sparsemux_257_7_32_1_1.vhd",
-      "impl\/vhdl\/softmax_start_for_compute_stats_U0.vhd",
-      "impl\/vhdl\/softmax.vhd"
+      "impl\/vhdl\/layernorm_fadd_32ns_32ns_32_3_full_dsp_1.vhd",
+      "impl\/vhdl\/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1.vhd",
+      "impl\/vhdl\/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1.vhd",
+      "impl\/vhdl\/layernorm_flow_control_loop_pipe_sequential_init.vhd",
+      "impl\/vhdl\/layernorm_fmul_32ns_32ns_32_2_max_dsp_1.vhd",
+      "impl\/vhdl\/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1.vhd",
+      "impl\/vhdl\/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.vhd",
+      "impl\/vhdl\/layernorm_layernorm_Pipeline_SUM_LOOP.vhd",
+      "impl\/vhdl\/layernorm_layernorm_Pipeline_VARIANCE_LOOP.vhd",
+      "impl\/vhdl\/layernorm.vhd"
     ],
     "Verilog": [
-      "impl\/verilog\/softmax_compute_mean.v",
-      "impl\/verilog\/softmax_compute_mean_Pipeline_VITIS_LOOP_9_1.v",
-      "impl\/verilog\/softmax_compute_stats.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_16_1.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_17_1.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_19_1.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_22_1.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_23_2.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_25_2.v",
-      "impl\/verilog\/softmax_compute_stats_Pipeline_VITIS_LOOP_29_2.v",
-      "impl\/verilog\/softmax_compute_var.v",
-      "impl\/verilog\/softmax_compute_var_Pipeline_VITIS_LOOP_18_1.v",
-      "impl\/verilog\/softmax_control_s_axi.v",
-      "impl\/verilog\/softmax_entry_proc.v",
-      "impl\/verilog\/softmax_facc_32ns_32ns_1ns_32_3_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fadd_32ns_32ns_32_1_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_faddfsub_32ns_32ns_32_1_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fdiv_32ns_32ns_32_15_no_dsp_1.v",
-      "impl\/verilog\/softmax_fifo_w32_d2_S.v",
-      "impl\/verilog\/softmax_fifo_w32_d3_S.v",
-      "impl\/verilog\/softmax_fifo_w32_d128_A.v",
-      "impl\/verilog\/softmax_fifo_w64_d4_S.v",
-      "impl\/verilog\/softmax_fifo_w64_d5_S.v",
-      "impl\/verilog\/softmax_flow_control_loop_delay_pipe.v",
-      "impl\/verilog\/softmax_flow_control_loop_pipe_sequential_init.v",
-      "impl\/verilog\/softmax_fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fmadd_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fmul_32ns_32ns_32_2_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_fsqrt_32ns_32ns_32_15_no_dsp_1.v",
-      "impl\/verilog\/softmax_fsub_32ns_32ns_32_1_primitive_dsp_1.v",
-      "impl\/verilog\/softmax_gmem0_m_axi.v",
-      "impl\/verilog\/softmax_gmem_m_axi.v",
-      "impl\/verilog\/softmax_load_input.v",
-      "impl\/verilog\/softmax_Loop_VITIS_LOOP_42_1_proc.v",
-      "impl\/verilog\/softmax_normalize.v",
-      "impl\/verilog\/softmax_normalize_and_store.v",
-      "impl\/verilog\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_32_1.v",
-      "impl\/verilog\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_33_1.v",
-      "impl\/verilog\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_35_1.v",
-      "impl\/verilog\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_38_1.v",
-      "impl\/verilog\/softmax_normalize_and_store_Pipeline_VITIS_LOOP_39_1.v",
-      "impl\/verilog\/softmax_normalize_and_write.v",
-      "impl\/verilog\/softmax_normalize_and_write_Pipeline_VITIS_LOOP_33_1.v",
-      "impl\/verilog\/softmax_normalize_Pipeline_VITIS_LOOP_28_1.v",
-      "impl\/verilog\/softmax_softmax_Pipeline_VITIS_LOOP_12_1.v",
-      "impl\/verilog\/softmax_softmax_Pipeline_VITIS_LOOP_19_2.v",
-      "impl\/verilog\/softmax_softmax_Pipeline_VITIS_LOOP_26_3.v",
-      "impl\/verilog\/softmax_sparsemux_257_7_32_1_1.v",
-      "impl\/verilog\/softmax_start_for_compute_stats_U0.v",
-      "impl\/verilog\/softmax.v"
-    ],
-    "SwDriver": [
-      "impl\/misc\/drivers\/softmax_v1_0\/data\/softmax.mdd",
-      "impl\/misc\/drivers\/softmax_v1_0\/data\/softmax.tcl",
-      "impl\/misc\/drivers\/softmax_v1_0\/data\/softmax.yaml",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/CMakeLists.txt",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/Makefile",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/xsoftmax.c",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/xsoftmax.h",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/xsoftmax_hw.h",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/xsoftmax_linux.c",
-      "impl\/misc\/drivers\/softmax_v1_0\/src\/xsoftmax_sinit.c"
+      "impl\/verilog\/layernorm_fadd_32ns_32ns_32_3_full_dsp_1.v",
+      "impl\/verilog\/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1.v",
+      "impl\/verilog\/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1.v",
+      "impl\/verilog\/layernorm_flow_control_loop_pipe_sequential_init.v",
+      "impl\/verilog\/layernorm_fmul_32ns_32ns_32_2_max_dsp_1.v",
+      "impl\/verilog\/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1.v",
+      "impl\/verilog\/layernorm_layernorm_Pipeline_NORMALIZE_LOOP.v",
+      "impl\/verilog\/layernorm_layernorm_Pipeline_SUM_LOOP.v",
+      "impl\/verilog\/layernorm_layernorm_Pipeline_VARIANCE_LOOP.v",
+      "impl\/verilog\/layernorm.v"
     ],
     "IpMisc": ["impl\/misc\/logo.png"],
     "Subcore": [
-      "impl\/misc\/softmax_facc_32ns_32ns_1ns_32_3_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fadd_32ns_32ns_32_1_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_faddfsub_32ns_32ns_32_1_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fdiv_32ns_32ns_32_15_no_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fmadd_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fmul_32ns_32ns_32_2_primitive_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fsqrt_32ns_32ns_32_15_no_dsp_1_ip.tcl",
-      "impl\/misc\/softmax_fsub_32ns_32ns_32_1_primitive_dsp_1_ip.tcl"
+      "impl\/misc\/layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip.tcl",
+      "impl\/misc\/layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip.tcl",
+      "impl\/misc\/layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip.tcl",
+      "impl\/misc\/layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip.tcl",
+      "impl\/misc\/layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip.tcl"
     ],
     "CsynthXml": "syn\/report\/csynth.xml",
     "DebugDir": ".debug",
-    "KernelXml": "..\/kernel.xml",
+    "KernelXml": ".autopilot\/db\/kernel.internal.xml",
     "Xo": "",
     "XoHlsDir": "",
-    "ProtoInst": [".debug\/softmax.protoinst"]
+    "ProtoInst": [".debug\/layernorm.protoinst"]
   },
   "SubcoreInfo": {
     "HasXpmMemory": false,
     "HasClockedDsp": false,
     "Ip": [
       {
-        "Name": "softmax_facc_32ns_32ns_1ns_32_3_primitive_dsp_1_ip",
+        "Name": "layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip",
         "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.Add_Sub_Value Add CONFIG.C_Accum_Msb 45 CONFIG.C_Accum_Lsb -45 CONFIG.C_Accum_Input_Msb 45 CONFIG.Has_ACLKEN true CONFIG.Has_ARESETn true CONFIG.Operation_Type Accumulator_Primitive CONFIG.C_Optimization Low_Latency CONFIG.Flow_Control NonBlocking CONFIG.Maximum_Latency false CONFIG.A_Precision_Type Single CONFIG.C_A_Exponent_Width 8 CONFIG.C_A_Fraction_Width 24 CONFIG.Result_Precision_Type Single CONFIG.C_Result_Exponent_Width 8 CONFIG.C_Result_Fraction_Width 24 CONFIG.c_mult_usage Primitive_Usage CONFIG.Has_RESULT_TREADY false CONFIG.c_latency 2 CONFIG.C_Rate 1 CONFIG.Has_A_TLAST true CONFIG.RESULT_TLAST_Behv Pass_A_TLAST"
+        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Add CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 1 CONFIG.c_mult_usage Full_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name layernorm_fadd_32ns_32ns_32_3_full_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Add_Subtract CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
       },
       {
-        "Name": "softmax_fadd_32ns_32ns_32_1_primitive_dsp_1_ip",
+        "Name": "layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip",
         "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Add CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 0 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_fadd_32ns_32ns_32_1_primitive_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken false CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Add_Subtract CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
+        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 1 CONFIG.c_mult_usage Full_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name layernorm_faddfsub_32ns_32ns_32_3_full_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Add_Subtract CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
       },
       {
-        "Name": "softmax_faddfsub_32ns_32ns_32_1_primitive_dsp_1_ip",
+        "Name": "layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip",
         "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 0 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_faddfsub_32ns_32ns_32_1_primitive_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken false CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Add_Subtract CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
+        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 4 CONFIG.c_mult_usage No_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name layernorm_fdiv_32ns_32ns_32_6_no_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Divide CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
       },
       {
-        "Name": "softmax_fdiv_32ns_32ns_32_15_no_dsp_1_ip",
+        "Name": "layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip",
         "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 14 CONFIG.c_mult_usage No_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_fdiv_32ns_32ns_32_15_no_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Divide CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
+        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 0 CONFIG.c_mult_usage Max_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name layernorm_fmul_32ns_32ns_32_2_max_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken false CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Multiply CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
       },
       {
-        "Name": "softmax_fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1_ip",
+        "Name": "layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip",
         "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.Operation_Type Unfused_Multiply_Accumulator CONFIG.Add_Sub_Value Add CONFIG.C_Accum_Msb 45 CONFIG.C_Accum_Lsb -45 CONFIG.C_Accum_Input_Msb 45 CONFIG.Flow_Control NonBlocking CONFIG.Maximum_Latency false CONFIG.Has_ACLKEN true CONFIG.Has_ARESETN true CONFIG.Has_B_TLAST true CONFIG.A_Precision_Type Single CONFIG.C_A_Exponent_Width 8 CONFIG.C_A_Fraction_Width 24 CONFIG.Result_Precision_Type Single CONFIG.C_Result_Exponent_Width 8 CONFIG.C_Result_Fraction_Width 24 CONFIG.c_mult_usage Primitive_Usage CONFIG.Has_RESULT_TREADY false CONFIG.c_latency 2 CONFIG.C_Rate 1 CONFIG.Has_A_TLAST true CONFIG.RESULT_TLAST_Behv Pass_A_TLAST"
-      },
-      {
-        "Name": "softmax_fmadd_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_ip",
-        "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.Operation_Type Unfused_Multiply_Add CONFIG.Add_Sub_Value Add CONFIG.Flow_Control NonBlocking CONFIG.Maximum_Latency false CONFIG.Has_ACLKEN true CONFIG.A_Precision_Type Single CONFIG.C_A_Exponent_Width 8 CONFIG.C_A_Fraction_Width 24 CONFIG.Result_Precision_Type Single CONFIG.C_Result_Exponent_Width 8 CONFIG.C_Result_Fraction_Width 24 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_latency 2 CONFIG.Has_RESULT_TREADY false CONFIG.C_Rate 1"
-      },
-      {
-        "Name": "softmax_fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_ip",
-        "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.Operation_Type Unfused_Multiply_Add CONFIG.Add_Sub_Value Subtract CONFIG.Flow_Control NonBlocking CONFIG.Maximum_Latency false CONFIG.Has_ACLKEN true CONFIG.A_Precision_Type Single CONFIG.C_A_Exponent_Width 8 CONFIG.C_A_Fraction_Width 24 CONFIG.Result_Precision_Type Single CONFIG.C_Result_Exponent_Width 8 CONFIG.C_Result_Fraction_Width 24 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_latency 2 CONFIG.Has_RESULT_TREADY false CONFIG.C_Rate 1"
-      },
-      {
-        "Name": "softmax_fmul_32ns_32ns_32_2_primitive_dsp_1_ip",
-        "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 1 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_fmul_32ns_32ns_32_2_primitive_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Multiply CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
-      },
-      {
-        "Name": "softmax_fsqrt_32ns_32ns_32_15_no_dsp_1_ip",
-        "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 14 CONFIG.c_mult_usage No_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_fsqrt_32ns_32ns_32_15_no_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Square_Root CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
-      },
-      {
-        "Name": "softmax_fsub_32ns_32ns_32_1_primitive_dsp_1_ip",
-        "Vlnv": "xilinx.com:ip:floating_point:7.1",
-        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Subtract CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 0 CONFIG.c_mult_usage Primitive_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name softmax_fsub_32ns_32ns_32_1_primitive_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken false CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Add_Subtract CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
+        "Params": "CONFIG.a_precision_type Single CONFIG.a_tuser_width 1 CONFIG.add_sub_value Both CONFIG.b_tuser_width 1 CONFIG.c_a_exponent_width 8 CONFIG.c_a_fraction_width 24 CONFIG.c_compare_operation Programmable CONFIG.c_has_divide_by_zero false CONFIG.c_has_invalid_op false CONFIG.c_has_overflow false CONFIG.c_has_underflow false CONFIG.c_latency 4 CONFIG.c_mult_usage No_Usage CONFIG.c_optimization Speed_Optimized CONFIG.c_rate 1 CONFIG.c_result_exponent_width 8 CONFIG.c_result_fraction_width 24 CONFIG.component_name layernorm_fsqrt_32ns_32ns_32_6_no_dsp_1_ip CONFIG.flow_control NonBlocking CONFIG.has_a_tlast false CONFIG.has_a_tuser false CONFIG.has_aclken true CONFIG.has_aresetn false CONFIG.has_b_tlast false CONFIG.has_b_tuser false CONFIG.has_operation_tlast false CONFIG.has_operation_tuser false CONFIG.has_result_tready false CONFIG.maximum_latency false CONFIG.operation_tuser_width 1 CONFIG.operation_type Square_Root CONFIG.result_precision_type Single CONFIG.result_tlast_behv Null"
       }
     ]
   },
   "Interfaces": {
-    "s_axi_control": {
-      "type": "axi4lite",
-      "busTypeName": "aximm",
-      "mode": "slave",
-      "dataWidth": "32",
-      "addrWidth": "6",
-      "portPrefix": "s_axi_control_",
-      "paramPrefix": "C_S_AXI_CONTROL_",
-      "ports": [
-        "s_axi_control_ARADDR",
-        "s_axi_control_ARREADY",
-        "s_axi_control_ARVALID",
-        "s_axi_control_AWADDR",
-        "s_axi_control_AWREADY",
-        "s_axi_control_AWVALID",
-        "s_axi_control_BREADY",
-        "s_axi_control_BRESP",
-        "s_axi_control_BVALID",
-        "s_axi_control_RDATA",
-        "s_axi_control_RREADY",
-        "s_axi_control_RRESP",
-        "s_axi_control_RVALID",
-        "s_axi_control_WDATA",
-        "s_axi_control_WREADY",
-        "s_axi_control_WSTRB",
-        "s_axi_control_WVALID"
-      ],
-      "registers": [
-        {
-          "offset": "0x00",
-          "name": "CTRL",
-          "access": "RW",
-          "description": "Control signals",
-          "range": "32",
-          "fields": [
-            {
-              "offset": "0",
-              "width": "1",
-              "name": "AP_START",
-              "access": "RW",
-              "description": "Control signal Register for 'ap_start'."
-            },
-            {
-              "offset": "1",
-              "width": "1",
-              "name": "AP_DONE",
-              "access": "R",
-              "description": "Control signal Register for 'ap_done'."
-            },
-            {
-              "offset": "2",
-              "width": "1",
-              "name": "AP_IDLE",
-              "access": "R",
-              "description": "Control signal Register for 'ap_idle'."
-            },
-            {
-              "offset": "3",
-              "width": "1",
-              "name": "AP_READY",
-              "access": "R",
-              "description": "Control signal Register for 'ap_ready'."
-            },
-            {
-              "offset": "4",
-              "width": "1",
-              "name": "AP_CONTINUE",
-              "access": "R",
-              "description": "Control signal Register for 'ap_continue'."
-            },
-            {
-              "offset": "5",
-              "width": "2",
-              "name": "RESERVED_1",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            },
-            {
-              "offset": "7",
-              "width": "1",
-              "name": "AUTO_RESTART",
-              "access": "RW",
-              "description": "Control signal Register for 'auto_restart'."
-            },
-            {
-              "offset": "8",
-              "width": "1",
-              "name": "RESERVED_2",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            },
-            {
-              "offset": "9",
-              "width": "1",
-              "name": "INTERRUPT",
-              "access": "R",
-              "description": "Control signal Register for 'interrupt'."
-            },
-            {
-              "offset": "10",
-              "width": "22",
-              "name": "RESERVED_3",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            }
-          ]
-        },
-        {
-          "offset": "0x04",
-          "name": "GIER",
-          "access": "RW",
-          "description": "Global Interrupt Enable Register",
-          "range": "32",
-          "fields": [
-            {
-              "offset": "0",
-              "width": "1",
-              "name": "Enable",
-              "access": "RW",
-              "description": "Master enable for the device interrupt output to the system interrupt controller: 0 = Disabled, 1 = Enabled"
-            },
-            {
-              "offset": "1",
-              "width": "31",
-              "name": "RESERVED",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            }
-          ]
-        },
-        {
-          "offset": "0x08",
-          "name": "IP_IER",
-          "access": "RW",
-          "description": "IP Interrupt Enable Register",
-          "range": "32",
-          "fields": [
-            {
-              "offset": "0",
-              "width": "1",
-              "name": "CHAN0_INT_EN",
-              "access": "RW",
-              "description": "Enable Channel 0 (ap_done) Interrupt.  0 = Disabled, 1 = Enabled."
-            },
-            {
-              "offset": "1",
-              "width": "1",
-              "name": "CHAN1_INT_EN",
-              "access": "RW",
-              "description": "Enable Channel 1 (ap_ready) Interrupt.  0 = Disabled, 1 = Enabled."
-            },
-            {
-              "offset": "2",
-              "width": "30",
-              "name": "RESERVED_0",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            }
-          ]
-        },
-        {
-          "offset": "0x0c",
-          "name": "IP_ISR",
-          "access": "RW",
-          "description": "IP Interrupt Status Register",
-          "range": "32",
-          "fields": [
-            {
-              "offset": "0",
-              "width": "1",
-              "name": "CHAN0_INT_ST",
-              "access": "RTOW",
-              "description": "Channel 0 (ap_done) Interrupt Status. 0 = No Channel 0 interrupt, 1 = Channel 0 interrupt."
-            },
-            {
-              "offset": "1",
-              "width": "1",
-              "name": "CHAN1_INT_ST",
-              "access": "RTOW",
-              "description": "Channel 1 (ap_ready) Interrupt Status. 0 = No Channel 1 interrupt, 1 = Channel 1 interrupt."
-            },
-            {
-              "offset": "2",
-              "width": "30",
-              "name": "RESERVED_0",
-              "access": "R",
-              "description": "Reserved.  0s on read."
-            }
-          ]
-        },
-        {
-          "offset": "0x10",
-          "name": "in_r_1",
-          "access": "W",
-          "description": "Data signal of in_r",
-          "range": "32",
-          "fields": [{
-              "offset": "0",
-              "width": "32",
-              "name": "in_r",
-              "access": "W",
-              "description": "Bit 31 to 0 of in_r"
-            }]
-        },
-        {
-          "offset": "0x14",
-          "name": "in_r_2",
-          "access": "W",
-          "description": "Data signal of in_r",
-          "range": "32",
-          "fields": [{
-              "offset": "0",
-              "width": "32",
-              "name": "in_r",
-              "access": "W",
-              "description": "Bit 63 to 32 of in_r"
-            }]
-        },
-        {
-          "offset": "0x1c",
-          "name": "out_r_1",
-          "access": "W",
-          "description": "Data signal of out_r",
-          "range": "32",
-          "fields": [{
-              "offset": "0",
-              "width": "32",
-              "name": "out_r",
-              "access": "W",
-              "description": "Bit 31 to 0 of out_r"
-            }]
-        },
-        {
-          "offset": "0x20",
-          "name": "out_r_2",
-          "access": "W",
-          "description": "Data signal of out_r",
-          "range": "32",
-          "fields": [{
-              "offset": "0",
-              "width": "32",
-              "name": "out_r",
-              "access": "W",
-              "description": "Bit 63 to 32 of out_r"
-            }]
-        }
-      ],
-      "constraints": [
-        {
-          "constraint_type": "pragma interface",
-          "mode": "s_axilite",
-          "register_option": "0",
-          "offset": "16",
-          "argName": "in"
-        },
-        {
-          "constraint_type": "pragma interface",
-          "mode": "s_axilite",
-          "register_option": "0",
-          "offset": "28",
-          "argName": "out"
-        }
-      ]
-    },
     "ap_clk": {
       "type": "clock",
       "busTypeName": "clock",
       "mode": "slave",
-      "busParams": {
-        "ASSOCIATED_BUSIF": "s_axi_control:m_axi_gmem0",
-        "ASSOCIATED_RESET": "ap_rst_n"
-      },
+      "busParams": {"ASSOCIATED_RESET": "ap_rst"},
       "portMap": {"ap_clk": "CLK"},
       "ports": ["ap_clk"]
     },
-    "ap_rst_n": {
+    "ap_rst": {
       "type": "reset",
       "busTypeName": "reset",
       "mode": "slave",
-      "busParams": {"POLARITY": "ACTIVE_LOW"},
-      "portMap": {"ap_rst_n": "RST"},
-      "ports": ["ap_rst_n"]
+      "busParams": {"POLARITY": "ACTIVE_HIGH"},
+      "portMap": {"ap_rst": "RST"},
+      "ports": ["ap_rst"]
     },
-    "interrupt": {
-      "type": "interrupt",
-      "busTypeName": "interrupt",
-      "mode": "master",
-      "dataWidth": "1",
-      "busParams": {"SENSITIVITY": "LEVEL_HIGH"},
-      "portMap": {"interrupt": "INTERRUPT"},
-      "ports": ["interrupt"]
-    },
-    "m_axi_gmem0": {
-      "type": "axi4full",
-      "busTypeName": "aximm",
-      "mode": "master",
-      "dataWidth": "512",
-      "addrWidth": "64",
-      "portPrefix": "m_axi_gmem0_",
-      "paramPrefix": "C_M_AXI_GMEM0_",
-      "preferredUsageValue": "MEMORY",
-      "busParams": {
-        "NUM_READ_OUTSTANDING": "16",
-        "NUM_WRITE_OUTSTANDING": "16",
-        "MAX_READ_BURST_LENGTH": "16",
-        "MAX_WRITE_BURST_LENGTH": "16",
-        "MAX_BURST_LENGTH": "256",
-        "PROTOCOL": "AXI4",
-        "READ_WRITE_MODE": "READ_WRITE",
-        "HAS_BURST": "0",
-        "SUPPORTS_NARROW_BURST": "0"
+    "ap_ctrl": {
+      "type": "ap_ctrl",
+      "busTypeName": "acc_handshake",
+      "mode": "slave",
+      "portMap": {
+        "ap_start": "start",
+        "ap_done": "done",
+        "ap_idle": "idle",
+        "ap_ready": "ready"
       },
       "ports": [
-        "m_axi_gmem0_ARADDR",
-        "m_axi_gmem0_ARBURST",
-        "m_axi_gmem0_ARCACHE",
-        "m_axi_gmem0_ARID",
-        "m_axi_gmem0_ARLEN",
-        "m_axi_gmem0_ARLOCK",
-        "m_axi_gmem0_ARPROT",
-        "m_axi_gmem0_ARQOS",
-        "m_axi_gmem0_ARREADY",
-        "m_axi_gmem0_ARREGION",
-        "m_axi_gmem0_ARSIZE",
-        "m_axi_gmem0_ARUSER",
-        "m_axi_gmem0_ARVALID",
-        "m_axi_gmem0_AWADDR",
-        "m_axi_gmem0_AWBURST",
-        "m_axi_gmem0_AWCACHE",
-        "m_axi_gmem0_AWID",
-        "m_axi_gmem0_AWLEN",
-        "m_axi_gmem0_AWLOCK",
-        "m_axi_gmem0_AWPROT",
-        "m_axi_gmem0_AWQOS",
-        "m_axi_gmem0_AWREADY",
-        "m_axi_gmem0_AWREGION",
-        "m_axi_gmem0_AWSIZE",
-        "m_axi_gmem0_AWUSER",
-        "m_axi_gmem0_AWVALID",
-        "m_axi_gmem0_BID",
-        "m_axi_gmem0_BREADY",
-        "m_axi_gmem0_BRESP",
-        "m_axi_gmem0_BUSER",
-        "m_axi_gmem0_BVALID",
-        "m_axi_gmem0_RDATA",
-        "m_axi_gmem0_RID",
-        "m_axi_gmem0_RLAST",
-        "m_axi_gmem0_RREADY",
-        "m_axi_gmem0_RRESP",
-        "m_axi_gmem0_RUSER",
-        "m_axi_gmem0_RVALID",
-        "m_axi_gmem0_WDATA",
-        "m_axi_gmem0_WID",
-        "m_axi_gmem0_WLAST",
-        "m_axi_gmem0_WREADY",
-        "m_axi_gmem0_WSTRB",
-        "m_axi_gmem0_WUSER",
-        "m_axi_gmem0_WVALID"
-      ],
-      "constraints": [
-        {
-          "constraint_type": "pragma interface",
-          "mode": "m_axi",
-          "register_option": "0",
-          "offset": "slave",
-          "latency": "64",
-          "num_read_outstanding": "16",
-          "num_write_outstanding": "16",
-          "max_read_burst_length": "16",
-          "max_write_burst_length": "16",
-          "max_widen_bitwidth": "512",
-          "channel_id": "0",
-          "argName": "in"
-        },
-        {
-          "constraint_type": "bitwidth",
-          "orig_bitwidth": "32",
-          "final_bitwidth": "512",
-          "argName": "in"
-        },
-        {
-          "constraint_type": "pragma interface",
-          "mode": "m_axi",
-          "register_option": "0",
-          "offset": "slave",
-          "latency": "64",
-          "num_read_outstanding": "16",
-          "num_write_outstanding": "16",
-          "max_read_burst_length": "16",
-          "max_write_burst_length": "16",
-          "max_widen_bitwidth": "512",
-          "channel_id": "0",
-          "argName": "out"
-        },
-        {
-          "constraint_type": "bitwidth",
-          "orig_bitwidth": "32",
-          "final_bitwidth": "512",
-          "argName": "out"
-        }
+        "ap_done",
+        "ap_idle",
+        "ap_ready",
+        "ap_start"
       ]
+    },
+    "input_r_address0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "6",
+      "portMap": {"input_r_address0": "DATA"},
+      "ports": ["input_r_address0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "input"
+        }]
+    },
+    "input_r_q0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "slave",
+      "dataWidth": "32",
+      "portMap": {"input_r_q0": "DATA"},
+      "ports": ["input_r_q0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "input"
+        }]
+    },
+    "gamma_address0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "6",
+      "portMap": {"gamma_address0": "DATA"},
+      "ports": ["gamma_address0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "gamma"
+        }]
+    },
+    "gamma_q0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "slave",
+      "dataWidth": "32",
+      "portMap": {"gamma_q0": "DATA"},
+      "ports": ["gamma_q0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "gamma"
+        }]
+    },
+    "beta_address0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "6",
+      "portMap": {"beta_address0": "DATA"},
+      "ports": ["beta_address0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "beta"
+        }]
+    },
+    "beta_q0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "slave",
+      "dataWidth": "32",
+      "portMap": {"beta_q0": "DATA"},
+      "ports": ["beta_q0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "beta"
+        }]
+    },
+    "output_r_address0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "6",
+      "portMap": {"output_r_address0": "DATA"},
+      "ports": ["output_r_address0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "output"
+        }]
+    },
+    "output_r_d0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "32",
+      "portMap": {"output_r_d0": "DATA"},
+      "ports": ["output_r_d0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "output"
+        }]
     }
   },
   "RtlPorts": {
-    "s_axi_control_AWVALID": {
-      "dir": "in",
-      "width": "1"
-    },
-    "s_axi_control_AWREADY": {
-      "dir": "out",
-      "width": "1"
-    },
-    "s_axi_control_AWADDR": {
-      "dir": "in",
-      "width": "6"
-    },
-    "s_axi_control_WVALID": {
-      "dir": "in",
-      "width": "1"
-    },
-    "s_axi_control_WREADY": {
-      "dir": "out",
-      "width": "1"
-    },
-    "s_axi_control_WDATA": {
-      "dir": "in",
-      "width": "32"
-    },
-    "s_axi_control_WSTRB": {
-      "dir": "in",
-      "width": "4"
-    },
-    "s_axi_control_ARVALID": {
-      "dir": "in",
-      "width": "1"
-    },
-    "s_axi_control_ARREADY": {
-      "dir": "out",
-      "width": "1"
-    },
-    "s_axi_control_ARADDR": {
-      "dir": "in",
-      "width": "6"
-    },
-    "s_axi_control_RVALID": {
-      "dir": "out",
-      "width": "1"
-    },
-    "s_axi_control_RREADY": {
-      "dir": "in",
-      "width": "1"
-    },
-    "s_axi_control_RDATA": {
-      "dir": "out",
-      "width": "32"
-    },
-    "s_axi_control_RRESP": {
-      "dir": "out",
-      "width": "2"
-    },
-    "s_axi_control_BVALID": {
-      "dir": "out",
-      "width": "1"
-    },
-    "s_axi_control_BREADY": {
-      "dir": "in",
-      "width": "1"
-    },
-    "s_axi_control_BRESP": {
-      "dir": "out",
-      "width": "2"
-    },
     "ap_clk": {
       "dir": "in",
       "width": "1"
     },
-    "ap_rst_n": {
+    "ap_rst": {
       "dir": "in",
       "width": "1"
     },
-    "interrupt": {
-      "dir": "out",
-      "width": "1"
-    },
-    "m_axi_gmem0_AWVALID": {
-      "dir": "out",
-      "width": "1"
-    },
-    "m_axi_gmem0_AWREADY": {
+    "ap_start": {
       "dir": "in",
       "width": "1"
     },
-    "m_axi_gmem0_AWADDR": {
-      "dir": "out",
-      "width": "64"
-    },
-    "m_axi_gmem0_AWID": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_AWLEN": {
-      "dir": "out",
-      "width": "8"
-    },
-    "m_axi_gmem0_AWSIZE": {
-      "dir": "out",
-      "width": "3"
-    },
-    "m_axi_gmem0_AWBURST": {
-      "dir": "out",
-      "width": "2"
-    },
-    "m_axi_gmem0_AWLOCK": {
-      "dir": "out",
-      "width": "2"
-    },
-    "m_axi_gmem0_AWCACHE": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_AWPROT": {
-      "dir": "out",
-      "width": "3"
-    },
-    "m_axi_gmem0_AWQOS": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_AWREGION": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_AWUSER": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_WVALID": {
+    "ap_done": {
       "dir": "out",
       "width": "1"
     },
-    "m_axi_gmem0_WREADY": {
-      "dir": "in",
-      "width": "1"
-    },
-    "m_axi_gmem0_WDATA": {
-      "dir": "out",
-      "width": "512"
-    },
-    "m_axi_gmem0_WSTRB": {
-      "dir": "out",
-      "width": "64"
-    },
-    "m_axi_gmem0_WLAST": {
+    "ap_idle": {
       "dir": "out",
       "width": "1"
     },
-    "m_axi_gmem0_WID": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_WUSER": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_ARVALID": {
+    "ap_ready": {
       "dir": "out",
       "width": "1"
     },
-    "m_axi_gmem0_ARREADY": {
-      "dir": "in",
-      "width": "1"
-    },
-    "m_axi_gmem0_ARADDR": {
+    "input_r_address0": {
       "dir": "out",
-      "width": "64"
+      "width": "6"
     },
-    "m_axi_gmem0_ARID": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_ARLEN": {
-      "dir": "out",
-      "width": "8"
-    },
-    "m_axi_gmem0_ARSIZE": {
-      "dir": "out",
-      "width": "3"
-    },
-    "m_axi_gmem0_ARBURST": {
-      "dir": "out",
-      "width": "2"
-    },
-    "m_axi_gmem0_ARLOCK": {
-      "dir": "out",
-      "width": "2"
-    },
-    "m_axi_gmem0_ARCACHE": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_ARPROT": {
-      "dir": "out",
-      "width": "3"
-    },
-    "m_axi_gmem0_ARQOS": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_ARREGION": {
-      "dir": "out",
-      "width": "4"
-    },
-    "m_axi_gmem0_ARUSER": {
-      "dir": "out",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_RVALID": {
-      "dir": "in",
-      "width": "1"
-    },
-    "m_axi_gmem0_RREADY": {
+    "input_r_ce0": {
       "dir": "out",
       "width": "1"
     },
-    "m_axi_gmem0_RDATA": {
+    "input_r_q0": {
       "dir": "in",
-      "width": "512"
+      "width": "32"
     },
-    "m_axi_gmem0_RLAST": {
-      "dir": "in",
-      "width": "1"
+    "gamma_address0": {
+      "dir": "out",
+      "width": "6"
     },
-    "m_axi_gmem0_RID": {
-      "dir": "in",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_RUSER": {
-      "dir": "in",
-      "width": "1",
-      "isVector": "true"
-    },
-    "m_axi_gmem0_RRESP": {
-      "dir": "in",
-      "width": "2"
-    },
-    "m_axi_gmem0_BVALID": {
-      "dir": "in",
-      "width": "1"
-    },
-    "m_axi_gmem0_BREADY": {
+    "gamma_ce0": {
       "dir": "out",
       "width": "1"
     },
-    "m_axi_gmem0_BRESP": {
+    "gamma_q0": {
       "dir": "in",
-      "width": "2"
+      "width": "32"
     },
-    "m_axi_gmem0_BID": {
-      "dir": "in",
-      "width": "1",
-      "isVector": "true"
+    "beta_address0": {
+      "dir": "out",
+      "width": "6"
     },
-    "m_axi_gmem0_BUSER": {
+    "beta_ce0": {
+      "dir": "out",
+      "width": "1"
+    },
+    "beta_q0": {
       "dir": "in",
-      "width": "1",
-      "isVector": "true"
+      "width": "32"
+    },
+    "output_r_address0": {
+      "dir": "out",
+      "width": "6"
+    },
+    "output_r_ce0": {
+      "dir": "out",
+      "width": "1"
+    },
+    "output_r_we0": {
+      "dir": "out",
+      "width": "1"
+    },
+    "output_r_d0": {
+      "dir": "out",
+      "width": "32"
     }
   },
   "ModuleInfo": {
     "Hierarchy": {
-      "ModuleName": "softmax",
-      "BindInstances": "out_r_c_U local_in_c1_channel_U local_in_1_c2_channel_U local_in_2_c3_channel_U local_in_3_c4_channel_U local_in_4_c5_channel_U local_in_5_c6_channel_U local_in_6_c7_channel_U local_in_7_c8_channel_U local_in_8_c9_channel_U local_in_9_c10_channel_U local_in_10_c11_channel_U local_in_11_c12_channel_U local_in_12_c13_channel_U local_in_13_c14_channel_U local_in_14_c15_channel_U local_in_15_c16_channel_U local_in_16_c17_channel_U local_in_17_c18_channel_U local_in_18_c19_channel_U local_in_19_c20_channel_U local_in_20_c21_channel_U local_in_21_c22_channel_U local_in_22_c23_channel_U local_in_23_c24_channel_U local_in_24_c25_channel_U local_in_25_c26_channel_U local_in_26_c27_channel_U local_in_27_c28_channel_U local_in_28_c29_channel_U local_in_29_c30_channel_U local_in_30_c31_channel_U local_in_31_c32_channel_U local_in_32_c33_channel_U local_in_33_c34_channel_U local_in_34_c35_channel_U local_in_35_c36_channel_U local_in_36_c37_channel_U local_in_37_c38_channel_U local_in_38_c39_channel_U local_in_39_c40_channel_U local_in_40_c41_channel_U local_in_41_c42_channel_U local_in_42_c43_channel_U local_in_43_c44_channel_U local_in_44_c45_channel_U local_in_45_c46_channel_U local_in_46_c47_channel_U local_in_47_c48_channel_U local_in_48_c49_channel_U local_in_49_c50_channel_U local_in_50_c51_channel_U local_in_51_c52_channel_U local_in_52_c53_channel_U local_in_53_c54_channel_U local_in_54_c55_channel_U local_in_55_c56_channel_U local_in_56_c57_channel_U local_in_57_c58_channel_U local_in_58_c59_channel_U local_in_59_c60_channel_U local_in_60_c61_channel_U local_in_61_c62_channel_U local_in_62_c63_channel_U local_in_63_c64_channel_U local_in_64_c65_channel_U local_in_65_c66_channel_U local_in_66_c67_channel_U local_in_67_c68_channel_U local_in_68_c69_channel_U local_in_69_c70_channel_U local_in_70_c71_channel_U local_in_71_c72_channel_U local_in_72_c73_channel_U local_in_73_c74_channel_U local_in_74_c75_channel_U local_in_75_c76_channel_U local_in_76_c77_channel_U local_in_77_c78_channel_U local_in_78_c79_channel_U local_in_79_c80_channel_U local_in_80_c81_channel_U local_in_81_c82_channel_U local_in_82_c83_channel_U local_in_83_c84_channel_U local_in_84_c85_channel_U local_in_85_c86_channel_U local_in_86_c87_channel_U local_in_87_c88_channel_U local_in_88_c89_channel_U local_in_89_c90_channel_U local_in_90_c91_channel_U local_in_91_c92_channel_U local_in_92_c93_channel_U local_in_93_c94_channel_U local_in_94_c95_channel_U local_in_95_c96_channel_U local_in_96_c97_channel_U local_in_97_c98_channel_U local_in_98_c99_channel_U local_in_99_c100_channel_U local_in_100_c101_channel_U local_in_101_c102_channel_U local_in_102_c103_channel_U local_in_103_c104_channel_U local_in_104_c105_channel_U local_in_105_c106_channel_U local_in_106_c107_channel_U local_in_107_c108_channel_U local_in_108_c109_channel_U local_in_109_c110_channel_U local_in_110_c111_channel_U local_in_111_c112_channel_U local_in_112_c113_channel_U local_in_113_c114_channel_U local_in_114_c115_channel_U local_in_115_c116_channel_U local_in_116_c117_channel_U local_in_117_c118_channel_U local_in_118_c119_channel_U local_in_119_c120_channel_U local_in_120_c121_channel_U local_in_121_c122_channel_U local_in_122_c123_channel_U local_in_123_c124_channel_U local_in_124_c125_channel_U local_in_125_c126_channel_U local_in_126_c127_channel_U local_in_127_c128_channel_U local_in_c_U local_in_1_c_U local_in_2_c_U local_in_3_c_U local_in_4_c_U local_in_5_c_U local_in_6_c_U local_in_7_c_U local_in_8_c_U local_in_9_c_U local_in_10_c_U local_in_11_c_U local_in_12_c_U local_in_13_c_U local_in_14_c_U local_in_15_c_U local_in_16_c_U local_in_17_c_U local_in_18_c_U local_in_19_c_U local_in_20_c_U local_in_21_c_U local_in_22_c_U local_in_23_c_U local_in_24_c_U local_in_25_c_U local_in_26_c_U local_in_27_c_U local_in_28_c_U local_in_29_c_U local_in_30_c_U local_in_31_c_U local_in_32_c_U local_in_33_c_U local_in_34_c_U local_in_35_c_U local_in_36_c_U local_in_37_c_U local_in_38_c_U local_in_39_c_U local_in_40_c_U local_in_41_c_U local_in_42_c_U local_in_43_c_U local_in_44_c_U local_in_45_c_U local_in_46_c_U local_in_47_c_U local_in_48_c_U local_in_49_c_U local_in_50_c_U local_in_51_c_U local_in_52_c_U local_in_53_c_U local_in_54_c_U local_in_55_c_U local_in_56_c_U local_in_57_c_U local_in_58_c_U local_in_59_c_U local_in_60_c_U local_in_61_c_U local_in_62_c_U local_in_63_c_U local_in_64_c_U local_in_65_c_U local_in_66_c_U local_in_67_c_U local_in_68_c_U local_in_69_c_U local_in_70_c_U local_in_71_c_U local_in_72_c_U local_in_73_c_U local_in_74_c_U local_in_75_c_U local_in_76_c_U local_in_77_c_U local_in_78_c_U local_in_79_c_U local_in_80_c_U local_in_81_c_U local_in_82_c_U local_in_83_c_U local_in_84_c_U local_in_85_c_U local_in_86_c_U local_in_87_c_U local_in_88_c_U local_in_89_c_U local_in_90_c_U local_in_91_c_U local_in_92_c_U local_in_93_c_U local_in_94_c_U local_in_95_c_U local_in_96_c_U local_in_97_c_U local_in_98_c_U local_in_99_c_U local_in_100_c_U local_in_101_c_U local_in_102_c_U local_in_103_c_U local_in_104_c_U local_in_105_c_U local_in_106_c_U local_in_107_c_U local_in_108_c_U local_in_109_c_U local_in_110_c_U local_in_111_c_U local_in_112_c_U local_in_113_c_U local_in_114_c_U local_in_115_c_U local_in_116_c_U local_in_117_c_U local_in_118_c_U local_in_119_c_U local_in_120_c_U local_in_121_c_U local_in_122_c_U local_in_123_c_U local_in_124_c_U local_in_125_c_U local_in_126_c_U local_in_127_c_U mean_U var_r_U control_s_axi_U gmem0_m_axi_U",
+      "ModuleName": "layernorm",
+      "BindInstances": "fmul_32ns_32ns_32_2_max_dsp_1_U21 fmul_32ns_32ns_32_2_max_dsp_1_U21 faddfsub_32ns_32ns_32_3_full_dsp_1_U20 fsqrt_32ns_32ns_32_6_no_dsp_1_U23 fdiv_32ns_32ns_32_6_no_dsp_1_U22",
       "Instances": [
         {
-          "ModuleName": "entry_proc",
-          "InstanceName": "entry_proc_U0"
+          "ModuleName": "layernorm_Pipeline_SUM_LOOP",
+          "InstanceName": "grp_layernorm_Pipeline_SUM_LOOP_fu_50",
+          "BindInstances": "icmp_ln21_fu_83_p2 add_ln21_fu_89_p2"
         },
         {
-          "ModuleName": "load_input",
-          "InstanceName": "load_input_U0",
-          "BindInstances": "first_iter_0_fu_879_p2 i_fu_885_p2 icmp_ln10_fu_895_p2 icmp_ln8_fu_1159_p2"
+          "ModuleName": "layernorm_Pipeline_VARIANCE_LOOP",
+          "InstanceName": "grp_layernorm_Pipeline_VARIANCE_LOOP_fu_57",
+          "BindInstances": "icmp_ln30_fu_97_p2 add_ln30_fu_103_p2"
         },
         {
-          "ModuleName": "compute_stats",
-          "InstanceName": "compute_stats_U0",
-          "BindInstances": "fmul_32ns_32ns_32_2_primitive_dsp_1_U141 fmul_32ns_32ns_32_2_primitive_dsp_1_U141 fmsub_32ns_32ns_32ns_32ns_32_3_primitive_dsp_1_U142",
-          "Instances": [{
-              "ModuleName": "compute_stats_Pipeline_VITIS_LOOP_19_1",
-              "InstanceName": "grp_compute_stats_Pipeline_VITIS_LOOP_19_1_fu_2342",
-              "BindInstances": "icmp_ln19_fu_1338_p2 i_fu_1344_p2 sparsemux_257_7_32_1_1_U5 facc_32ns_32ns_1ns_32_3_primitive_dsp_1_U6 fmacc_32ns_32ns_32ns_1ns_32_3_primitive_dsp_1_U7"
-            }]
-        },
-        {
-          "ModuleName": "normalize_and_store",
-          "InstanceName": "normalize_and_store_U0",
-          "BindInstances": "fadd_32ns_32ns_32_1_primitive_dsp_1_U537 fsqrt_32ns_32ns_32_15_no_dsp_1_U539 fdiv_32ns_32ns_32_15_no_dsp_1_U538",
-          "Instances": [{
-              "ModuleName": "normalize_and_store_Pipeline_VITIS_LOOP_32_1",
-              "InstanceName": "grp_normalize_and_store_Pipeline_VITIS_LOOP_32_1_fu_1114",
-              "BindInstances": "i_fu_1406_p2 sparsemux_257_7_32_1_1_U403 fsub_32ns_32ns_32_1_primitive_dsp_1_U401 fmul_32ns_32ns_32_2_primitive_dsp_1_U402 icmp_ln34_fu_1936_p2 select_ln34_fu_2010_p3 icmp_ln32_fu_1942_p2"
-            }]
+          "ModuleName": "layernorm_Pipeline_NORMALIZE_LOOP",
+          "InstanceName": "grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65",
+          "BindInstances": "icmp_ln39_fu_136_p2 add_ln39_fu_142_p2 fmul_32ns_32ns_32_2_max_dsp_1_U12 fadd_32ns_32ns_32_3_full_dsp_1_U10"
         }
       ]
     },
     "Info": {
-      "entry_proc": {
-        "FunctionProtocol": "ap_ctrl_hs",
-        "isTaskLevelControl": "0",
-        "isPipelined": "0",
-        "isCombinational": "0",
-        "isOneStateSeq": "1"
-      },
-      "load_input": {
+      "layernorm_Pipeline_SUM_LOOP": {
         "FunctionProtocol": "ap_ctrl_hs",
         "isTaskLevelControl": "0",
         "isPipelined": "1",
         "isCombinational": "0",
         "isOneStateSeq": "0"
       },
-      "compute_stats_Pipeline_VITIS_LOOP_19_1": {
+      "layernorm_Pipeline_VARIANCE_LOOP": {
         "FunctionProtocol": "ap_ctrl_hs",
         "isTaskLevelControl": "0",
         "isPipelined": "1",
         "isCombinational": "0",
         "isOneStateSeq": "0"
       },
-      "compute_stats": {
-        "FunctionProtocol": "ap_ctrl_hs",
-        "isTaskLevelControl": "0",
-        "isPipelined": "0",
-        "isCombinational": "0",
-        "isOneStateSeq": "0"
-      },
-      "normalize_and_store_Pipeline_VITIS_LOOP_32_1": {
+      "layernorm_Pipeline_NORMALIZE_LOOP": {
         "FunctionProtocol": "ap_ctrl_hs",
         "isTaskLevelControl": "0",
         "isPipelined": "1",
         "isCombinational": "0",
         "isOneStateSeq": "0"
       },
-      "normalize_and_store": {
+      "layernorm": {
         "FunctionProtocol": "ap_ctrl_hs",
-        "isTaskLevelControl": "0",
-        "isPipelined": "0",
-        "isCombinational": "0",
-        "isOneStateSeq": "0"
-      },
-      "softmax": {
-        "FunctionProtocol": "ap_ctrl_chain",
         "isTaskLevelControl": "0",
         "isPipelined": "0",
         "isCombinational": "0",
@@ -1072,248 +525,152 @@
       }
     },
     "Metrics": {
-      "entry_proc": {
+      "layernorm_Pipeline_SUM_LOOP": {
         "Latency": {
-          "LatencyBest": "0",
-          "LatencyAvg": "0",
-          "LatencyWorst": "0",
-          "PipelineII": "0",
-          "PipelineDepth": "",
-          "PipelineType": "no"
-        },
-        "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "0.750"
-        },
-        "Area": {
-          "FF": "2",
-          "AVAIL_FF": "1799680",
-          "UTIL_FF": "~0",
-          "LUT": "4",
-          "AVAIL_LUT": "899840",
-          "UTIL_LUT": "~0",
-          "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
-          "UTIL_BRAM": "0",
-          "DSP": "0",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "0",
-          "URAM": "0",
-          "AVAIL_URAM": "463",
-          "UTIL_URAM": "0"
-        }
-      },
-      "load_input": {
-        "Latency": {
-          "LatencyBest": "204",
-          "LatencyAvg": "204",
-          "LatencyWorst": "204",
-          "PipelineII": "202",
-          "PipelineDepth": "",
-          "PipelineType": "loop auto-rewind stp (delay=74 clock cycles(s))"
-        },
-        "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.431"
-        },
-        "Loops": [{
-            "Name": "VITIS_LOOP_8_1",
-            "TripCount": "128",
-            "Latency": "202",
-            "PipelineII": "1",
-            "PipelineDepth": "76"
-          }],
-        "Area": {
-          "FF": "9106",
-          "AVAIL_FF": "1799680",
-          "UTIL_FF": "~0",
-          "LUT": "4474",
-          "AVAIL_LUT": "899840",
-          "UTIL_LUT": "~0",
-          "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
-          "UTIL_BRAM": "0",
-          "DSP": "0",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "0",
-          "URAM": "0",
-          "AVAIL_URAM": "463",
-          "UTIL_URAM": "0"
-        }
-      },
-      "compute_stats_Pipeline_VITIS_LOOP_19_1": {
-        "Latency": {
-          "LatencyBest": "132",
-          "LatencyAvg": "132",
-          "LatencyWorst": "132",
-          "PipelineII": "128",
+          "LatencyBest": "131",
+          "LatencyAvg": "131",
+          "LatencyWorst": "131",
+          "PipelineII": "130",
           "PipelineDepth": "",
           "PipelineType": "loop auto-rewind stp (delay=0 clock cycles(s))"
         },
         "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.381"
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.848"
         },
         "Loops": [{
-            "Name": "VITIS_LOOP_19_1",
-            "TripCount": "128",
-            "Latency": "130",
-            "PipelineII": "1",
+            "Name": "SUM_LOOP",
+            "TripCount": "64",
+            "Latency": "129",
+            "PipelineII": "2",
             "PipelineDepth": "4"
           }],
         "Area": {
-          "DSP": "2",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "~0",
-          "FF": "64",
-          "AVAIL_FF": "1799680",
+          "FF": "45",
+          "AVAIL_FF": "8171520",
           "UTIL_FF": "~0",
-          "LUT": "1512",
-          "AVAIL_LUT": "899840",
+          "LUT": "108",
+          "AVAIL_LUT": "4085760",
           "UTIL_LUT": "~0",
           "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
+          "AVAIL_BRAM": "4320",
           "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "3840",
+          "UTIL_DSP": "0",
           "URAM": "0",
-          "AVAIL_URAM": "463",
+          "AVAIL_URAM": "320",
           "UTIL_URAM": "0"
         }
       },
-      "compute_stats": {
+      "layernorm_Pipeline_VARIANCE_LOOP": {
         "Latency": {
-          "LatencyBest": "140",
-          "LatencyAvg": "140",
-          "LatencyWorst": "140",
-          "PipelineII": "140",
-          "PipelineDepth": "",
-          "PipelineType": "no"
-        },
-        "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.381"
-        },
-        "Area": {
-          "DSP": "4",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "~0",
-          "FF": "4366",
-          "AVAIL_FF": "1799680",
-          "UTIL_FF": "~0",
-          "LUT": "1745",
-          "AVAIL_LUT": "899840",
-          "UTIL_LUT": "~0",
-          "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
-          "UTIL_BRAM": "0",
-          "URAM": "0",
-          "AVAIL_URAM": "463",
-          "UTIL_URAM": "0"
-        }
-      },
-      "normalize_and_store_Pipeline_VITIS_LOOP_32_1": {
-        "Latency": {
-          "LatencyBest": "132",
-          "LatencyAvg": "132",
-          "LatencyWorst": "132",
-          "PipelineII": "128",
+          "LatencyBest": "136",
+          "LatencyAvg": "136",
+          "LatencyWorst": "136",
+          "PipelineII": "130",
           "PipelineDepth": "",
           "PipelineType": "loop auto-rewind stp (delay=0 clock cycles(s))"
         },
         "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.346"
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.848"
         },
         "Loops": [{
-            "Name": "VITIS_LOOP_32_1",
-            "TripCount": "128",
-            "Latency": "130",
-            "PipelineII": "1",
-            "PipelineDepth": "4"
+            "Name": "VARIANCE_LOOP",
+            "TripCount": "64",
+            "Latency": "134",
+            "PipelineII": "2",
+            "PipelineDepth": "9"
           }],
         "Area": {
-          "DSP": "2",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "~0",
-          "FF": "564",
-          "AVAIL_FF": "1799680",
+          "FF": "179",
+          "AVAIL_FF": "8171520",
           "UTIL_FF": "~0",
-          "LUT": "2011",
-          "AVAIL_LUT": "899840",
+          "LUT": "218",
+          "AVAIL_LUT": "4085760",
           "UTIL_LUT": "~0",
           "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
+          "AVAIL_BRAM": "4320",
           "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "3840",
+          "UTIL_DSP": "0",
           "URAM": "0",
-          "AVAIL_URAM": "463",
+          "AVAIL_URAM": "320",
           "UTIL_URAM": "0"
         }
       },
-      "normalize_and_store": {
+      "layernorm_Pipeline_NORMALIZE_LOOP": {
         "Latency": {
-          "LatencyBest": "237",
-          "LatencyAvg": "237",
-          "LatencyWorst": "237",
-          "PipelineII": "237",
+          "LatencyBest": "75",
+          "LatencyAvg": "75",
+          "LatencyWorst": "75",
+          "PipelineII": "65",
+          "PipelineDepth": "",
+          "PipelineType": "loop auto-rewind stp (delay=0 clock cycles(s))"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.848"
+        },
+        "Loops": [{
+            "Name": "NORMALIZE_LOOP",
+            "TripCount": "64",
+            "Latency": "73",
+            "PipelineII": "1",
+            "PipelineDepth": "11"
+          }],
+        "Area": {
+          "DSP": "5",
+          "AVAIL_DSP": "3840",
+          "UTIL_DSP": "~0",
+          "FF": "500",
+          "AVAIL_FF": "8171520",
+          "UTIL_FF": "~0",
+          "LUT": "402",
+          "AVAIL_LUT": "4085760",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "4320",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "320",
+          "UTIL_URAM": "0"
+        }
+      },
+      "layernorm": {
+        "Latency": {
+          "LatencyBest": "365",
+          "LatencyAvg": "365",
+          "LatencyWorst": "365",
+          "PipelineII": "366",
           "PipelineDepth": "",
           "PipelineType": "no"
         },
         "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.431"
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.069"
         },
         "Area": {
-          "DSP": "3",
-          "AVAIL_DSP": "1968",
+          "DSP": "10",
+          "AVAIL_DSP": "3840",
           "UTIL_DSP": "~0",
-          "FF": "4954",
-          "AVAIL_FF": "1799680",
+          "FF": "1216",
+          "AVAIL_FF": "8171520",
           "UTIL_FF": "~0",
-          "LUT": "2345",
-          "AVAIL_LUT": "899840",
+          "LUT": "1352",
+          "AVAIL_LUT": "4085760",
           "UTIL_LUT": "~0",
           "BRAM_18K": "0",
-          "AVAIL_BRAM": "1934",
+          "AVAIL_BRAM": "4320",
           "UTIL_BRAM": "0",
           "URAM": "0",
-          "AVAIL_URAM": "463",
-          "UTIL_URAM": "0"
-        }
-      },
-      "softmax": {
-        "Latency": {
-          "LatencyBest": "583",
-          "LatencyAvg": "583",
-          "LatencyWorst": "583",
-          "PipelineII": "238",
-          "PipelineDepth": "",
-          "PipelineType": "dataflow"
-        },
-        "Timing": {
-          "Target": "3.33",
-          "Uncertainty": "0.90",
-          "Estimate": "2.431"
-        },
-        "Area": {
-          "BRAM_18K": "15",
-          "AVAIL_BRAM": "1934",
-          "UTIL_BRAM": "~0",
-          "DSP": "7",
-          "AVAIL_DSP": "1968",
-          "UTIL_DSP": "~0",
-          "FF": "40964",
-          "AVAIL_FF": "1799680",
-          "UTIL_FF": "2",
-          "LUT": "18067",
-          "AVAIL_LUT": "899840",
-          "UTIL_LUT": "2",
-          "URAM": "0",
-          "AVAIL_URAM": "463",
+          "AVAIL_URAM": "320",
           "UTIL_URAM": "0"
         }
       }
@@ -1322,7 +679,7 @@
   "GenerateBdFiles": "0",
   "GenData": {
     "DataVersion": "0.2",
-    "Time": "2026-10-07 16:20:31 IST",
+    "Time": "2026-10-09 13:25:24 IST",
     "ToolName": "vitis_hls",
     "ToolVersion": "2025.1"
   }

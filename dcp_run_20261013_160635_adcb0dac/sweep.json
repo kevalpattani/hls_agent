@@ -1,0 +1,92 @@
+[
+  {
+    "clean": false,
+    "measured_period_ns": 10.0,
+    "mhz": 100.0,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 100.0,
+    "requested_period_ns": 10.0,
+    "wns": -0.05
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 12.5,
+    "mhz": 80.0,
+    "requested_mhz": 80.0,
+    "requested_period_ns": 12.5,
+    "sha256": "54d1a74638d1c2aba5610830bddcb1edb11e541f07de227895ccf92af21bf29b",
+    "wns": 2.45
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 11.765,
+    "mhz": 84.99787505312366,
+    "requested_mhz": 85.0,
+    "requested_period_ns": 11.765,
+    "sha256": "c31dc78f9a8c0da4001a7a24514b961f8d3992fc299d9560b0add105659d4627",
+    "wns": 1.715
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 11.112,
+    "mhz": 89.99280057595392,
+    "requested_mhz": 90.0,
+    "requested_period_ns": 11.112,
+    "sha256": "c83f82b4cd5f04f7e3d2ef91e747fbed74bb95a4e576abacb701e396e3f9f21c",
+    "wns": 1.062
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 10.527,
+    "mhz": 94.99382540134891,
+    "requested_mhz": 95.0,
+    "requested_period_ns": 10.527,
+    "sha256": "9115d4852ff3b6239e50917e3cfab8334159782dc38e82a7246fddfa3b88a606",
+    "wns": 0.477
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 10.0,
+    "mhz": 100.0,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 100.0,
+    "requested_period_ns": 10.0,
+    "wns": -0.05
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 10.257,
+    "mhz": 97.49439407234084,
+    "requested_mhz": 97.49691270067446,
+    "requested_period_ns": 10.257,
+    "sha256": "434d5650ff2b1f553bca81a20c3e619f9b3b7d2d7b331c17e0fab0873cee7ff1",
+    "wns": 0.207
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 10.127,
+    "mhz": 98.74592673052236,
+    "requested_mhz": 98.74719703617042,
+    "requested_period_ns": 10.127,
+    "sha256": "95f0bb609650dfd5adc08c0c51f4cb3e2c792dacdc7723ee4313f68714788fda",
+    "wns": 0.077
+  },
+  {
+    "clean": true,
+    "measured_period_ns": 10.064,
+    "mhz": 99.36406995230524,
+    "requested_mhz": 99.37296336526117,
+    "requested_period_ns": 10.064,
+    "sha256": "5b5858b6a8d619b217bb3068a74b2f9d049c255ca255abc2eec250cc0a910279",
+    "wns": 0.014
+  },
+  {
+    "clean": false,
+    "measured_period_ns": 10.032,
+    "mhz": 99.68102073365232,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "requested_mhz": 99.68203497615262,
+    "requested_period_ns": 10.032,
+    "wns": -0.018
+  }
+]

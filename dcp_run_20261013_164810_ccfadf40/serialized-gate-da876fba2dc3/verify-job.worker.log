@@ -1,0 +1,12 @@
+==============================================================================
+==                         Reading DCP: design.dcp                          ==
+==============================================================================
+ XML Parse & Device Load:     0.964s
+    (Read PhysDB Caches):            (    0.086s)
+   (Read PhysDB Routing):            (    0.083s)
+ (Read PhysDB Placement):            (    0.141s)
+(Read PhysDB Finalizing):            (    0.015s)
+            (EDIF Parse):            (    0.281s)
+   Read Netlist & PhysDB:     0.282s
+------------------------------------------------------------------------------
+         [No GC] *Total*:     1.246s

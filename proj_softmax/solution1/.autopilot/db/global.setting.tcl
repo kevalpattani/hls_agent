@@ -1,30 +1,30 @@
 
-set TopModule "softmax"
-set ClockPeriod 3.33
+set TopModule "layernorm"
+set ClockPeriod 10
 set ClockList ap_clk
 set AxiliteClockList {}
 set HasVivadoClockPeriod 0
 set CombLogicFlag 0
-set PipelineFlag 1
+set PipelineFlag 0
 set DataflowTaskPipelineFlag 1
 set TrivialPipelineFlag 0
-set noPortSwitchingFlag 1
+set noPortSwitchingFlag 0
 set FloatingPointFlag 1
 set FftOrFirFlag 0
 set NbRWValue 0
 set intNbAccess 0
 set NewDSPMapping 1
 set HasDSPModule 0
-set ResetLevelFlag 0
+set ResetLevelFlag 1
 set ResetStyle control
 set ResetSyncFlag 1
-set ResetRegisterFlag 1
+set ResetRegisterFlag 0
 set ResetVariableFlag 0
-set ResetRegisterNum 3
+set ResetRegisterNum 0
 set FsmEncStyle onehot
 set MaxFanout 0
 set RtlPrefix {}
-set RtlSubPrefix softmax_
+set RtlSubPrefix layernorm_
 set ExtraCCFlags {}
 set ExtraCLdFlags {}
 set SynCheckOptions {}
@@ -42,11 +42,11 @@ set ExportMCPathFlag 0
 set SCTraceFileName mytrace
 set SCTraceFileFormat vcd
 set SCTraceOption all
-set TargetInfo xcvc1902:-vsva2197:-2MP-e-S
-set SourceFiles {sc {} c ../../src/kernel.cpp}
-set SourceFlags {sc {} c {{}}}
+set TargetInfo xcvu19p:-fsva3824:-2-e
+set SourceFiles {sc {} c {../.././src/kernel.cpp ../../src/kernel.cpp}}
+set SourceFlags {sc {} c {{ } {} {}}}
 set DirectiveFile {}
-set TBFiles {verilog ../../src/tb_kernel.cpp bc ../../src/tb_kernel.cpp sc ../../src/tb_kernel.cpp vhdl ../../src/tb_kernel.cpp c {} cas ../../src/tb_kernel.cpp}
+set TBFiles {verilog ../../tb/test_layernorm.cpp bc ../../tb/test_layernorm.cpp sc ../../tb/test_layernorm.cpp vhdl ../../tb/test_layernorm.cpp c {} cas ../../tb/test_layernorm.cpp}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
@@ -54,7 +54,7 @@ set TBTops {verilog {} bc {} sc {} vhdl {} c {} cas {}}
 set TBInstNames {verilog {} bc {} sc {} vhdl {} c {} cas {}}
 set XDCFiles {}
 set ExtraGlobalOptions {"area_timing" 1 "clock_gate" 1 "impl_flow" map "power_gate" 0}
-set TBTVFileNotFound ../../src/kernel_tb.cpp
+set TBTVFileNotFound {}
 set AppFile ../hls.app
 set ApsFile solution1.aps
 set AvePath ../../.
@@ -62,5 +62,5 @@ set DefaultPlatform DefaultPlatform
 set multiClockList {}
 set SCPortClockMap {}
 set intNbAccess 0
-set PlatformFiles {{DefaultPlatform {xilinx/versal/versal}}}
+set PlatformFiles {{DefaultPlatform {xilinx/virtexuplus/virtexuplus}}}
 set HPFPO 0

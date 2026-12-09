@@ -1,23 +1,19 @@
 <AutoPilot:solution xmlns:AutoPilot="com.autoesl.autopilot.solution">
-    <clockList>
-        <clock name="default" period="3.33" default="false"/>
-    </clockList>
-    <config>
-        <config_interface m_axi_latency="64" m_axi_alignment_byte_size="64" m_axi_max_widen_bitwidth="512" default_interface="kernel"/>
-        <config_rtl register_reset_num="3"/>
-    </config>
     <name>
         <value string="solution1"/>
     </name>
     <project>
         <value string="proj_softmax"/>
     </project>
-    <flowTarget value="vitis"/>
+    <flowTarget value="vivado"/>
     <targetInfo>
-        <TargetInfo value="xcvc1902:-vsva2197:-2MP-e-S"/>
+        <TargetInfo value="xcvu19p:-fsva3824:-2-e"/>
     </targetInfo>
     <libraryList>
-        <library value="xilinx/versal/versal" name="DefaultPlatform"/>
+        <library value="xilinx/virtexuplus/virtexuplus" name="DefaultPlatform"/>
     </libraryList>
+    <clockList>
+        <clock name="default" period="10" default="false"/>
+    </clockList>
 </AutoPilot:solution>
 

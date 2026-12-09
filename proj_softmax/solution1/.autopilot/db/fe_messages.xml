@@ -605,44 +605,26 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_hypot_apfixed.h:170:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="hypot_fixed" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/scripts/run_hls.tcl:25:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=layernorm" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:9:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="load_input" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+        <args ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_memory port=input" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:15:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="compute_stats" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=local_in complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:10:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_memory port=gamma" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:20:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="compute_stats" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:11:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_memory port=beta" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:30:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="normalize_and_store" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=local_in complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:12:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_memory port=output" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:33:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="normalize_and_store" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:13:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="layernorm" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_ctrl_hs port=return" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/keval/agentic_hls/scripts/run_hls.tcl:11:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="directive" ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=softmax" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:39:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=in offset=slave bundle=gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:40:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=out offset=slave bundle=gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:41:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:44:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=local_in complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="src/kernel.cpp:48:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="softmax" ARG_PragmaIsValid="1" ARG_PragmaType="dataflow" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="src/kernel.cpp:29:0" msg_body="Inlining function 'hls::sqrt(float)' into 'normalize_and_store(float*, float*, float, float)'">
-        <args Callee="hls::sqrt(float)" Callee-DebugLoc="File /wrk/ci/prod/2025.1/hls_product/continuous/640/2025.1/src/shared/hls/clib/hlsmath/src/c++/sqrtfloat.cpp Line 6 Column 0" Caller="normalize_and_store(float*, float*, float, float)" Caller-DebugLoc="File src/kernel.cpp Line 29 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="src/kernel.cpp:43:8" msg_body="Applying array_partition to 'local_in': Complete partitioning on dimension 1.">
-        <args Dim="1" Mode="Complete" UOName="local_in"/>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="src/kernel.cpp:8:0" msg_body="Inlining function 'hls::sqrtf(float)' into 'layernorm(float const*, float const*, float const*, float*)'">
+        <args Callee="hls::sqrtf(float)" Callee-DebugLoc="File /wrk/ci/prod/2025.1/hls_product/continuous/640/2025.1/src/shared/hls/clib/hlsmath/src/c++/sqrtfloat.cpp Line 11 Column 0" Caller="layernorm(float const*, float const*, float const*, float*)" Caller-DebugLoc="File src/kernel.cpp Line 8 Column 0"/>
     </msg>
 </xilinx:hls_fe_msgs>
 

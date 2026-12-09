@@ -23,7 +23,7 @@ __USE_VCXX_CLANG__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../../src/tb_kernel.cpp ../../../../src/kernel.cpp
+HLS_SOURCES = ../../../../tb/test_layernorm.cpp ../../../../src/kernel.cpp
 
 override TARGET := csim.exe
 
@@ -82,11 +82,11 @@ all: $(TARGET)
 
 
 
-$(ObjDir)/tb_kernel.o: ../../../../src/tb_kernel.cpp $(ObjDir)/.dir csim.mk
-	$(Echo) "   Compiling ../../../../src/tb_kernel.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/test_layernorm.o: ../../../../tb/test_layernorm.cpp $(ObjDir)/.dir csim.mk
+	$(Echo) "   Compiling ../../../../tb/test_layernorm.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/tb_kernel.d
+-include $(ObjDir)/test_layernorm.d
 
 $(ObjDir)/kernel.o: ../../../../src/kernel.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../src/kernel.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)

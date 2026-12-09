@@ -1,18 +1,13 @@
 set ModuleHierarchy {[{
-"Name" : "softmax", "RefName" : "softmax","ID" : "0","Type" : "dataflow",
+"Name" : "layernorm", "RefName" : "layernorm","ID" : "0","Type" : "sequential",
 "SubInsts" : [
-	{"Name" : "entry_proc_U0", "RefName" : "entry_proc","ID" : "1","Type" : "sequential"},
-	{"Name" : "load_input_U0", "RefName" : "load_input","ID" : "2","Type" : "sequential",
+	{"Name" : "grp_layernorm_Pipeline_SUM_LOOP_fu_50", "RefName" : "layernorm_Pipeline_SUM_LOOP","ID" : "1","Type" : "sequential",
 		"SubLoops" : [
-		{"Name" : "VITIS_LOOP_8_1","RefName" : "VITIS_LOOP_8_1","ID" : "3","Type" : "pipeline"},]},
-	{"Name" : "compute_stats_U0", "RefName" : "compute_stats","ID" : "4","Type" : "sequential",
-		"SubInsts" : [
-		{"Name" : "grp_compute_stats_Pipeline_VITIS_LOOP_19_1_fu_2342", "RefName" : "compute_stats_Pipeline_VITIS_LOOP_19_1","ID" : "5","Type" : "sequential",
-			"SubLoops" : [
-			{"Name" : "VITIS_LOOP_19_1","RefName" : "VITIS_LOOP_19_1","ID" : "6","Type" : "pipeline"},]},]},
-	{"Name" : "normalize_and_store_U0", "RefName" : "normalize_and_store","ID" : "7","Type" : "sequential",
-		"SubInsts" : [
-		{"Name" : "grp_normalize_and_store_Pipeline_VITIS_LOOP_32_1_fu_1114", "RefName" : "normalize_and_store_Pipeline_VITIS_LOOP_32_1","ID" : "8","Type" : "sequential",
-			"SubLoops" : [
-			{"Name" : "VITIS_LOOP_32_1","RefName" : "VITIS_LOOP_32_1","ID" : "9","Type" : "pipeline"},]},]},]
+		{"Name" : "SUM_LOOP","RefName" : "SUM_LOOP","ID" : "2","Type" : "pipeline"},]},
+	{"Name" : "grp_layernorm_Pipeline_VARIANCE_LOOP_fu_57", "RefName" : "layernorm_Pipeline_VARIANCE_LOOP","ID" : "3","Type" : "sequential",
+		"SubLoops" : [
+		{"Name" : "VARIANCE_LOOP","RefName" : "VARIANCE_LOOP","ID" : "4","Type" : "pipeline"},]},
+	{"Name" : "grp_layernorm_Pipeline_NORMALIZE_LOOP_fu_65", "RefName" : "layernorm_Pipeline_NORMALIZE_LOOP","ID" : "5","Type" : "sequential",
+		"SubLoops" : [
+		{"Name" : "NORMALIZE_LOOP","RefName" : "NORMALIZE_LOOP","ID" : "6","Type" : "pipeline"},]},]
 }]}

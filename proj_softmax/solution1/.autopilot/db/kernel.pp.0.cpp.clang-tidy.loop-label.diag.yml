@@ -1,13 +1,13 @@
 ---
-MainSourceFile:  /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+MainSourceFile:  /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
 Diagnostics:     
   - DiagnosticName:  xilinx-label-all-loops
     Message:         'Added loop label VITIS_LOOP_676_1:  '
     FileOffset:      676
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/ap_int_ref.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          519292
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          519149
         Length:          0
         ReplacementText: 'VITIS_LOOP_676_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -15,8 +15,8 @@ Diagnostics:
     FileOffset:      690
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/ap_int_ref.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          519758
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          519615
         Length:          0
         ReplacementText: 'VITIS_LOOP_690_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -24,8 +24,8 @@ Diagnostics:
     FileOffset:      704
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/ap_int_ref.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          520225
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          520082
         Length:          0
         ReplacementText: 'VITIS_LOOP_704_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -33,8 +33,8 @@ Diagnostics:
     FileOffset:      1248
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/ap_fixed_base.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          814350
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          814207
         Length:          0
         ReplacementText: 'VITIS_LOOP_1248_1: '
   - DiagnosticName:  clang-diagnostic-error
@@ -172,8 +172,8 @@ Diagnostics:
     FileOffset:      61
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1274051
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1273908
         Length:          0
         ReplacementText: 'VITIS_LOOP_61_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -181,8 +181,8 @@ Diagnostics:
     FileOffset:      117
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1274863
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1274720
         Length:          0
         ReplacementText: 'VITIS_LOOP_117_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -190,8 +190,8 @@ Diagnostics:
     FileOffset:      289
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1277508
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1277365
         Length:          0
         ReplacementText: 'VITIS_LOOP_289_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -199,8 +199,8 @@ Diagnostics:
     FileOffset:      449
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1280229
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1280086
         Length:          0
         ReplacementText: 'VITIS_LOOP_449_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -208,8 +208,8 @@ Diagnostics:
     FileOffset:      629
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1283390
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1283247
         Length:          0
         ReplacementText: 'VITIS_LOOP_629_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -217,8 +217,8 @@ Diagnostics:
     FileOffset:      633
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1283471
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1283328
         Length:          0
         ReplacementText: 'VITIS_LOOP_633_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -226,8 +226,8 @@ Diagnostics:
     FileOffset:      743
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1285780
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1285637
         Length:          0
         ReplacementText: 'VITIS_LOOP_743_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -235,8 +235,8 @@ Diagnostics:
     FileOffset:      840
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1287272
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1287129
         Length:          0
         ReplacementText: 'VITIS_LOOP_840_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -244,8 +244,8 @@ Diagnostics:
     FileOffset:      859
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1287502
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1287359
         Length:          0
         ReplacementText: 'VITIS_LOOP_859_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -253,8 +253,8 @@ Diagnostics:
     FileOffset:      1173
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1293680
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1293537
         Length:          0
         ReplacementText: 'VITIS_LOOP_1173_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -262,8 +262,8 @@ Diagnostics:
     FileOffset:      1256
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cordic_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1295283
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1295140
         Length:          0
         ReplacementText: 'VITIS_LOOP_1256_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -271,8 +271,8 @@ Diagnostics:
     FileOffset:      68
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1303153
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1303010
         Length:          0
         ReplacementText: 'VITIS_LOOP_68_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -280,8 +280,8 @@ Diagnostics:
     FileOffset:      74
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1303303
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1303160
         Length:          0
         ReplacementText: 'VITIS_LOOP_74_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -289,8 +289,8 @@ Diagnostics:
     FileOffset:      78
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1303400
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1303257
         Length:          0
         ReplacementText: 'VITIS_LOOP_78_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -298,8 +298,8 @@ Diagnostics:
     FileOffset:      145
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1305217
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1305074
         Length:          0
         ReplacementText: 'VITIS_LOOP_145_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -307,8 +307,8 @@ Diagnostics:
     FileOffset:      151
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1305367
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1305224
         Length:          0
         ReplacementText: 'VITIS_LOOP_151_5: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -316,8 +316,8 @@ Diagnostics:
     FileOffset:      155
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1305464
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1305321
         Length:          0
         ReplacementText: 'VITIS_LOOP_155_6: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -325,8 +325,8 @@ Diagnostics:
     FileOffset:      170
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1305845
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1305702
         Length:          0
         ReplacementText: 'VITIS_LOOP_170_7: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -334,8 +334,8 @@ Diagnostics:
     FileOffset:      178
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1306076
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1305933
         Length:          0
         ReplacementText: 'VITIS_LOOP_178_8: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -343,8 +343,8 @@ Diagnostics:
     FileOffset:      243
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1309481
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1309338
         Length:          0
         ReplacementText: 'VITIS_LOOP_243_9: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -352,8 +352,8 @@ Diagnostics:
     FileOffset:      249
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1309633
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1309490
         Length:          0
         ReplacementText: 'VITIS_LOOP_249_10: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -361,8 +361,8 @@ Diagnostics:
     FileOffset:      253
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1309733
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1309590
         Length:          0
         ReplacementText: 'VITIS_LOOP_253_11: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -370,8 +370,8 @@ Diagnostics:
     FileOffset:      268
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1310115
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1309972
         Length:          0
         ReplacementText: 'VITIS_LOOP_268_12: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -379,8 +379,8 @@ Diagnostics:
     FileOffset:      276
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1310353
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1310210
         Length:          0
         ReplacementText: 'VITIS_LOOP_276_13: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -388,8 +388,8 @@ Diagnostics:
     FileOffset:      505
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1325908
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1325765
         Length:          0
         ReplacementText: 'VITIS_LOOP_505_14: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -397,8 +397,8 @@ Diagnostics:
     FileOffset:      511
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326060
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1325917
         Length:          0
         ReplacementText: 'VITIS_LOOP_511_15: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -406,8 +406,8 @@ Diagnostics:
     FileOffset:      515
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326159
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1326016
         Length:          0
         ReplacementText: 'VITIS_LOOP_515_16: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -415,8 +415,8 @@ Diagnostics:
     FileOffset:      525
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326336
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1326193
         Length:          0
         ReplacementText: 'VITIS_LOOP_525_17: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -424,8 +424,8 @@ Diagnostics:
     FileOffset:      529
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326434
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1326291
         Length:          0
         ReplacementText: 'VITIS_LOOP_529_18: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -433,8 +433,8 @@ Diagnostics:
     FileOffset:      539
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326719
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1326576
         Length:          0
         ReplacementText: 'VITIS_LOOP_539_19: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -442,8 +442,8 @@ Diagnostics:
     FileOffset:      547
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1326974
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1326831
         Length:          0
         ReplacementText: 'VITIS_LOOP_547_20: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -451,8 +451,8 @@ Diagnostics:
     FileOffset:      908
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1359213
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1359070
         Length:          0
         ReplacementText: 'VITIS_LOOP_908_21: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -460,8 +460,8 @@ Diagnostics:
     FileOffset:      914
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1359365
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1359222
         Length:          0
         ReplacementText: 'VITIS_LOOP_914_22: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -469,8 +469,8 @@ Diagnostics:
     FileOffset:      918
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1359465
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1359322
         Length:          0
         ReplacementText: 'VITIS_LOOP_918_23: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -478,8 +478,8 @@ Diagnostics:
     FileOffset:      1034
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1362155
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1362012
         Length:          0
         ReplacementText: 'VITIS_LOOP_1034_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -487,8 +487,8 @@ Diagnostics:
     FileOffset:      1040
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1362305
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1362162
         Length:          0
         ReplacementText: 'VITIS_LOOP_1040_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -496,8 +496,8 @@ Diagnostics:
     FileOffset:      1044
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1362403
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1362260
         Length:          0
         ReplacementText: 'VITIS_LOOP_1044_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -505,8 +505,8 @@ Diagnostics:
     FileOffset:      1131
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1365873
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1365730
         Length:          0
         ReplacementText: 'VITIS_LOOP_1131_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -514,8 +514,8 @@ Diagnostics:
     FileOffset:      1137
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1366024
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1365881
         Length:          0
         ReplacementText: 'VITIS_LOOP_1137_5: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -523,8 +523,8 @@ Diagnostics:
     FileOffset:      1141
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1366123
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1365980
         Length:          0
         ReplacementText: 'VITIS_LOOP_1141_6: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -532,8 +532,8 @@ Diagnostics:
     FileOffset:      1160
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1366603
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1366460
         Length:          0
         ReplacementText: 'VITIS_LOOP_1160_7: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -541,8 +541,8 @@ Diagnostics:
     FileOffset:      1167
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1366845
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1366702
         Length:          0
         ReplacementText: 'VITIS_LOOP_1167_8: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -550,8 +550,8 @@ Diagnostics:
     FileOffset:      1283
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1372293
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1372150
         Length:          0
         ReplacementText: 'VITIS_LOOP_1283_9: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -559,8 +559,8 @@ Diagnostics:
     FileOffset:      1289
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1372445
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1372302
         Length:          0
         ReplacementText: 'VITIS_LOOP_1289_10: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -568,8 +568,8 @@ Diagnostics:
     FileOffset:      1293
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1372544
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1372401
         Length:          0
         ReplacementText: 'VITIS_LOOP_1293_11: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -577,8 +577,8 @@ Diagnostics:
     FileOffset:      1313
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1373053
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1372910
         Length:          0
         ReplacementText: 'VITIS_LOOP_1313_12: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -586,8 +586,8 @@ Diagnostics:
     FileOffset:      1320
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1373302
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1373159
         Length:          0
         ReplacementText: 'VITIS_LOOP_1320_13: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -595,8 +595,8 @@ Diagnostics:
     FileOffset:      1582
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1390579
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1390436
         Length:          0
         ReplacementText: 'VITIS_LOOP_1582_14: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -604,8 +604,8 @@ Diagnostics:
     FileOffset:      1588
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1390731
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1390588
         Length:          0
         ReplacementText: 'VITIS_LOOP_1588_15: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -613,8 +613,8 @@ Diagnostics:
     FileOffset:      1592
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1390831
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1390688
         Length:          0
         ReplacementText: 'VITIS_LOOP_1592_16: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -622,8 +622,8 @@ Diagnostics:
     FileOffset:      1616
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1391305
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1391162
         Length:          0
         ReplacementText: 'VITIS_LOOP_1616_17: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -631,8 +631,8 @@ Diagnostics:
     FileOffset:      1623
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1391572
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1391429
         Length:          0
         ReplacementText: 'VITIS_LOOP_1623_18: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -640,8 +640,8 @@ Diagnostics:
     FileOffset:      2053
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1430012
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1429869
         Length:          0
         ReplacementText: 'VITIS_LOOP_2053_19: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -649,8 +649,8 @@ Diagnostics:
     FileOffset:      2059
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1430164
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1430021
         Length:          0
         ReplacementText: 'VITIS_LOOP_2059_20: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -658,8 +658,8 @@ Diagnostics:
     FileOffset:      2063
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1430264
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1430121
         Length:          0
         ReplacementText: 'VITIS_LOOP_2063_21: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -667,8 +667,8 @@ Diagnostics:
     FileOffset:      2192
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1432875
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1432732
         Length:          0
         ReplacementText: 'VITIS_LOOP_2192_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -676,8 +676,8 @@ Diagnostics:
     FileOffset:      2199
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1433038
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1432895
         Length:          0
         ReplacementText: 'VITIS_LOOP_2199_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -685,8 +685,8 @@ Diagnostics:
     FileOffset:      2203
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1433130
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1432987
         Length:          0
         ReplacementText: 'VITIS_LOOP_2203_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -694,8 +694,8 @@ Diagnostics:
     FileOffset:      2250
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1434739
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1434596
         Length:          0
         ReplacementText: 'VITIS_LOOP_2250_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -703,8 +703,8 @@ Diagnostics:
     FileOffset:      2257
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1434901
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1434758
         Length:          0
         ReplacementText: 'VITIS_LOOP_2257_5: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -712,8 +712,8 @@ Diagnostics:
     FileOffset:      2261
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1434993
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1434850
         Length:          0
         ReplacementText: 'VITIS_LOOP_2261_6: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -721,8 +721,8 @@ Diagnostics:
     FileOffset:      2279
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1435366
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1435223
         Length:          0
         ReplacementText: 'VITIS_LOOP_2279_7: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -730,8 +730,8 @@ Diagnostics:
     FileOffset:      2334
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1437832
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1437689
         Length:          0
         ReplacementText: 'VITIS_LOOP_2334_8: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -739,8 +739,8 @@ Diagnostics:
     FileOffset:      2341
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1437999
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1437856
         Length:          0
         ReplacementText: 'VITIS_LOOP_2341_9: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -748,8 +748,8 @@ Diagnostics:
     FileOffset:      2345
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1438092
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1437949
         Length:          0
         ReplacementText: 'VITIS_LOOP_2345_10: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -757,8 +757,8 @@ Diagnostics:
     FileOffset:      2363
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1438473
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1438330
         Length:          0
         ReplacementText: 'VITIS_LOOP_2363_11: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -766,8 +766,8 @@ Diagnostics:
     FileOffset:      2452
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1443914
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1443771
         Length:          0
         ReplacementText: 'VITIS_LOOP_2452_12: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -775,8 +775,8 @@ Diagnostics:
     FileOffset:      2459
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444082
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1443939
         Length:          0
         ReplacementText: 'VITIS_LOOP_2459_13: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -784,8 +784,8 @@ Diagnostics:
     FileOffset:      2463
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444176
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1444033
         Length:          0
         ReplacementText: 'VITIS_LOOP_2463_14: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -793,8 +793,8 @@ Diagnostics:
     FileOffset:      2473
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444347
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1444204
         Length:          0
         ReplacementText: 'VITIS_LOOP_2473_15: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -802,8 +802,8 @@ Diagnostics:
     FileOffset:      2477
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444438
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1444295
         Length:          0
         ReplacementText: 'VITIS_LOOP_2477_16: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -811,8 +811,8 @@ Diagnostics:
     FileOffset:      2488
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444720
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1444577
         Length:          0
         ReplacementText: 'VITIS_LOOP_2488_17: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -820,8 +820,8 @@ Diagnostics:
     FileOffset:      2496
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1444907
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1444764
         Length:          0
         ReplacementText: 'VITIS_LOOP_2496_18: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -829,8 +829,8 @@ Diagnostics:
     FileOffset:      2821
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1479377
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1479234
         Length:          0
         ReplacementText: 'VITIS_LOOP_2821_19: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -838,8 +838,8 @@ Diagnostics:
     FileOffset:      2828
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1479545
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1479402
         Length:          0
         ReplacementText: 'VITIS_LOOP_2828_20: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -847,8 +847,8 @@ Diagnostics:
     FileOffset:      2832
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1479639
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1479496
         Length:          0
         ReplacementText: 'VITIS_LOOP_2832_21: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -856,8 +856,8 @@ Diagnostics:
     FileOffset:      2920
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1481425
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1481282
         Length:          0
         ReplacementText: 'VITIS_LOOP_2920_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -865,8 +865,8 @@ Diagnostics:
     FileOffset:      2927
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1481533
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1481390
         Length:          0
         ReplacementText: 'VITIS_LOOP_2927_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -874,8 +874,8 @@ Diagnostics:
     FileOffset:      2931
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1481604
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1481461
         Length:          0
         ReplacementText: 'VITIS_LOOP_2931_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -883,8 +883,8 @@ Diagnostics:
     FileOffset:      2946
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1481892
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1481749
         Length:          0
         ReplacementText: 'VITIS_LOOP_2946_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -892,8 +892,8 @@ Diagnostics:
     FileOffset:      2978
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1483106
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1482963
         Length:          0
         ReplacementText: 'VITIS_LOOP_2978_5: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -901,8 +901,8 @@ Diagnostics:
     FileOffset:      2985
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1483217
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1483074
         Length:          0
         ReplacementText: 'VITIS_LOOP_2985_6: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -910,8 +910,8 @@ Diagnostics:
     FileOffset:      2989
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1483290
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1483147
         Length:          0
         ReplacementText: 'VITIS_LOOP_2989_7: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -919,8 +919,8 @@ Diagnostics:
     FileOffset:      3004
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1483585
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1483442
         Length:          0
         ReplacementText: 'VITIS_LOOP_3004_8: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -928,8 +928,8 @@ Diagnostics:
     FileOffset:      3054
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1486918
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1486775
         Length:          0
         ReplacementText: 'VITIS_LOOP_3054_9: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -937,8 +937,8 @@ Diagnostics:
     FileOffset:      3061
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1487029
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1486886
         Length:          0
         ReplacementText: 'VITIS_LOOP_3061_10: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -946,8 +946,8 @@ Diagnostics:
     FileOffset:      3065
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1487102
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1486959
         Length:          0
         ReplacementText: 'VITIS_LOOP_3065_11: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -955,8 +955,8 @@ Diagnostics:
     FileOffset:      3080
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1487398
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1487255
         Length:          0
         ReplacementText: 'VITIS_LOOP_3080_12: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -964,8 +964,8 @@ Diagnostics:
     FileOffset:      3217
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1506710
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1506567
         Length:          0
         ReplacementText: 'VITIS_LOOP_3217_13: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -973,8 +973,8 @@ Diagnostics:
     FileOffset:      3224
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1506824
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1506681
         Length:          0
         ReplacementText: 'VITIS_LOOP_3224_14: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -982,8 +982,8 @@ Diagnostics:
     FileOffset:      3228
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1506899
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1506756
         Length:          0
         ReplacementText: 'VITIS_LOOP_3228_15: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -991,8 +991,8 @@ Diagnostics:
     FileOffset:      3243
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1507186
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1507043
         Length:          0
         ReplacementText: 'VITIS_LOOP_3243_16: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1000,8 +1000,8 @@ Diagnostics:
     FileOffset:      3403
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1532796
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1532653
         Length:          0
         ReplacementText: 'VITIS_LOOP_3403_17: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1009,8 +1009,8 @@ Diagnostics:
     FileOffset:      3410
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1532910
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1532767
         Length:          0
         ReplacementText: 'VITIS_LOOP_3410_18: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1018,8 +1018,8 @@ Diagnostics:
     FileOffset:      3414
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_exp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1532987
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1532844
         Length:          0
         ReplacementText: 'VITIS_LOOP_3414_19: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1027,8 +1027,8 @@ Diagnostics:
     FileOffset:      703
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_log_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1567046
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1566903
         Length:          0
         ReplacementText: 'VITIS_LOOP_703_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1036,8 +1036,8 @@ Diagnostics:
     FileOffset:      921
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_log_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1575435
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1575292
         Length:          0
         ReplacementText: 'VITIS_LOOP_921_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1045,8 +1045,8 @@ Diagnostics:
     FileOffset:      1345
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_log_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1594406
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1594263
         Length:          0
         ReplacementText: 'VITIS_LOOP_1345_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1054,8 +1054,8 @@ Diagnostics:
     FileOffset:      243
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_sqrt_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1609282
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1609139
         Length:          0
         ReplacementText: 'VITIS_LOOP_243_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1063,8 +1063,8 @@ Diagnostics:
     FileOffset:      271
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_sqrt_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1609803
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1609660
         Length:          0
         ReplacementText: 'VITIS_LOOP_271_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1072,8 +1072,8 @@ Diagnostics:
     FileOffset:      48
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1625726
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1625583
         Length:          0
         ReplacementText: 'VITIS_LOOP_48_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1081,8 +1081,8 @@ Diagnostics:
     FileOffset:      109
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1626874
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1626731
         Length:          0
         ReplacementText: 'VITIS_LOOP_109_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1090,8 +1090,8 @@ Diagnostics:
     FileOffset:      123
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1627183
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1627040
         Length:          0
         ReplacementText: 'VITIS_LOOP_123_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1099,8 +1099,8 @@ Diagnostics:
     FileOffset:      153
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1627693
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1627550
         Length:          0
         ReplacementText: 'VITIS_LOOP_153_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1108,8 +1108,8 @@ Diagnostics:
     FileOffset:      281
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1629540
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1629397
         Length:          0
         ReplacementText: 'VITIS_LOOP_281_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1117,8 +1117,8 @@ Diagnostics:
     FileOffset:      301
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1629905
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1629762
         Length:          0
         ReplacementText: 'VITIS_LOOP_301_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1126,8 +1126,8 @@ Diagnostics:
     FileOffset:      315
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1630213
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1630070
         Length:          0
         ReplacementText: 'VITIS_LOOP_315_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1135,8 +1135,8 @@ Diagnostics:
     FileOffset:      433
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1632039
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1631896
         Length:          0
         ReplacementText: 'VITIS_LOOP_433_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1144,8 +1144,8 @@ Diagnostics:
     FileOffset:      447
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_pow_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1632364
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1632221
         Length:          0
         ReplacementText: 'VITIS_LOOP_447_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1153,8 +1153,8 @@ Diagnostics:
     FileOffset:      33
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_diff_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1635005
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1634862
         Length:          0
         ReplacementText: 'VITIS_LOOP_33_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1162,8 +1162,8 @@ Diagnostics:
     FileOffset:      183
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_diff_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1637891
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1637748
         Length:          0
         ReplacementText: 'VITIS_LOOP_183_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1171,8 +1171,8 @@ Diagnostics:
     FileOffset:      248
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_diff_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1639176
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1639033
         Length:          0
         ReplacementText: 'VITIS_LOOP_248_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1180,8 +1180,8 @@ Diagnostics:
     FileOffset:      44
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_frexp_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1644780
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1644637
         Length:          0
         ReplacementText: 'VITIS_LOOP_44_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1189,8 +1189,8 @@ Diagnostics:
     FileOffset:      16
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650020
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1649877
         Length:          0
         ReplacementText: 'VITIS_LOOP_16_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1198,8 +1198,8 @@ Diagnostics:
     FileOffset:      27
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650195
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650052
         Length:          0
         ReplacementText: 'VITIS_LOOP_27_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1207,8 +1207,8 @@ Diagnostics:
     FileOffset:      38
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650356
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650213
         Length:          0
         ReplacementText: 'VITIS_LOOP_38_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1216,8 +1216,8 @@ Diagnostics:
     FileOffset:      49
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650518
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650375
         Length:          0
         ReplacementText: 'VITIS_LOOP_49_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1225,8 +1225,8 @@ Diagnostics:
     FileOffset:      60
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650692
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650549
         Length:          0
         ReplacementText: 'VITIS_LOOP_60_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1234,8 +1234,8 @@ Diagnostics:
     FileOffset:      71
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1650867
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650724
         Length:          0
         ReplacementText: 'VITIS_LOOP_71_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1243,8 +1243,8 @@ Diagnostics:
     FileOffset:      82
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1651028
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1650885
         Length:          0
         ReplacementText: 'VITIS_LOOP_82_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1252,8 +1252,8 @@ Diagnostics:
     FileOffset:      93
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_all_any_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1651190
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1651047
         Length:          0
         ReplacementText: 'VITIS_LOOP_93_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1261,8 +1261,8 @@ Diagnostics:
     FileOffset:      26
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_mad_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1722630
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1722487
         Length:          0
         ReplacementText: 'VITIS_LOOP_26_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1270,8 +1270,8 @@ Diagnostics:
     FileOffset:      40
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_cbrt_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1724367
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1724224
         Length:          0
         ReplacementText: 'VITIS_LOOP_40_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1279,8 +1279,8 @@ Diagnostics:
     FileOffset:      49
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_hypot_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1728856
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1728713
         Length:          0
         ReplacementText: 'VITIS_LOOP_49_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1288,8 +1288,8 @@ Diagnostics:
     FileOffset:      81
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_hypot_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1729585
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1729442
         Length:          0
         ReplacementText: 'VITIS_LOOP_81_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -1297,35 +1297,8 @@ Diagnostics:
     FileOffset:      169
     FilePath:        /opt/Xilinx/2025.1/Vitis/common/technology/autopilot/etc/hls_hypot_apfixed.h
     Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1731268
+      - FilePath:        /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
+        Offset:          1731125
         Length:          0
         ReplacementText: 'VITIS_LOOP_169_3: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_8_1:  '
-    FileOffset:      8
-    FilePath:        /home/keval/agentic_hls/src/kernel.cpp
-    Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1787586
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_8_1: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_19_1:  '
-    FileOffset:      19
-    FilePath:        /home/keval/agentic_hls/src/kernel.cpp
-    Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1787845
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_19_1: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_32_1:  '
-    FileOffset:      32
-    FilePath:        /home/keval/agentic_hls/src/kernel.cpp
-    Replacements:    
-      - FilePath:        /home/keval/agentic_hls/proj_softmax/solution1/.autopilot/db/kernel.pp.0.cpp
-        Offset:          1788245
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_32_1: '
 ...

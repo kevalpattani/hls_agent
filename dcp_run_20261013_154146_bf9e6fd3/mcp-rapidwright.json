@@ -1,0 +1,16 @@
+{
+  "args": [
+    "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_optimizer.py",
+    "--serve",
+    "rapidwright",
+    "--root",
+    "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_154146_bf9e6fd3",
+    "--server-slots",
+    "1"
+  ],
+  "command": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/venv/bin/python",
+  "env": {
+    "EDA_SOFT_DEADLINE": "1791893461.555894"
+  },
+  "root": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_154146_bf9e6fd3"
+}

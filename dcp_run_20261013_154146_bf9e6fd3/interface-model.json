@@ -1,0 +1,8 @@
+{
+  "benchmark_input_min_ns": 0.2,
+  "description": "Explicit benchmark input-minimum override",
+  "input_checkpoint": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/baseline_constrained.dcp",
+  "model_changed": true,
+  "optimization_timing_xdc": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_154146_bf9e6fd3/original-timing.xdc",
+  "original_timing_xdc": "/home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/dcp_run_20261013_154146_bf9e6fd3/baseline-7df42060c48e/input-timing.xdc"
+}

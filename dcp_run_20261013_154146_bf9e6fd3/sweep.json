@@ -1,0 +1,39 @@
+[
+  {
+    "clean": false,
+    "mhz": 100.0,
+    "reason": "Setup timing is not clean at the actual trial period",
+    "wns": -0.05
+  },
+  {
+    "clean": true,
+    "mhz": 80.0,
+    "sha256": "3246c3ecce31d65e2732699a5b80ccf5d62ce3cf5518673d119db6f17557d5f8",
+    "wns": 2.45
+  },
+  {
+    "clean": false,
+    "execution_error": "Actual clock period does not match the sweep request",
+    "mhz": 85.0
+  },
+  {
+    "clean": false,
+    "execution_error": "Actual clock period does not match the sweep request",
+    "mhz": 82.5
+  },
+  {
+    "clean": false,
+    "execution_error": "Actual clock period does not match the sweep request",
+    "mhz": 81.25
+  },
+  {
+    "clean": false,
+    "execution_error": "Actual clock period does not match the sweep request",
+    "mhz": 80.625
+  },
+  {
+    "clean": false,
+    "execution_error": "Actual clock period does not match the sweep request",
+    "mhz": 80.3125
+  }
+]

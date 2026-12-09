@@ -1,18 +1,21 @@
 {
   "0": {
-    "basicblocks": 1,
-    "calls": "3 4 2",
+    "basicblocks": 7,
+    "calls": "1",
     "control_depth": 0,
-    "def_use_depth": 2,
+    "def_use_depth": 6,
     "file": "kernel.cpp",
-    "fileloc": 38,
-    "instructions": 16,
+    "fileloc": 3,
+    "instructions": 51,
     "loads": {
-      "L": 2
+      "T": 5
     },
-    "memory_accesses": 0,
-    "name": "softmax",
-    "total_instructions": 65
+    "memory_accesses": 6,
+    "name": "layernorm",
+    "stores": {
+      "T": 1
+    },
+    "total_instructions": 53
   },
   "1": {
     "basicblocks": 1,
@@ -20,64 +23,10 @@
     "control_depth": 0,
     "def_use_depth": 1,
     "file": "sqrtfloat.cpp",
-    "fileloc": 6,
+    "fileloc": 11,
     "instructions": 2,
     "memory_accesses": 0,
-    "name": "sqrt",
+    "name": "sqrtf",
     "total_instructions": 2
-  },
-  "2": {
-    "basicblocks": 3,
-    "calls": "1",
-    "control_depth": 0,
-    "def_use_depth": 4,
-    "file": "kernel.cpp",
-    "fileloc": 29,
-    "instructions": 16,
-    "loads": {
-      "L": 1
-    },
-    "memory_accesses": 2,
-    "name": "normalize_and_store",
-    "stores": {
-      "L": 1
-    },
-    "total_instructions": 18
-  },
-  "3": {
-    "basicblocks": 3,
-    "calls": "",
-    "control_depth": 0,
-    "def_use_depth": 3,
-    "file": "kernel.cpp",
-    "fileloc": 7,
-    "instructions": 11,
-    "loads": {
-      "L": 1
-    },
-    "memory_accesses": 2,
-    "name": "load_input",
-    "stores": {
-      "L": 1
-    },
-    "total_instructions": 11
-  },
-  "4": {
-    "basicblocks": 3,
-    "calls": "",
-    "control_depth": 0,
-    "def_use_depth": 3,
-    "file": "kernel.cpp",
-    "fileloc": 14,
-    "instructions": 20,
-    "loads": {
-      "L": 1
-    },
-    "memory_accesses": 1,
-    "name": "compute_stats",
-    "stores": {
-      "L": 2
-    },
-    "total_instructions": 20
   }
 }

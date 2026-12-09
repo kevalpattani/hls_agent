@@ -1,59 +1,20 @@
 {
   "0": {
-    "basicblocks": 1,
-    "calls": "3 2 1",
-    "control_depth": 0,
-    "def_use_depth": 2,
-    "file": "kernel.cpp",
-    "fileloc": 38,
-    "instructions": 272,
-    "loads": {
-      "L": 130
-    },
-    "memory_accesses": 0,
-    "name": "softmax",
-    "total_instructions": 727
-  },
-  "1": {
-    "basicblocks": 5,
+    "basicblocks": 7,
     "calls": "",
-    "control_depth": 2,
+    "control_depth": 0,
     "def_use_depth": 6,
     "file": "kernel.cpp",
-    "fileloc": 29,
-    "instructions": 29,
-    "memory_accesses": 1,
-    "name": "normalize_and_store",
-    "total_instructions": 29
-  },
-  "2": {
-    "basicblocks": 3,
-    "calls": "",
-    "control_depth": 0,
-    "def_use_depth": 3,
-    "file": "kernel.cpp",
-    "fileloc": 14,
-    "instructions": 18,
-    "memory_accesses": 0,
-    "name": "compute_stats",
-    "stores": {
-      "L": 2
+    "fileloc": 3,
+    "instructions": 58,
+    "loads": {
+      "T": 5
     },
-    "total_instructions": 18
-  },
-  "3": {
-    "basicblocks": 134,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 4,
-    "file": "kernel.cpp",
-    "fileloc": 7,
-    "instructions": 408,
-    "memory_accesses": 130,
-    "name": "load_input",
+    "memory_accesses": 6,
+    "name": "layernorm",
     "stores": {
-      "L": 128
+      "T": 1
     },
-    "total_instructions": 408
+    "total_instructions": 58
   }
 }

@@ -1,0 +1,12 @@
+BEGIN
+nonce=98cd45cf5d684bdb8f188922fcdc9d7b
+target_clock=pipeline_clock
+target_period=10.000
+part=xcvu19p-fsva3824-2-e
+vivado_version=2025.1
+congestion_available=1
+drc_violations=55
+disabled_drc_checks=0
+waivers=0
+unplaced=0
+END

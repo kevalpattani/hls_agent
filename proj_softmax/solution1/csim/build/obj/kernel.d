@@ -1,4 +1,4 @@
-obj/kernel.o: ../../../../src/kernel.cpp ../../../../src/kernel.h \
+obj/kernel.o: ../../../../src/kernel.cpp \
   /opt/Xilinx/2025.1/Vitis/include/hls_math.h \
   /opt/Xilinx/2025.1/Vitis/include/hls_half.h \
   /opt/Xilinx/2025.1/Vitis/include/etc/hls_half_fpo.h \

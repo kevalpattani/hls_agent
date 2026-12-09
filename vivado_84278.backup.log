@@ -1,0 +1,112 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Fri Oct  9 14:08:27 2026
+# Process ID         : 84278
+# Current directory  : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest
+# Command line       : vivado -mode batch -source constrain_baseline.tcl
+# Log file           : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/vivado.log
+# Journal file       : /home/keval/Documents/fpl26_alpha_submission/fpl26_optimization_contest/vivado.jou
+# Running On         : archlinux
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 1397.759 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 24880 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 29175 MB
+# Available Virtual  : 16995 MB
+#-----------------------------------------------------------
+source constrain_baseline.tcl
+# if {[catch {
+#     open_checkpoint pipeline_runs/run_l1aw1wd7/baseline_routed.dcp
+# 
+#     set clk [get_clocks -quiet pipeline_clock]
+#     if {[llength $clk] != 1} {
+#         error "Expected exactly one pipeline_clock"
+#     }
+# 
+#     set clock_port [get_ports -quiet ap_clk]
+#     if {[llength $clock_port] != 1} {
+#         error "Expected exactly one ap_clk port"
+#     }
+# 
+#     set inputs [remove_from_collection [all_inputs] $clock_port]
+#     set outputs [all_outputs]
+# 
+#     # Explicit synchronous benchmark interface budgets, in nanoseconds.
+#     if {[llength $inputs] > 0} {
+#         set_input_delay -clock $clk -max 2.0 $inputs
+#         set_input_delay -clock $clk -min 0.0 $inputs
+#     }
+# 
+#     if {[llength $outputs] > 0} {
+#         set_output_delay -clock $clk -max 2.0 $outputs
+#         set_output_delay -clock $clk -min 0.0 $outputs
+#     }
+# 
+#     report_timing_summary -delay_type min_max \
+#         -report_unconstrained -file baseline_constrained_timing.rpt
+# 
+#     check_timing \
+#         -override_defaults {
+#             no_clock
+#             unconstrained_internal_endpoints
+#             no_input_delay
+#             no_output_delay
+#         } \
+#         -verbose -file baseline_constrained_check_timing.rpt
+# 
+#     write_checkpoint -force baseline_constrained.dcp
+# 
+# } message options]} {
+#     puts stderr $message
+#     if {[dict exists $options -errorinfo]} {
+#         puts stderr [dict get $options -errorinfo]
+#     }
+#     exit 1
+# }
+Command: open_checkpoint pipeline_runs/run_l1aw1wd7/baseline_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1518.582 ; gain = 0.000 ; free physical = 4400 ; free virtual = 15653
+INFO: [Device 21-403] Loading part xcvu19p-fsva3824-2-e
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2727.832 ; gain = 0.000 ; free physical = 3281 ; free virtual = 14585
+INFO: [Netlist 29-17] Analyzing 212 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2875.012 ; gain = 0.000 ; free physical = 3153 ; free virtual = 14457
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2989 ; free virtual = 14223
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2989 ; free virtual = 14223
+Read PlaceDB: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2992 ; free virtual = 14225
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2992 ; free virtual = 14225
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2999 ; free virtual = 14232
+Read Physdb Files: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2999 ; free virtual = 14232
+Restored from archive | CPU: 0.180000 secs | Memory: 6.015137 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3261.391 ; gain = 0.000 ; free physical = 2999 ; free virtual = 14232
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3410.945 ; gain = 0.000 ; free physical = 2643 ; free virtual = 13917
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 10 instances were transformed.
+  DSP48E1 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 10 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.1 (64-bit) build 6140274
+open_checkpoint: Time (s): cpu = 00:00:24 ; elapsed = 00:00:19 . Memory (MB): peak = 3410.980 ; gain = 1892.398 ; free physical = 2507 ; free virtual = 13781
+invalid command name "remove_from_collection"
+invalid command name "remove_from_collection"
+    while executing
+"remove_from_collection [all_inputs] $clock_port"
+INFO: [Common 17-206] Exiting Vivado at Fri Oct  9 14:08:48 2026...

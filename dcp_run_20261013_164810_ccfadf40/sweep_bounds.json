@@ -1,0 +1,8 @@
+{
+  "bracket_width_mhz": 0.3050056080771242,
+  "highest_clean_tested_mhz": 110.30222810500771,
+  "lowest_failing_tested_mhz": 110.60723371308484,
+  "requested_resolution_mhz": 0.5,
+  "resolution_met": true,
+  "status": "bracketed"
+}
